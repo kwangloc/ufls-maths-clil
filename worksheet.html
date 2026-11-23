@@ -75,6 +75,29 @@
       .answer-modes button { padding: 6px 16px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; }
       .answer-modes button[aria-pressed="true"] { background: #fff; color: var(--green); box-shadow: 0 1px 3px rgba(37, 52, 45, 0.15); }
       .answer-modes button.has-content::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%; background: var(--green); vertical-align: middle; }
+      .write-box { overflow: hidden; border: 1px solid #cbd6cc; border-radius: 12px; background: #fff; }
+      .write-box:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px rgba(140, 201, 164, 0.45); }
+      .write-box .answer { border: 0; border-radius: 0; }
+      .write-box .answer:focus-visible { outline: none; }
+      .symbol-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 5px 6px; border-bottom: 1px solid var(--line); background: #f6f9f6; }
+      .symbol-bar .quick { display: flex; flex-wrap: wrap; gap: 2px; min-width: 0; }
+      .symbol-btn { min-width: 32px; height: 32px; padding: 0 6px; border: 0; border-radius: 7px; background: transparent; color: var(--ink); font-family: "Cambria Math", "STIX Two Math", "Segoe UI Symbol", serif; font-size: 18px; line-height: 1; cursor: pointer; }
+      .symbol-btn:hover { background: #e3eee6; color: var(--green); }
+      .symbol-btn:active { background: #d3e5d8; }
+      .symbol-toggle { display: inline-flex; flex: none; align-items: center; gap: 4px; height: 32px; margin-left: 4px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; }
+      .symbol-toggle:hover { background: #e3eee6; color: var(--green); }
+      .symbol-toggle svg { width: 14px; height: 14px; transition: transform 0.15s; }
+      .symbol-toggle[aria-expanded="true"] { color: var(--green); }
+      .symbol-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+      .symbol-panel { display: grid; gap: 4px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: #fbfdfb; }
+      .symbol-group { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 8px; }
+      .symbol-group-name { color: var(--muted); font-size: 12px; font-weight: 700; }
+      .symbol-group-items { display: flex; flex-wrap: wrap; gap: 2px; }
+      @media (max-width: 600px) {
+        .symbol-toggle span { display: none; }
+        .symbol-group { grid-template-columns: 1fr; gap: 0; }
+        .symbol-group-name { margin-top: 4px; }
+      }
       @media (max-width: 600px) {
         .page { width: min(100% - 24px, 1050px); padding-top: 20px; }
         .progress-panel { grid-template-columns: 1fr; gap: 6px; }
@@ -403,6 +426,133 @@
           return [wrap];
         }
 
+        // Common maths symbols for the Write box, in named groups.
+        // `insert` defaults to `symbol`; `cursor` is where the caret lands within it.
+        const mathSymbols = [
+          { name: "Operations", items: [
+            { symbol: "+", name: "plus" },
+            { symbol: "−", name: "minus" },
+            { symbol: "×", name: "times" },
+            { symbol: "÷", name: "divided by" },
+            { symbol: "·", name: "dot (multiply)" },
+            { symbol: "=", name: "equals" },
+            { symbol: "≠", name: "not equal to" },
+            { symbol: "≈", name: "approximately equal to" },
+          ] },
+          { name: "Compare", items: [
+            { symbol: "<", name: "less than" },
+            { symbol: ">", name: "greater than" },
+            { symbol: "≤", name: "less than or equal to" },
+            { symbol: "≥", name: "greater than or equal to" },
+          ] },
+          { name: "Numbers", items: [
+            { symbol: "²", label: "x²", name: "squared" },
+            { symbol: "³", label: "x³", name: "cubed" },
+            { symbol: "( )", name: "brackets", insert: "()", cursor: 1 },
+            { symbol: "[ ]", name: "square brackets", insert: "[]", cursor: 1 },
+            { symbol: "{ }", name: "curly brackets", insert: "{}", cursor: 1 },
+            { symbol: "a/b", name: "fraction bar", insert: "/" },
+            { symbol: "%", name: "percent" },
+            { symbol: "√", name: "square root" },
+            { symbol: "π", name: "pi" },
+            { symbol: "⋮", label: "a⋮b", name: "is divisible by" },
+          ] },
+          { name: "Sets", items: [
+            { symbol: "∈", name: "is an element of (belongs to)" },
+            { symbol: "∉", name: "is not an element of (does not belong to)" },
+            { symbol: "⊂", name: "is a subset of" },
+            { symbol: "⊄", name: "is not a subset of" },
+            { symbol: "⊃", name: "is a superset of" },
+            { symbol: "⊆", name: "is a subset of or equal to" },
+            { symbol: "⊇", name: "is a superset of or equal to" },
+            { symbol: "∪", name: "union" },
+            { symbol: "∩", name: "intersection" },
+            { symbol: "∅", name: "empty set" },
+            { symbol: "ℕ", name: "natural numbers" },
+            { symbol: "ℕ*", name: "non-zero natural numbers" },
+            { symbol: "ℤ", name: "integers" },
+          ] },
+          { name: "Geometry", items: [
+            { symbol: "°", name: "degrees" },
+            { symbol: "∠", name: "angle" },
+            { symbol: "△", name: "triangle" },
+            { symbol: "⊥", name: "is perpendicular to" },
+            { symbol: "∥", name: "is parallel to" },
+            { symbol: "…", name: "and so on" },
+          ] },
+        ];
+
+        // Symbols always shown in the bar; the rest open under "All symbols".
+        const quickSymbols = ["+", "−", "×", "÷", "=", "<", ">", "²", "( )", "⋮", "∈", "∉", "⊂"];
+        const symbolByText = new Map(mathSymbols.flatMap((group) => group.items).map((item) => [item.symbol, item]));
+
+        // Answer box with a symbol toolbar that inserts at the caret of `textarea`.
+        function writeBox(textarea, questionNumber) {
+          function symbolButton({ symbol, label = symbol, name, insert = symbol, cursor = insert.length }) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "symbol-btn";
+            button.textContent = label;
+            button.title = name;
+            button.setAttribute("aria-label", `Insert ${name}`);
+            // Keep focus (and the caret) in the textarea, so the phone keyboard stays open.
+            button.addEventListener("mousedown", (event) => event.preventDefault());
+            button.addEventListener("click", () => {
+              const start = textarea.selectionStart ?? textarea.value.length;
+              const end = textarea.selectionEnd ?? start;
+              textarea.focus();
+              textarea.setRangeText(insert, start, end, "end");
+              const caret = start + cursor;
+              textarea.setSelectionRange(caret, caret);
+              textarea.dispatchEvent(new Event("input", { bubbles: true }));
+            });
+            return button;
+          }
+
+          const bar = document.createElement("div");
+          bar.className = "symbol-bar";
+          bar.setAttribute("role", "toolbar");
+          bar.setAttribute("aria-label", `Maths symbols for question ${questionNumber}`);
+          const quick = document.createElement("div");
+          quick.className = "quick";
+          quickSymbols.forEach((symbol) => quick.append(symbolButton(symbolByText.get(symbol))));
+
+          const panel = document.createElement("div");
+          panel.className = "symbol-panel";
+          panel.id = `symbols-${String(questionNumber).replace(/[^\w-]/g, "-")}`;
+          panel.hidden = true;
+          mathSymbols.forEach((group) => {
+            const row = document.createElement("div");
+            row.className = "symbol-group";
+            const label = document.createElement("span");
+            label.className = "symbol-group-name";
+            label.textContent = group.name;
+            const items = document.createElement("div");
+            items.className = "symbol-group-items";
+            group.items.forEach((item) => items.append(symbolButton(item)));
+            row.append(label, items);
+            panel.append(row);
+          });
+
+          const toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "symbol-toggle";
+          toggle.title = "All symbols";
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.setAttribute("aria-controls", panel.id);
+          toggle.innerHTML = '<span>All symbols</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
+          toggle.addEventListener("mousedown", (event) => event.preventDefault());
+          toggle.addEventListener("click", () => {
+            panel.hidden = !panel.hidden;
+            toggle.setAttribute("aria-expanded", String(!panel.hidden));
+          });
+          bar.append(quick, toggle);
+
+          const box = document.createElement("div");
+          box.className = "write-box";
+          box.append(bar, panel, textarea);
+          return box;
+        }
         const feedbackByQuestion = new Map();
         const answerViews = new Map();
         const safeTitle = worksheet.title.replace(/[^\w\s-]+/g, "").trim();
@@ -442,6 +592,7 @@
           drawMode.textContent = "Draw";
           modes.append(writeMode, drawMode);
 
+          const writePanel = writeBox(answer, question.number);
           const drawPanel = document.createElement("div");
           drawPanel.hidden = true;
           let pad = null;
@@ -455,7 +606,7 @@
             const drawing = mode === "draw";
             writeMode.setAttribute("aria-pressed", String(!drawing));
             drawMode.setAttribute("aria-pressed", String(drawing));
-            answer.hidden = drawing;
+            writePanel.hidden = drawing;
             drawPanel.hidden = !drawing;
             if (drawing && !pad) {
               if (!window.MathsDrawingPad) {
@@ -553,7 +704,7 @@
             saveProgress();
           });
           completion.append(checkbox, document.createTextNode("Mark this question complete"));
-          card.append(number, prompt, ...questionFigure(question), modes, answer, drawPanel, feedback, completion);
+          card.append(number, prompt, ...questionFigure(question), modes, writePanel, drawPanel, feedback, completion);
           list.append(card);
         });
 
