@@ -16,22 +16,23 @@ export const PAGES = {
   ABOUT: "about",
 };
 
+// labelKey and the RESOURCE_PAGES values are message keys in i18n.js.
 export const NAV_ITEMS = [
-  { id: PAGES.HOME, label: "Home" },
-  { id: PAGES.TERMS, label: "Maths term" },
-  { id: PAGES.FLASHCARDS, label: "Flashcard" },
-  { id: PAGES.WORKSHEETS, label: "Worksheet" },
-  { id: PAGES.TIPS, label: "Teaching tips" },
-  { id: PAGES.ABOUT, label: "About us" },
+  { id: PAGES.HOME, labelKey: "nav.home" },
+  { id: PAGES.TERMS, labelKey: "nav.terms" },
+  { id: PAGES.FLASHCARDS, labelKey: "nav.flashcards" },
+  { id: PAGES.WORKSHEETS, labelKey: "nav.worksheets" },
+  { id: PAGES.TIPS, labelKey: "nav.tips" },
+  { id: PAGES.ABOUT, labelKey: "nav.about" },
 ];
 
 export const GRADES = [6, 7, 8, 9];
 
-// Sections that have a grade menu, with their display names.
+// Sections that have a grade menu, with the message key of their display name.
 export const RESOURCE_PAGES = {
-  [PAGES.TERMS]: "Maths terms",
-  [PAGES.FLASHCARDS]: "Flashcards",
-  [PAGES.WORKSHEETS]: "Worksheets",
+  [PAGES.TERMS]: "section.terms",
+  [PAGES.FLASHCARDS]: "section.flashcards",
+  [PAGES.WORKSHEETS]: "section.worksheets",
 };
 
 // Pages that show one chapter, mapped to the chapter list they belong to.

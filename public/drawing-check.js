@@ -122,7 +122,13 @@
     return String(rounded).replace("-", "−");
   };
   const fmtList = (values) => values.map(fmt).join(", ");
-  const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+  // Interface text in the page's language (public/worksheet-i18n.js).
+  const T = (text, vars) =>
+    globalThis.MathsI18n
+      ? globalThis.MathsI18n.t(text, vars)
+      : text.replace(/\{(\w+)\}/g, (match, name) => (vars && name in vars ? String(vars[name]) : match));
+  // Picks the singular or plural English message, then translates it.
+  const plural = (count, one, many) => T(count === 1 ? one : many, { count });
 
   // ---------- input data ----------
 
@@ -245,24 +251,24 @@
     if (Array.isArray(spec.sides) && spec.sides.length) {
       const expected = Array.from({ length: k }, (_, i) => spec.sides[i % spec.sides.length]);
       if (!matchesCyclic(sides, expected)) {
-        problems.push(`The sides measure ${fmtList(sides)} cm, but they should be ${fmtList(expected)} cm.`);
+        problems.push(T("The sides measure {sides} cm, but they should be {expected} cm.", { sides: fmtList(sides), expected: fmtList(expected) }));
       }
     }
     if (spec.right && !angles.every((angle) => Math.abs(angle - 90) <= ANGLE_TOL)) {
-      problems.push(`The angles are ${fmtList(angles.map(Math.round))}°, but every angle should be 90°.`);
+      problems.push(T("The angles are {angles}°, but every angle should be 90°.", { angles: fmtList(angles.map(Math.round)) }));
     }
     if (isNumber(spec.angle) && !angles.some((angle) => Math.abs(angle - spec.angle) <= ANGLE_TOL)) {
-      problems.push(`None of the angles is ${fmt(spec.angle)}° (they are ${fmtList(angles.map(Math.round))}°).`);
+      problems.push(T("None of the angles is {angle}° (they are {angles}°).", { angle: fmt(spec.angle), angles: fmtList(angles.map(Math.round)) }));
     }
     if (k === 4 && isNumber(spec.diagonal)) {
       const diagonals = [dist(polygon[0], polygon[2]), dist(polygon[1], polygon[3])];
       if (!diagonals.some((d) => Math.abs(d - spec.diagonal) <= LEN_TOL)) {
-        problems.push(`The diagonals measure ${fmtList(diagonals)} cm, but one of them should be ${fmt(spec.diagonal)} cm.`);
+        problems.push(T("The diagonals measure {diagonals} cm, but one of them should be {diagonal} cm.", { diagonals: fmtList(diagonals), diagonal: fmt(spec.diagonal) }));
       }
     }
     if (k === 4 && spec.diagonals) {
       if (!covered(polygon[0], polygon[2], student.segments) || !covered(polygon[1], polygon[3], student.segments)) {
-        problems.push("Draw both diagonals of the shape.");
+        problems.push(T("Draw both diagonals of the shape."));
       }
     }
     if (k === 4 && isNumber(spec.height)) {
@@ -272,7 +278,7 @@
         return lineDistance(polygon[(i + 2) % 4], a, direction);
       });
       if (!heights.some((h) => Math.abs(h - spec.height) <= LEN_TOL)) {
-        problems.push(`The height should be ${fmt(spec.height)} cm, but your shape's heights are ${fmtList([...new Set(heights.map((h) => Math.round(h * 10) / 10))])} cm.`);
+        problems.push(T("The height should be {height} cm, but your shape's heights are {heights} cm.", { height: fmt(spec.height), heights: fmtList([...new Set(heights.map((h) => Math.round(h * 10) / 10))]) }));
       }
     }
     if (Array.isArray(spec.labels) && spec.labels.length) {
@@ -283,7 +289,7 @@
         }
       }
       if (!spec.labels.every((label) => used.has(label.toUpperCase()))) {
-        tips.push(`Tip: name the vertices ${spec.labels.join(", ")} with the Point tool.`);
+        tips.push(T("Tip: name the vertices {labels} with the Point tool.", { labels: spec.labels.join(", ") }));
       }
     }
     return { problems, tips, area: polygonArea(polygon) };
@@ -291,12 +297,17 @@
 
   function checkPolygon(spec, student) {
     const vertexCount = spec.vertices === 3 ? 3 : 4;
-    const shapeName = vertexCount === 3 ? "triangle" : "four-sided shape";
     const polygons = findPolygons(student.segments, vertexCount);
     if (!polygons.length) {
       return {
         ok: false,
-        messages: [`No closed ${shapeName} found yet. Draw every side with the Line tool and make the ends meet.`],
+        messages: [
+          T(
+            vertexCount === 3
+              ? "No closed triangle found yet. Draw every side with the Line tool and make the ends meet."
+              : "No closed four-sided shape found yet. Draw every side with the Line tool and make the ends meet.",
+          ),
+        ],
         tips: [],
         highlight: [],
       };
@@ -313,7 +324,7 @@
         best = result;
       }
     }
-    return { ok: false, messages: best.problems, tips: [...best.tips, MEASURE_TIP], highlight: [] };
+    return { ok: false, messages: best.problems, tips: [...best.tips, T(MEASURE_TIP)], highlight: [] };
   }
 
   const MEASURE_TIP =
@@ -361,8 +372,8 @@
     const missing = expected.filter((e) => !covered(e.a, e.b, available));
     const extras = student.segments.filter((s) => !covered(s.a, s.b, expected));
     const messages = [];
-    if (missing.length) messages.push(`${plural(missing.length, "line is", "lines are")} still missing from the symmetric shape.`);
-    if (extras.length) messages.push(`${plural(extras.length, "line does", "lines do")} not belong to the symmetric shape (shown in red).`);
+    if (missing.length) messages.push(plural(missing.length, "1 line is still missing from the symmetric shape.", "{count} lines are still missing from the symmetric shape."));
+    if (extras.length) messages.push(plural(extras.length, "1 line does not belong to the symmetric shape (shown in red).", "{count} lines do not belong to the symmetric shape (shown in red)."));
     return { ok: !messages.length, messages, tips: [], highlight: extras.map((s) => s.index) };
   }
 
@@ -420,8 +431,8 @@
     const missing = axes.filter((axis) => !student.segments.some((segment) => onAxis(segment, axis)));
     const extras = student.segments.filter((segment) => !axes.some((axis) => onAxis(segment, axis)));
     const messages = [];
-    if (missing.length) messages.push(`${plural(missing.length, "axis of symmetry is", "axes of symmetry are")} still missing.`);
-    if (extras.length) messages.push(`${plural(extras.length, "line is not an axis", "lines are not axes")} of symmetry (shown in red).`);
+    if (missing.length) messages.push(plural(missing.length, "1 axis of symmetry is still missing.", "{count} axes of symmetry are still missing."));
+    if (extras.length) messages.push(plural(extras.length, "1 line is not an axis of symmetry (shown in red).", "{count} lines are not axes of symmetry (shown in red)."));
     return { ok: !messages.length, messages, tips: [], highlight: extras.map((s) => s.index) };
   }
 
@@ -442,10 +453,10 @@
     const missing = values.filter((value) => !found.has(value));
     const messages = [];
     if (!student.points.length) {
-      messages.push("Use the Point tool to mark the numbers on the line.");
+      messages.push(T("Use the Point tool to mark the numbers on the line."));
     } else {
-      if (missing.length) messages.push(`Still to mark: ${fmtList(missing)}.`);
-      if (extras.length) messages.push(`${plural(extras.length, "point is", "points are")} in the wrong place (shown in red).`);
+      if (missing.length) messages.push(T("Still to mark: {values}.", { values: fmtList(missing) }));
+      if (extras.length) messages.push(plural(extras.length, "1 point is in the wrong place (shown in red).", "{count} points are in the wrong place (shown in red)."));
     }
     return { ok: !messages.length, messages, tips: [], highlight: extras };
   }
@@ -481,7 +492,7 @@
     if (!hasCheck(drawingSpec)) return null;
     const student = readStudent(value);
     if (!student.total) {
-      return { status: "empty", messages: ["Draw your answer first."], tips: [], highlight: [] };
+      return { status: "empty", messages: [T("Draw your answer first.")], tips: [], highlight: [] };
     }
     const given = readGiven(drawingSpec.given);
     const specs = Array.isArray(drawingSpec.check) ? drawingSpec.check : [drawingSpec.check];
@@ -505,7 +516,7 @@
     }
     return {
       status: ok ? "correct" : "incorrect",
-      messages: ok ? ["Correct! Your drawing meets every condition."] : messages,
+      messages: ok ? [T("Correct! Your drawing meets every condition.")] : messages,
       tips,
       highlight: [...highlight],
     };

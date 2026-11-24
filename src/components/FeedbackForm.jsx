@@ -1,28 +1,30 @@
 import React, { useMemo, useState } from "react";
+import { useT } from "../i18n";
 
+// Fields give either `placeholder` (text) or `placeholderKey` (an i18n key).
 const defaultFields = [
   {
     name: "message",
     type: "textarea",
-    placeholder: "Leave a message...",
+    placeholderKey: "feedback.message",
     rows: 3,
     className: "feedback-textarea",
   },
   {
     name: "name",
     type: "text",
-    placeholder: "Your name",
+    placeholderKey: "feedback.name",
   },
   {
     name: "email",
     type: "email",
-    placeholder: "Your email (optional)",
+    placeholderKey: "feedback.email",
   },
 ];
 
 export default function FeedbackForm({
-  title = "Questions & Feedback",
-  buttonText = "Comment",
+  title,
+  buttonText,
   fields = defaultFields,
   onSubmit,
   className = "",
@@ -38,6 +40,7 @@ export default function FeedbackForm({
   );
 
   const [formData, setFormData] = useState(initialState);
+  const t = useT();
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -55,16 +58,19 @@ export default function FeedbackForm({
   return (
     <section className={`feedback-section ${className}`.trim()}>
       <div className="feedback-shell">
-        <h2 className="feedback-title">{title}</h2>
+        <h2 className="feedback-title">{title ?? t("feedback.title")}</h2>
 
         <form className="feedback-form" onSubmit={handleSubmit}>
           {fields.map((field) => {
+            const placeholder = field.placeholderKey
+              ? t(field.placeholderKey)
+              : field.placeholder;
             const commonProps = {
               key: field.name,
               name: field.name,
               value: formData[field.name] ?? "",
               onChange: handleChange,
-              placeholder: field.placeholder,
+              placeholder,
               className: `feedback-input ${field.className || ""}`.trim(),
             };
 
@@ -73,7 +79,7 @@ export default function FeedbackForm({
                 <textarea
                   {...commonProps}
                   rows={field.rows || 3}
-                  aria-label={field.placeholder}
+                  aria-label={placeholder}
                 />
               );
             }
@@ -82,14 +88,14 @@ export default function FeedbackForm({
               <input
                 {...commonProps}
                 type={field.type || "text"}
-                aria-label={field.placeholder}
+                aria-label={placeholder}
               />
             );
           })}
 
           <div className="feedback-actions">
             <button type="submit" className="feedback-submit">
-              {buttonText}
+              {buttonText ?? t("feedback.submit")}
             </button>
           </div>
         </form>

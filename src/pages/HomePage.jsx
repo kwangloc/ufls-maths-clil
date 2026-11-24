@@ -9,24 +9,24 @@ import {
   Star,
   UsersRound,
 } from "lucide-react";
+import { html, useT } from "../i18n";
 
 export default function HomePage({ navigate }) {
+  const t = useT();
   return (
     <section className="home-page hunt-homepage">
       <div className="hunt-hero">
         <div className="hunt-copy">
-          <h1>Welcome to The Hunt</h1>
-          <p className="hunt-quote">"Hunt the terms, grasp Mathematics"</p>
-          <p className="hunt-sub">
-            — assisting you with Mathematics teaching materials.
-          </p>
+          <h1>{t("home.welcome")}</h1>
+          <p className="hunt-quote">{t("home.quote")}</p>
+          <p className="hunt-sub">{t("home.sub")}</p>
         </div>
 
         <img
           className="hunt-illustration-image"
           src="/Home-search-logo.svg"
-          alt="Home search logo"
-          aria-label="Home search logo"
+          alt={t("home.logoAlt")}
+          aria-label={t("home.logoAlt")}
         />
       </div>
 
@@ -35,28 +35,19 @@ export default function HomePage({ navigate }) {
           <div className="info-avatar">
             <UserRound size={28} strokeWidth={2.2} />
           </div>
-          <p>
-            The Hunt is a dedicated digital hub designed specifically for
-            educators teaching Secondary school Mathematics in English.
-          </p>
+          <p>{t("home.info1")}</p>
         </div>
 
         <div className="info-panel info-panel-alt">
           <div className="info-icon">
             <BookOpen size={36} />
           </div>
-          <p>
-            Based on the Kết nối tri thức với cuộc sống curriculum, our platform
-            provides you with practical, ready-to-use resources to make your
-            bilingual lessons engaging and effective.
-          </p>
+          <p>{t("home.info2")}</p>
         </div>
       </div>
 
       <div className="section-heading">
-        <h2>
-          Where will we <em>start?</em>
-        </h2>
+        <h2 {...html("home.start")} />
       </div>
 
       <div className="feature-grid">
@@ -69,12 +60,10 @@ export default function HomePage({ navigate }) {
             size={44}
             strokeWidth={1.3}
           />
-          <strong>Maths terms</strong>
-          <p>
-            Discover key concepts in English, with examples and pronunciation.
-          </p>
+          <strong>{t("section.terms")}</strong>
+          <p>{t("home.terms.text")}</p>
           <span className="feature-bottom">
-            Explore glossary <ArrowRight size={15} />
+            {t("home.terms.cta")} <ArrowRight size={15} />
           </span>
         </button>
 
@@ -87,10 +76,10 @@ export default function HomePage({ navigate }) {
             size={44}
             strokeWidth={1.3}
           />
-          <strong>Flashcards</strong>
-          <p>Flip each card, test your memory, and make new words stick.</p>
+          <strong>{t("section.flashcards")}</strong>
+          <p>{t("home.flashcards.text")}</p>
           <span className="feature-bottom">
-            Start practising <ArrowRight size={15} />
+            {t("home.flashcards.cta")} <ArrowRight size={15} />
           </span>
         </button>
 
@@ -103,10 +92,10 @@ export default function HomePage({ navigate }) {
             size={44}
             strokeWidth={1.3}
           />
-          <strong>Worksheets</strong>
-          <p>Find lesson materials and continue learning beyond the screen.</p>
+          <strong>{t("section.worksheets")}</strong>
+          <p>{t("home.worksheets.text")}</p>
           <span className="feature-bottom">
-            Browse resources <ArrowRight size={15} />
+            {t("home.worksheets.cta")} <ArrowRight size={15} />
           </span>
         </button>
 
@@ -115,10 +104,10 @@ export default function HomePage({ navigate }) {
           onClick={() => navigate("tips")}
         >
           <Star className="feature-card-icon" size={44} strokeWidth={1.3} />
-          <strong>Teaching tips</strong>
-          <p>Find practical ideas for engaging, language-rich maths lessons.</p>
+          <strong>{t("section.tips")}</strong>
+          <p>{t("home.tips.text")}</p>
           <span className="feature-bottom">
-            Explore teaching tips <ArrowRight size={15} />
+            {t("home.tips.cta")} <ArrowRight size={15} />
           </span>
         </button>
 
@@ -131,10 +120,10 @@ export default function HomePage({ navigate }) {
             size={44}
             strokeWidth={1.3}
           />
-          <strong>About us</strong>
-          <p>Get to know about us</p>
+          <strong>{t("section.about")}</strong>
+          <p>{t("home.about.text")}</p>
           <span className="feature-bottom">
-            Learn about us <ArrowRight size={15} />
+            {t("home.about.cta")} <ArrowRight size={15} />
           </span>
         </button>
       </div>

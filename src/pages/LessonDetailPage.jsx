@@ -6,6 +6,7 @@ import {
   Volume2,
 } from "lucide-react";
 import EmptyState from "../components/EmptyState";
+import { html, useT } from "../i18n";
 
 const REAL_LIFE_RESOURCES = {
   1: {
@@ -43,12 +44,13 @@ export default function LessonDetailPage({
   setSearch,
   onLessonChange,
 }) {
+  const t = useT();
   const filteredTerms = useMemo(() => {
-    return terms.filter((t) => {
+    return terms.filter((term) => {
       const text =
-        `${t.english} ${t.vietnamese} ${t.example} ${t.ipa} ${t.lesson}`.toLowerCase();
+        `${term.english} ${term.vietnamese} ${term.example} ${term.ipa} ${term.lesson}`.toLowerCase();
       const matchesSearch = text.includes(search.toLowerCase());
-      const matchesLesson = lesson === "all" || t.lesson === lesson;
+      const matchesLesson = lesson === "all" || term.lesson === lesson;
       return matchesSearch && matchesLesson;
     });
   }, [search, lesson, terms]);
@@ -69,10 +71,10 @@ export default function LessonDetailPage({
       <div className="page-heading">
         <div>
           <div className="eyebrow">
-            <Calculator size={14} /> YOUR MATHS GLOSSARY
+            <Calculator size={14} /> {t("terms.eyebrow")}
           </div>
-          <h1>{lesson === "all" ? "Maths terms" : lesson}</h1>
-          <p>Build your mathematical vocabulary in English and Vietnamese.</p>
+          <h1>{lesson === "all" ? t("section.terms") : lesson}</h1>
+          <p>{t("terms.description")}</p>
         </div>
       </div>
 
@@ -82,13 +84,13 @@ export default function LessonDetailPage({
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search a term, translation or example..."
+            placeholder={t("terms.search")}
           />
           {search && (
             <button
               type="button"
               className="clear-search-button"
-              aria-label="Clear search"
+              aria-label={t("terms.clearSearch")}
               onClick={() => setSearch("")}
             >
               ×
@@ -96,12 +98,12 @@ export default function LessonDetailPage({
           )}
         </div>
         <label className="select-wrap">
-          <span>Lesson</span>
+          <span>{t("terms.lessonPicker")}</span>
           <select
             value={lesson}
             onChange={(e) => onLessonChange(e.target.value)}
           >
-            <option value="all">All lessons</option>
+            <option value="all">{t("allLessons")}</option>
             {lessons.map((item) => (
               <option key={item} value={item}>
                 {item}
@@ -113,38 +115,37 @@ export default function LessonDetailPage({
       </div>
 
       <div className="results-line">
-        <span>
-          <strong>{filteredTerms.length}</strong> terms found
-        </span>
-        <span>English ↔ Vietnamese</span>
+        <span {...html("terms.found", { count: filteredTerms.length })} />
+        <span>{t("terms.direction")}</span>
       </div>
 
       <div className="terms-table-wrap">
         <table className="terms-table">
           <thead>
             <tr>
-              <th>ENGLISH TERM</th>
-              <th>VIETNAMESE</th>
-              <th>EXAMPLE</th>
-              <th>IPA</th>
+              <th>{t("terms.colEnglish")}</th>
+              <th>{t("terms.colVietnamese")}</th>
+              <th>{t("terms.colExample")}</th>
+              <th>{t("terms.colIpa")}</th>
               <th></th>
             </tr>
           </thead>
           <tbody>
-            {filteredTerms.map((t, i) => (
-              <tr key={`${t.id}-${i}`}>
+            {filteredTerms.map((term, i) => (
+              <tr key={`${term.id}-${i}`}>
                 <td>
-                  <div className="term-en">{t.english || "—"}</div>
-                  <div className="term-lesson">{t.lesson}</div>
+                  <div className="term-en">{term.english || "—"}</div>
+                  <div className="term-lesson">{term.lesson}</div>
                 </td>
-                <td className="term-vi">{t.vietnamese || "—"}</td>
-                <td className="term-example">{t.example || "—"}</td>
-                <td className="term-ipa">{t.ipa || "—"}</td>
+                <td className="term-vi">{term.vietnamese || "—"}</td>
+                <td className="term-example">{term.example || "—"}</td>
+                <td className="term-ipa">{term.ipa || "—"}</td>
                 <td>
                   <button
                     className="icon-button"
-                    title="Hear English pronunciation"
-                    onClick={() => speak(t.english)}
+                    title={t("terms.hear")}
+                    aria-label={t("terms.hear")}
+                    onClick={() => speak(term.english)}
                   >
                     <Volume2 size={17} />
                   </button>
@@ -154,7 +155,7 @@ export default function LessonDetailPage({
           </tbody>
         </table>
         {!filteredTerms.length && (
-          <EmptyState text="No terms match your search. Try another keyword." />
+          <EmptyState text={t("terms.noMatch")} />
         )}
       </div>
 
@@ -164,7 +165,7 @@ export default function LessonDetailPage({
           aria-labelledby={`real-life-title-${lessonNumber}`}
         >
           <div className="real-life-resource-preview">
-            <h2 id={`real-life-title-${lessonNumber}`}>Real-life Maths</h2>
+            <h2 id={`real-life-title-${lessonNumber}`}>{t("terms.realLife")}</h2>
             <img src={realLifeResource.image} alt={realLifeResource.alt} />
             {realLifeResource.previewHref ? (
               <a
@@ -172,30 +173,26 @@ export default function LessonDetailPage({
                 href={realLifeResource.previewHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Preview the Real-life Maths PowerPoint presentation for Lesson ${lessonNumber}`}
+                aria-label={t("terms.previewLabel", { number: lessonNumber })}
               >
-                PREVIEW NOW
+                {t("terms.previewNow")}
               </a>
             ) : (
               <button
                 className="real-life-download"
                 type="button"
                 disabled
-                aria-label={`Presentation preview for Lesson ${lessonNumber} coming soon`}
+                aria-label={t("terms.previewSoonLabel", { number: lessonNumber })}
               >
-                PREVIEW COMING SOON
+                {t("terms.previewSoon")}
               </button>
             )}
           </div>
           <div className="real-life-resource-description">
-            <p>
-              Bring Math to our life! Explore our ready-to-use PowerPoint
-              slideshow designed to teach Mathematics through daily, real-world
-              scenarios.
-            </p>
+            <p>{t("terms.realLifeText")}</p>
             <ul>
-              <li>Feel free to download and customize according to your preference</li>
-              <li>Assist you as a source of lesson plans</li>
+              <li>{t("terms.realLifeItem1")}</li>
+              <li>{t("terms.realLifeItem2")}</li>
             </ul>
           </div>
         </section>

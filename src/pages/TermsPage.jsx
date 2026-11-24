@@ -4,9 +4,12 @@ import VolumeChapterPage from "../components/VolumeChapterPage";
 import {
   CHAPTER_LESSON_RANGES,
   getChapterById,
+  getChapterLabel,
 } from "../constants/chapterMeta";
+import { html, useT } from "../i18n";
 
 export function TermsChapterPage({ chapterId, lessons, onOpenLesson }) {
+  const t = useT();
   const chapter = getChapterById(chapterId);
   const lessonRange = CHAPTER_LESSON_RANGES[chapterId];
   const lessonList = useMemo(
@@ -25,18 +28,16 @@ export function TermsChapterPage({ chapterId, lessons, onOpenLesson }) {
       <div className="page-heading">
         <div>
           <div className="eyebrow">
-            <Calculator size={14} /> YOUR MATHS GLOSSARY
+            <Calculator size={14} /> {t("terms.eyebrow")}
           </div>
-          <h1>
-            Maths terms, <em>made clear.</em>
-          </h1>
-          <p>Build your mathematical vocabulary in English and Vietnamese.</p>
+          <h1 {...html("terms.title")} />
+          <p>{t("terms.description")}</p>
         </div>
       </div>
 
       <div className="chapter-detail-header">
         <div className="chapter-detail-title">
-          <span>{chapter.label}</span>
+          <span>{getChapterLabel(chapter)}</span>
           <h2>{chapter.title}</h2>
         </div>
       </div>
@@ -55,14 +56,14 @@ export function TermsChapterPage({ chapterId, lessons, onOpenLesson }) {
               </span>
               <strong>{item}</strong>
               <span className="resource-link">
-                Open lesson <ArrowRight size={15} />
+                {t("terms.openLesson")} <ArrowRight size={15} />
               </span>
             </button>
           ))}
         </div>
       ) : (
         <div className="empty-chapter-panel">
-          No lessons available yet for this chapter.
+          {t("terms.noLessons")}
         </div>
       )}
     </section>
@@ -70,15 +71,16 @@ export function TermsChapterPage({ chapterId, lessons, onOpenLesson }) {
 }
 
 export default function TermsPage({ lessons, onOpenChapter }) {
+  const t = useT();
   return (
     <VolumeChapterPage
       eyebrow={
         <>
-          <Calculator size={14} /> YOUR MATHS GLOSSARY
+          <Calculator size={14} /> {t("terms.eyebrow")}
         </>
       }
-      title="Maths terms, <em>made clear.</em>"
-      description="Build your mathematical vocabulary in English and Vietnamese."
+      title={t("terms.title")}
+      description={t("terms.description")}
       volumeId="volume-1"
       onOpenChapter={onOpenChapter}
     />

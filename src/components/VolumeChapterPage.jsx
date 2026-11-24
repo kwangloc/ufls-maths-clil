@@ -1,5 +1,10 @@
 import React from "react";
-import { VOLUMES } from "../constants/chapterMeta";
+import {
+  VOLUMES,
+  getChapterLabel,
+  getVolumeLabel,
+} from "../constants/chapterMeta";
+import { useT } from "../i18n";
 
 export default function VolumeChapterPage({
   eyebrow,
@@ -8,6 +13,7 @@ export default function VolumeChapterPage({
   onOpenChapter,
   chapterContent,
 }) {
+  useT();
   return (
     <section className="page-section">
       <div className="page-heading">
@@ -25,7 +31,7 @@ export default function VolumeChapterPage({
           return (
             <div className="volume-chapter-column" key={volume.id}>
               <div className="chapter-volume-wrap">
-                <div className="volume-pill">{volume.label}</div>
+                <div className="volume-pill">{getVolumeLabel(volume)}</div>
               </div>
 
               <div className="chapter-selector-grid">
@@ -36,7 +42,7 @@ export default function VolumeChapterPage({
                     className="chapter-choice"
                     onClick={() => onOpenChapter(chapter.id)}
                   >
-                    <span className="chapter-label">{chapter.label}</span>
+                    <span className="chapter-label">{getChapterLabel(chapter)}</span>
                     <span className="chapter-title">{chapter.title}</span>
                   </button>
                 ))}

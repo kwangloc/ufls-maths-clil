@@ -1,3 +1,8 @@
+import { t } from "../i18n";
+
+// `label` fields are the English labels; show them with getVolumeLabel and
+// getChapterLabel so they follow the interface language. Titles are content
+// and stay in English.
 export const VOLUMES = [
   {
     id: "volume-1",
@@ -92,7 +97,21 @@ export function getChapterIdForLesson(lessonNumber) {
   )?.[0];
 }
 
-// "Chapter IV:" -> "Chapter IV", for short labels such as breadcrumbs.
+function getChapterRoman(chapter) {
+  return /Chapter ([IVX]+)/.exec(chapter.label)?.[1] ?? "";
+}
+
+// "Chapter IV:" / "Chương IV:", for chapter buttons and headings.
+export function getChapterLabel(chapter) {
+  return t("chapter.label", { roman: getChapterRoman(chapter) });
+}
+
+// "Volume 1" / "Tập 1".
+export function getVolumeLabel(volume) {
+  return t("volume", { number: /\d+/.exec(volume.label)?.[0] ?? "" });
+}
+
+// "Chapter IV" / "Chương IV", for short labels such as breadcrumbs.
 export function getChapterShortLabel(chapterId) {
-  return getChapterById(chapterId).label.replace(/:$/, "");
+  return t("chapter.short", { roman: getChapterRoman(getChapterById(chapterId)) });
 }

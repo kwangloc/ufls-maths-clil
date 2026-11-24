@@ -1,10 +1,10 @@
 @import "./header.css";
 @import "./learning-path.css";
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
 @import "typeface-glacial-indifference";
 
 :root {
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-body);
   color: #25342d;
   background: #edf3ee;
   line-height: 1.4;
@@ -385,7 +385,6 @@ select:focus-visible {
   line-height: 1.1;
   font-weight: 600;
   color: #2a1d72;
-  font-style: italic;
 }
 
 .hunt-sub {
@@ -1027,7 +1026,7 @@ select:focus-visible {
   border: 0;
   border-radius: 22px;
   background: #fff;
-  font-family: "Glacial Indifference", sans-serif;
+  font-family: var(--font-feature);
   box-shadow: none;
 }
 

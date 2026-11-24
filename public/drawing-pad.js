@@ -36,7 +36,13 @@
   const MAX_ZOOM = ZOOM_LEVELS[ZOOM_LEVELS.length - 1];
   const MIN_STROKE_PX = 1.2; // thinnest drawn line on screen, in CSS px
   const MAX_BACKING = 4096; // largest canvas side in device pixels
-  const FONT = '"DM Sans", "Segoe UI", sans-serif';
+  // Interface text in the page's language (public/worksheet-i18n.js).
+  const T = (text, vars) =>
+    globalThis.MathsI18n
+      ? globalThis.MathsI18n.t(text, vars)
+      : text.replace(/\{(\w+)\}/g, (match, name) => (vars && name in vars ? String(vars[name]) : match));
+
+  const FONT = '"DM Sans", "Be Vietnam Pro", "Segoe UI", sans-serif';
   const GIVEN_COLOR = "#1f8fc9";
   const HIGHLIGHT_COLOR = "#d03b2a";
   const SELECT_COLOR = "#2d8a4e";
@@ -555,7 +561,7 @@
     const spec = readSpec(options.spec || options.background);
     const H = spec.height;
     const readOnly = Boolean(options.readOnly);
-    const label = options.label || "Drawing area";
+    const label = options.label || T("Drawing area");
     const filename = (options.filename || "drawing").replace(/[\\/:*?"<>|]+/g, "-");
     const onChange = typeof options.onChange === "function" ? options.onChange : () => {};
     const fixedSegments = givenSegments(spec.given, H);
@@ -642,15 +648,15 @@
       const toolbox = document.createElement("div");
       toolbox.className = "drawing-toolbox";
       toolbox.setAttribute("role", "toolbar");
-      toolbox.setAttribute("aria-label", "Drawing tools");
+      toolbox.setAttribute("aria-label", T("Drawing tools"));
       toolbox.setAttribute("aria-orientation", "vertical");
 
       const iconButton = (name, title, icon, handler) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "tool-button";
-        button.title = title;
-        button.setAttribute("aria-label", name);
+        button.title = T(title);
+        button.setAttribute("aria-label", T(name));
         button.innerHTML = icon; // static SVG from ICONS, never user data
         button.addEventListener("click", handler);
         toolbox.append(button);
@@ -666,7 +672,7 @@
       for (const definition of TOOLS) {
         const button = iconButton(
           definition.label,
-          `${definition.label} (${definition.key.toUpperCase()})`,
+          `${T(definition.label)} (${definition.key.toUpperCase()})`,
           ICONS[definition.id],
           () => selectTool(definition.id),
         );
@@ -682,14 +688,14 @@
       const colorRow = document.createElement("div");
       colorRow.className = "toolbox-colors";
       colorRow.setAttribute("role", "group");
-      colorRow.setAttribute("aria-label", "Colour");
+      colorRow.setAttribute("aria-label", T("Colour"));
       for (const definition of COLORS) {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "drawing-swatch";
         button.style.setProperty("--swatch", definition.value);
-        button.title = definition.name;
-        button.setAttribute("aria-label", definition.name);
+        button.title = T(definition.name);
+        button.setAttribute("aria-label", T(definition.name));
         button.addEventListener("click", () => selectColor(definition.value));
         colorButtons.set(definition.value, button);
         colorRow.append(button);
@@ -834,7 +840,7 @@
 
     function setHint(text) {
       const definition = TOOLS.find((entry) => entry.id === tool);
-      hint.textContent = text || `${definition.label}: ${definition.hint}`;
+      hint.textContent = text || `${T(definition.label)}: ${T(definition.hint)}`;
     }
 
     function updateButtons() {
@@ -1042,8 +1048,8 @@
       props.append(title);
 
       if (item.type === "segment") {
-        title.textContent = "Line";
-        fields.length = numberField("Length", "cm", segmentLength(item), 0.1, 0.1, 40, (cm) =>
+        title.textContent = T("Line");
+        fields.length = numberField(T("Length"), "cm", segmentLength(item), 0.1, 0.1, 40, (cm) =>
           editSelected((next) => {
             const length = dist(next.a, next.b);
             if (length === 0) return null;
@@ -1052,7 +1058,7 @@
             return next;
           }),
         );
-        fields.angle = numberField("Angle", "°", segmentDegrees(item), 1, 0, 180, (degrees) =>
+        fields.angle = numberField(T("Angle"), "°", segmentDegrees(item), 1, 0, 180, (degrees) =>
           editSelected((next) => {
             const length = dist(next.a, next.b);
             // Keep the end on the same side of the first end as it is now.
@@ -1066,37 +1072,37 @@
         );
         const note = document.createElement("span");
         note.className = "drawing-prop-note";
-        note.textContent = "The first end stays in place.";
+        note.textContent = T("The first end stays in place.");
         props.append(fields.length.wrap, fields.angle.wrap, note);
       } else if (item.type === "circle") {
-        title.textContent = "Circle";
-        fields.radius = numberField("Radius", "cm", round(item.r / CM, 2), 0.1, 0.1, 30, (cm) =>
+        title.textContent = T("Circle");
+        fields.radius = numberField(T("Radius"), "cm", round(item.r / CM, 2), 0.1, 0.1, 30, (cm) =>
           editSelected((next) => ({ ...next, r: cm * CM })),
         );
         props.append(fields.radius.wrap);
       } else if (item.type === "point") {
-        title.textContent = "Point";
-        fields.label = textField("Name", item.label, 6, (value) =>
+        title.textContent = T("Point");
+        fields.label = textField(T("Name"), item.label, 6, (value) =>
           editSelected((next) => ({ ...next, label: value.trim().slice(0, 6) })),
         );
         props.append(fields.label.wrap);
       } else if (item.type === "text") {
-        title.textContent = "Text";
-        fields.text = textField("Text", item.text, 40, (value) =>
+        title.textContent = T("Text");
+        fields.text = textField(T("Text"), item.text, 40, (value) =>
           editSelected((next) => (value.trim() ? { ...next, text: value.trim().slice(0, 40) } : null)),
         );
         props.append(fields.text.wrap);
       } else {
-        title.textContent = "Freehand line";
+        title.textContent = T("Freehand line");
         const note = document.createElement("span");
         note.className = "drawing-prop-note";
-        note.textContent = "Drag it to move it.";
+        note.textContent = T("Drag it to move it.");
         props.append(note);
       }
 
       const remove = document.createElement("button");
       remove.type = "button";
-      remove.textContent = "Delete";
+      remove.textContent = T("Delete");
       remove.addEventListener("click", deleteSelected);
       props.append(remove);
     }
@@ -1121,7 +1127,7 @@
 
     function addItem(item) {
       if (items.length >= MAX_ITEMS) {
-        setHint("This drawing is full. Erase something or clear it to keep drawing.");
+        setHint(T("This drawing is full. Erase something or clear it to keep drawing."));
         return;
       }
       remember();
@@ -1147,7 +1153,7 @@
 
     function clearDrawing() {
       if (!items.length) return;
-      if (!window.confirm("Clear your drawing?")) return;
+      if (!window.confirm(T("Clear your drawing?"))) return;
       remember();
       items = [];
       selected = -1;
@@ -1193,7 +1199,7 @@
       input.className = "drawing-text-input";
       input.value = initial;
       input.maxLength = maxLength;
-      input.setAttribute("aria-label", maxLength <= 6 ? "Point name" : "Text to add");
+      input.setAttribute("aria-label", maxLength <= 6 ? T("Point name") : T("Text to add"));
       // The canvas fills the board, so board coordinates = screen coordinates.
       input.style.left = `${(at[0] - originX) * scale}px`;
       input.style.top = `${(at[1] - originY) * scale}px`;
@@ -1388,8 +1394,8 @@
       zoomOutButton.disabled = zoom <= MIN_ZOOM;
       const fullscreen = isFullscreen();
       fullscreenButton.setAttribute("aria-pressed", String(fullscreen));
-      fullscreenButton.setAttribute("aria-label", fullscreen ? "Exit full screen" : "Full screen");
-      fullscreenButton.title = fullscreen ? "Exit full screen (F or Esc)" : "Full screen (F)";
+      fullscreenButton.setAttribute("aria-label", fullscreen ? T("Exit full screen") : T("Full screen"));
+      fullscreenButton.title = fullscreen ? T("Exit full screen (F or Esc)") : T("Full screen (F)");
       fullscreenButton.innerHTML = fullscreen ? ICONS.exitFullscreen : ICONS.fullscreen;
     }
 
@@ -1425,7 +1431,7 @@
       if (isFullscreen()) {
         document.exitFullscreen().catch(() => {});
       } else if (element.requestFullscreen) {
-        element.requestFullscreen().catch(() => setHint("Full screen is not available in this browser."));
+        element.requestFullscreen().catch(() => setHint(T("Full screen is not available in this browser.")));
       }
     }
 
@@ -1571,9 +1577,9 @@
           }
           items[selected] = next;
           if (next.type === "segment") {
-            setHint(`Length ${formatCm(dist(next.a, next.b))}, angle ${Math.round(segmentAngle(next.a, next.b))}°`);
+            setHint(T("Length {length}, angle {angle}°", { length: formatCm(dist(next.a, next.b)), angle: Math.round(segmentAngle(next.a, next.b)) }));
           } else if (next.type === "circle") {
-            setHint(`Radius ${formatCm(next.r)}`);
+            setHint(T("Radius {radius}", { radius: formatCm(next.r) }));
           }
           updateProps();
           render();
@@ -1583,12 +1589,12 @@
           const end = segmentEnd(drag.start, raw, event);
           drag.end = end.p;
           hover = end;
-          setHint(`Length ${formatCm(dist(drag.start, drag.end))}, angle ${Math.round(segmentAngle(drag.start, drag.end))}°`);
+          setHint(T("Length {length}, angle {angle}°", { length: formatCm(dist(drag.start, drag.end)), angle: Math.round(segmentAngle(drag.start, drag.end)) }));
         } else if (drag.type === "circle") {
           drag.pointer = raw;
           drag.radius = circleRadius(drag.center, raw, event);
           hover = null;
-          setHint(`Radius ${formatCm(drag.radius)}`);
+          setHint(T("Radius {radius}", { radius: formatCm(drag.radius) }));
         } else if (drag.type === "pen") {
           const pts = drag.item.points;
           if (dist(raw, [pts[pts.length - 2], pts[pts.length - 1]]) >= 1.5) pts.push(raw[0], raw[1]);

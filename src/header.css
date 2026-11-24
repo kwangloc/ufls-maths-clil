@@ -1,6 +1,20 @@
 /* Site header, shared by the app (styles.css imports this file) and the
    standalone worksheet.html page (via src/site-header.jsx). */
 
+/* Fonts. DM Sans and Glacial Indifference have no Vietnamese letters, so
+   Be Vietnam Pro supplies them: it fills in missing letters (ữ, ắ, ậ...) in
+   English mode and is the main font when the interface is Vietnamese
+   (<html lang="vi">, set by src/i18n.js and public/worksheet-i18n.js). */
+:root {
+  --font-body: "DM Sans", "Be Vietnam Pro", sans-serif;
+  --font-feature: "Glacial Indifference", "Be Vietnam Pro", sans-serif;
+}
+
+:root:lang(vi) {
+  --font-body: "Be Vietnam Pro", "DM Sans", sans-serif;
+  --font-feature: "Be Vietnam Pro", sans-serif;
+}
+
 .horizontal-header {
   position: sticky;
   top: 0;
@@ -10,7 +24,7 @@
   justify-content: space-between;
   gap: 40px;
   padding: 4px 20px 4px 30px;
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-body);
   line-height: 1.4;
   background: rgba(246, 247, 244, 0.96);
   border: 1px solid rgba(154, 165, 157, 0.7);
@@ -152,6 +166,127 @@
   font-weight: 600;
 }
 
+/* Language switcher: flag + EN/VN, opening a menu with the full names. */
+.language-switcher {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.language-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid rgba(154, 165, 157, 0.55);
+  border-radius: 999px;
+  background: #fff;
+  color: #293c37;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.language-button:hover,
+.language-switcher.open .language-button {
+  background: #eef6ee;
+  border-color: #8cc9a4;
+  color: #2d684d;
+}
+
+.language-chevron {
+  transition: transform 0.18s ease;
+}
+
+.language-switcher.open .language-chevron {
+  transform: rotate(180deg);
+}
+
+.language-flag {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 24px;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(31, 42, 35, 0.15);
+}
+
+.language-flag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.language-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 60;
+  min-width: 200px;
+  padding: 10px;
+  border: 1px solid rgba(154, 165, 157, 0.45);
+  border-radius: 16px;
+  background: rgba(246, 247, 244, 0.98);
+  box-shadow: 0 12px 28px rgba(31, 42, 35, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.language-menu[hidden] {
+  display: none;
+}
+
+.language-menu-title {
+  padding: 2px 8px 8px;
+  color: #536e67;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.language-menu ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.language-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #172f39;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  transition: background 0.18s ease;
+}
+
+.language-option:hover {
+  background: #eef6ee;
+}
+
+.language-option.active {
+  background: #a9c8c1;
+}
+
+.language-option-name {
+  flex: 1;
+}
+
 @media (max-width: 1100px) {
   .top-nav {
     gap: 10px;
@@ -194,5 +329,8 @@
   }
   .grade-option-status {
     display: inline;
+  }
+  .language-switcher {
+    margin-left: auto;
   }
 }

@@ -31,6 +31,7 @@ import {
   RESOURCE_PAGES,
   buildUrl,
 } from "./routing";
+import { html, t, useT } from "./i18n";
 
 const DEFAULT_CHAPTER = "chapter-1";
 const terms = [...content.terms, ...volume2Terms];
@@ -98,26 +99,26 @@ function withRouteDefaults(route) {
 // The trail of pages leading to the current one, as routes. The last entry is
 // the current page.
 function getBreadcrumbRoutes({ page, chapter, lesson, tip, grade }) {
-  const home = { label: "Home", route: { page: PAGES.HOME } };
+  const home = { label: t("nav.home"), route: { page: PAGES.HOME } };
   const section = (sectionPage, label) => ({ label, route: { page: sectionPage } });
-  const terms = section(PAGES.TERMS, "Maths terms");
-  const flashcards = section(PAGES.FLASHCARDS, "Flashcards");
-  const worksheets = section(PAGES.WORKSHEETS, "Worksheets");
-  const tips = section(PAGES.TIPS, "Teaching tips");
+  const terms = section(PAGES.TERMS, t("section.terms"));
+  const flashcards = section(PAGES.FLASHCARDS, t("section.flashcards"));
+  const worksheets = section(PAGES.WORKSHEETS, t("section.worksheets"));
+  const tips = section(PAGES.TIPS, t("section.tips"));
   const current = (label) => ({ label });
 
   switch (page) {
     case PAGES.TERMS:
     case PAGES.FLASHCARDS:
     case PAGES.WORKSHEETS: {
-      const label = RESOURCE_PAGES[page];
+      const label = t(RESOURCE_PAGES[page]);
       if (grade === 6) return [home, current(label)];
-      return [home, section(page, label), current(`Grade ${grade}`)];
+      return [home, section(page, label), current(t("grade", { grade }))];
     }
     case PAGES.TERMS_CHAPTER:
       return [home, terms, current(getChapterShortLabel(chapter))];
     case PAGES.TERMS_LESSON: {
-      if (lesson === "all") return [home, terms, current("All lessons")];
+      if (lesson === "all") return [home, terms, current(t("allLessons"))];
       const lessonChapter = getChapterIdForLesson(
         Number(/^Lesson (\d+)/.exec(lesson)?.[1]),
       );
@@ -140,7 +141,7 @@ function getBreadcrumbRoutes({ page, chapter, lesson, tip, grade }) {
     case PAGES.WORKSHEETS_CHAPTER:
       return [home, worksheets, current(getChapterShortLabel(chapter))];
     case PAGES.TIPS:
-      return [home, current("Teaching tips")];
+      return [home, current(t("section.tips"))];
     case PAGES.TIPS_DETAIL:
       return [
         home,
@@ -148,13 +149,15 @@ function getBreadcrumbRoutes({ page, chapter, lesson, tip, grade }) {
         current(teachingTips.find((item) => item.id === tip)?.title ?? ""),
       ];
     case PAGES.ABOUT:
-      return [home, current("About us")];
+      return [home, current(t("section.about"))];
     default:
       return [];
   }
 }
 
 function App() {
+  // Re-render the whole app when the interface language changes.
+  useT();
   const [initialRoute] = useState(() => readRoute(window.location.search));
   const [page, setPage] = useState(initialRoute.page);
   const [search, setSearch] = useState("");
@@ -230,7 +233,7 @@ function App() {
   );
 
   const lessons = useMemo(
-    () => [...new Set(terms.map((t) => t.lesson))],
+    () => [...new Set(terms.map((term) => term.lesson))],
     [],
   );
 
@@ -244,7 +247,7 @@ function App() {
   function getLessonName(lessonNumber) {
     return (
       lessons.find((name) => name.startsWith(`Lesson ${lessonNumber}:`)) ??
-      `Lesson ${lessonNumber}`
+      t("lesson", { number: lessonNumber })
     );
   }
 
@@ -434,21 +437,22 @@ function App() {
   );
 }
 
+// `resource` is a RESOURCE_PAGES message key.
 function GradeComingSoon({ grade, resource, onExploreGradeSix }) {
+  const t = useT();
+  const resourceName = t(resource);
   return (
     <section className="page-section">
       <div className="grade-coming-soon">
-        <div className="eyebrow">{resource}</div>
-        <h1>
-          Grade {grade} <em>coming soon.</em>
-        </h1>
-        <p>We're preparing {resource.toLowerCase()} for this grade.</p>
+        <div className="eyebrow">{resourceName}</div>
+        <h1 {...html("grade.comingSoonTitle", { grade })} />
+        <p>{t("grade.preparing", { resource: t(`${resource}.inline`) })}</p>
         <button
           type="button"
           className="secondary-button"
           onClick={onExploreGradeSix}
         >
-          Explore Grade 6
+          {t("grade.exploreSix")}
         </button>
       </div>
     </section>
