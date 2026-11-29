@@ -1,6 +1,11 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
-import { VOLUMES } from "../constants/chapterMeta";
+import {
+  VOLUMES,
+  getChapterLabel,
+  getVolumeLabel,
+} from "../constants/chapterMeta";
+import { useT } from "../i18n";
 
 // Chapter cards show a topic-coloured dot and an arrow, on Maths terms,
 // Flashcards and Worksheets. Dot colours come from `topic` in chapterMeta.js.
@@ -12,6 +17,7 @@ export default function VolumeChapterPage({
   chapterContent,
   headingAside,
 }) {
+  useT();
   return (
     <section className="page-section">
       <div className="page-heading">
@@ -30,7 +36,7 @@ export default function VolumeChapterPage({
           return (
             <div className="volume-chapter-column" key={volume.id}>
               <div className="chapter-volume-wrap">
-                <div className="volume-pill">{volume.label}</div>
+                <div className="volume-pill">{getVolumeLabel(volume)}</div>
               </div>
 
               <div className="chapter-selector-grid">
@@ -41,24 +47,20 @@ export default function VolumeChapterPage({
                     className="chapter-choice"
                     onClick={() => onOpenChapter(chapter.id)}
                   >
-                    {(
-                      <span
-                        className={`chapter-dot chapter-dot--${chapter.topic ?? "number"}`}
-                        aria-hidden="true"
-                      />
-                    )}
+                    <span
+                      className={`chapter-dot chapter-dot--${chapter.topic ?? "number"}`}
+                      aria-hidden="true"
+                    />
                     <span className="chapter-text">
-                      <span className="chapter-label">{chapter.label}</span>
+                      <span className="chapter-label">{getChapterLabel(chapter)}</span>
                       <span className="chapter-title">{chapter.title}</span>
                     </span>
-                    {(
-                      <ArrowRight
-                        className="chapter-arrow"
-                        size={18}
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                      />
-                    )}
+                    <ArrowRight
+                      className="chapter-arrow"
+                      size={18}
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
                   </button>
                 ))}
               </div>

@@ -1,6 +1,7 @@
 import React from "react";
 import { ChevronRight } from "lucide-react";
 import { isPlainLeftClick } from "../routing";
+import { useT } from "../i18n";
 
 /**
  * items: [{ label, href?, onSelect? }]. The last item is the current page and
@@ -8,10 +9,11 @@ import { isPlainLeftClick } from "../routing";
  * tab; a plain click calls onSelect instead of reloading the app.
  */
 export default function Breadcrumb({ items }) {
+  const t = useT();
   if (items.length < 2) return null;
 
   return (
-    <nav className="breadcrumb" aria-label="Breadcrumb">
+    <nav className="breadcrumb" aria-label={t("breadcrumb")}>
       <ol>
         {items.map((item, index) => {
           const isCurrent = index === items.length - 1;

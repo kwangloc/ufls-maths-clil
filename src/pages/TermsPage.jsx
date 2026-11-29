@@ -2,17 +2,19 @@ import React from "react";
 import { Calculator } from "lucide-react";
 import VolumeChapterPage from "../components/VolumeChapterPage";
 import TermSearch from "../components/TermSearch";
+import { useT } from "../i18n";
 
 export default function TermsPage({ lessons, terms, onOpenChapter, onOpenLesson }) {
+  const t = useT();
   return (
     <VolumeChapterPage
       eyebrow={
         <>
-          <Calculator size={14} /> YOUR MATHS GLOSSARY
+          <Calculator size={14} /> {t("terms.eyebrow")}
         </>
       }
-      title="Maths terms, <em>made clear.</em>"
-      description="Build your mathematical vocabulary in English and Vietnamese."
+      title={t("terms.title")}
+      description={t("terms.description")}
       volumeId="volume-1"
       onOpenChapter={onOpenChapter}
       headingAside={<TermSearch terms={terms} onOpenLesson={onOpenLesson} />}

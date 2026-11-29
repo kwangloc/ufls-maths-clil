@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import fillTheGapVolume1 from "../data/fillTheGapVolume1.json";
 import fillTheGapVolume2 from "../data/fillTheGapVolume2.json";
+import { useT } from "../i18n";
 
 const fillTheGapLessons = [...fillTheGapVolume1, ...fillTheGapVolume2];
 
@@ -9,6 +10,7 @@ function normalizeAnswer(answer) {
 }
 
 export default function FillTheGap({ chapterId }) {
+  const t = useT();
   const [lessonIndex, setLessonIndex] = useState(0);
   const [filledAnswers, setFilledAnswers] = useState([]);
   const [selectedWord, setSelectedWord] = useState(null);
@@ -73,25 +75,29 @@ export default function FillTheGap({ chapterId }) {
 
   if (!lesson) {
     return (
-      <section className="fill-gap-screen" aria-label="Fill the gap exercise">
+      <section className="fill-gap-screen" aria-label={t("gap.exercise")}>
         <div className="empty-chapter-panel">
-          No fill the gap exercises available yet for this chapter.
+          {t("gap.none")}
         </div>
       </section>
     );
   }
 
   return (
-    <section className="fill-gap-screen" aria-label="Fill the gap exercise">
+    <section className="fill-gap-screen" aria-label={t("gap.exercise")}>
       <div className="fill-gap-heading">
         <div>
           <span className="fill-gap-eyebrow">
-            Lesson {lesson.lessonNumber} · {lessonIndex + 1} of {lessons.length}
+            {t("gap.position", {
+              number: lesson.lessonNumber,
+              index: lessonIndex + 1,
+              total: lessons.length,
+            })}
           </span>
           <h3>{lesson.title}</h3>
         </div>
         <label className="fill-gap-lesson-picker">
-          <span>Choose lesson</span>
+          <span>{t("gap.chooseLesson")}</span>
           <select
             value={lessonIndex}
             onChange={(event) => {
@@ -110,8 +116,8 @@ export default function FillTheGap({ chapterId }) {
         </label>
       </div>
 
-      <div className="fill-gap-word-bank" aria-label="Word bank">
-        <div className="fill-gap-bank-title">WORD BANK</div>
+      <div className="fill-gap-word-bank" aria-label={t("gap.wordBank")}>
+        <div className="fill-gap-bank-title">{t("gap.wordBankTitle")}</div>
         <div className="fill-gap-word-list">
           {lesson.wordBank.map((word) => {
             const isUsed = filledAnswers.includes(word);
@@ -136,16 +142,11 @@ export default function FillTheGap({ chapterId }) {
             );
           })}
         </div>
-        <p className="fill-gap-hint">
-          Drag a word into a blank, or select a word and tap a blank.
-        </p>
+        <p className="fill-gap-hint">{t("gap.hint")}</p>
       </div>
 
       <div className="fill-gap-exercise-card">
-        <div className="fill-gap-instructions">
-          Exercises: Fill in the blanks with the correct terms from the word
-          bank.
-        </div>
+        <div className="fill-gap-instructions">{t("gap.instructions")}</div>
         <ol className="fill-gap-exercise-list">
           {lesson.exercises.map((exercise, exerciseIndex) => {
             let exerciseGapIndex = 0;
@@ -174,7 +175,7 @@ export default function FillTheGap({ chapterId }) {
                       key={partIndex}
                       type="button"
                       className={`fill-gap-blank ${statusClass} ${value ? "filled" : ""}`}
-                      aria-label={`Blank ${currentGapIndex + 1}${value ? `: ${value}` : ""}`}
+                      aria-label={`${t("gap.blank", { number: currentGapIndex + 1 })}${value ? `: ${value}` : ""}`}
                       onClick={() => handleGapClick(currentGapIndex)}
                       onDragOver={(event) => event.preventDefault()}
                       onDrop={(event) => {
@@ -197,7 +198,7 @@ export default function FillTheGap({ chapterId }) {
 
       {isChecked && (
         <div className="fill-gap-answer-key" aria-live="polite">
-          <strong>Correct answers</strong>
+          <strong>{t("gap.correctAnswers")}</strong>
           <ol>
             {gapAnswers.map((answer, index) => (
               <li key={`${index}-${answer}`}>{answer}</li>
@@ -212,14 +213,14 @@ export default function FillTheGap({ chapterId }) {
           className="secondary-button"
           onClick={() => setIsChecked(true)}
         >
-          Check answers
+          {t("gap.check")}
         </button>
         <button
           type="button"
           className="primary-button"
           onClick={handleNextLesson}
         >
-          Next lesson
+          {t("gap.nextLesson")}
         </button>
       </div>
     </section>

@@ -5,6 +5,7 @@
 // A link is { label, detail?, route? , href?, disabled? }: `route` is an app
 // page (see routing.js), `href` is another page such as a worksheet.
 import { PAGES } from "./routing";
+import { t } from "./i18n";
 import {
   CHAPTER_LESSON_RANGES,
   CHAPTERS,
@@ -53,8 +54,8 @@ function comingSoon(label) {
 
 function worksheetShortName(worksheet) {
   return worksheet.isReview
-    ? `${getChapterShortLabel(worksheet.chapterId)} review`
-    : `Lesson ${worksheet.lessonNumber}`;
+    ? t("path.chapterReview", { chapter: getChapterShortLabel(worksheet.chapterId) })
+    : t("lesson", { number: worksheet.lessonNumber });
 }
 
 /**
@@ -69,25 +70,25 @@ export function getPathSteps({ chapterId, lessonNumber = null }) {
   let apply;
   if (lessonNumber) {
     apply = lessonWorksheet
-      ? { ...worksheetLink(lessonWorksheet, "Practice with worksheet"), detail: `Lesson ${lessonNumber}` }
-      : { ...comingSoon("Practice with worksheet"), detail: "Coming soon" };
+      ? { ...worksheetLink(lessonWorksheet, t("path.doWorksheet")), detail: t("lesson", { number: lessonNumber }) }
+      : { ...comingSoon(t("path.doWorksheet")), detail: t("comingSoon") };
   } else {
     apply = hasChapterWorksheets
-      ? { ...worksheetsChapterLink(chapterId, "Practice with worksheets"), detail: chapter }
-      : { ...comingSoon("Practice with worksheets"), detail: "Coming soon" };
+      ? { ...worksheetsChapterLink(chapterId, t("path.doWorksheets")), detail: chapter }
+      : { ...comingSoon(t("path.doWorksheets")), detail: t("comingSoon") };
   }
 
   return [
     {
       step: STEPS.LEARN,
       ...(lessonNumber
-        ? termsLessonLink(lessonNumber, "Learn the terms")
-        : termsChapterLink(chapterId, "Learn the terms")),
-      detail: lessonNumber ? `Lesson ${lessonNumber}` : chapter,
+        ? termsLessonLink(lessonNumber, t("path.learn"))
+        : termsChapterLink(chapterId, t("path.learn"))),
+      detail: lessonNumber ? t("lesson", { number: lessonNumber }) : chapter,
     },
     {
       step: STEPS.PRACTISE,
-      ...flashcardsLink(chapterId, "Practise with flashcards"),
+      ...flashcardsLink(chapterId, t("path.practise")),
       detail: chapter,
     },
     { step: STEPS.APPLY, ...apply },
@@ -95,14 +96,14 @@ export function getPathSteps({ chapterId, lessonNumber = null }) {
 }
 
 /** After the terms of one lesson: practise, then the worksheet. */
-export function getNextStepsForLesson(lessonNumber, getLessonName = (n) => `Lesson ${n}`) {
+export function getNextStepsForLesson(lessonNumber, getLessonName = (n) => t("lesson", { number: n })) {
   const chapterId = getChapterIdForLesson(lessonNumber);
   const chapter = getChapterShortLabel(chapterId);
   const worksheet = getWorksheetForLesson(lessonNumber);
   return {
     actions: [
-      flashcardsLink(chapterId, `Practise ${chapter} flashcards`),
-      ...(worksheet ? [worksheetLink(worksheet, `Do the Lesson ${lessonNumber} worksheet`)] : []),
+      flashcardsLink(chapterId, t("path.practiseChapter", { chapter })),
+      ...(worksheet ? [worksheetLink(worksheet, t("path.doLessonWorksheet", { number: lessonNumber }))] : []),
     ],
     previous: lessonNumber > 1
       ? termsLessonLink(lessonNumber - 1, getLessonName(lessonNumber - 1))
@@ -122,15 +123,15 @@ export function getNextStepsForChapter(chapterId) {
   return {
     actions: [
       ...(getWorksheetsForChapter(chapterId).length
-        ? [worksheetsChapterLink(chapterId, `Do the ${chapter} worksheets`)]
+        ? [worksheetsChapterLink(chapterId, t("path.doChapterWorksheets", { chapter }))]
         : []),
-      termsChapterLink(chapterId, `Review the ${chapter} terms`),
+      termsChapterLink(chapterId, t("path.reviewChapterTerms", { chapter })),
     ],
     previous: previousChapter
-      ? flashcardsLink(previousChapter.id, `${getChapterShortLabel(previousChapter.id)} flashcards`)
+      ? flashcardsLink(previousChapter.id, t("path.chapterFlashcards", { chapter: getChapterShortLabel(previousChapter.id) }))
       : null,
     next: nextChapter
-      ? flashcardsLink(nextChapter.id, `${getChapterShortLabel(nextChapter.id)} flashcards`)
+      ? flashcardsLink(nextChapter.id, t("path.chapterFlashcards", { chapter: getChapterShortLabel(nextChapter.id) }))
       : null,
   };
 }
@@ -152,15 +153,15 @@ export function getNextStepsForWorksheet(worksheetId) {
 
   let primary = null;
   if (next?.isReview) {
-    primary = worksheetLink(next, `Do the ${chapter} review`);
+    primary = worksheetLink(next, t("path.doChapterReview", { chapter }));
   } else if (nextLesson <= LAST_LESSON) {
-    primary = termsLessonLink(nextLesson, `Start Lesson ${nextLesson}: learn the terms`);
+    primary = termsLessonLink(nextLesson, t("path.startLesson", { number: nextLesson }));
   }
 
   return {
     actions: [
       ...(primary ? [primary] : []),
-      flashcardsLink(worksheet.chapterId, `Practise ${chapter} flashcards`),
+      flashcardsLink(worksheet.chapterId, t("path.practiseChapter", { chapter })),
     ],
     previous: previous ? worksheetLink(previous, worksheetShortName(previous)) : null,
     next: next ? worksheetLink(next, worksheetShortName(next)) : null,
@@ -177,7 +178,7 @@ export function getPathStepsForWorksheet(worksheetId) {
   });
   // A review is chapter-wide, but step 3 is this worksheet rather than the list.
   if (worksheet.isReview) {
-    steps[2] = { ...steps[2], ...worksheetLink(worksheet, "Practice with worksheet"), detail: worksheetShortName(worksheet), disabled: false };
+    steps[2] = { ...steps[2], ...worksheetLink(worksheet, t("path.doWorksheet")), detail: worksheetShortName(worksheet), disabled: false };
   }
   return steps;
 }

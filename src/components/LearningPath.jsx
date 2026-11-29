@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { buildUrl, isPlainLeftClick } from "../routing";
 import { STEPS } from "../learningPath";
+import { useT } from "../i18n";
 
 const STEP_ICONS = {
   [STEPS.LEARN]: BookOpen,
@@ -46,8 +47,9 @@ function PathLink({ link, onNavigate, className, children, ...rest }) {
 
 /** The three steps, with the current one highlighted and the others as links. */
 export function PathSteps({ steps, current, onNavigate }) {
+  const t = useT();
   return (
-    <nav className="path-steps" aria-label="Learning path">
+    <nav className="path-steps" aria-label={t("path.label")}>
       <ol>
         {steps.map((step, index) => {
           const Icon = STEP_ICONS[step.step];
@@ -86,11 +88,12 @@ export function PathSteps({ steps, current, onNavigate }) {
 
 /** Suggested next actions, then previous/next links. */
 export function NextSteps({ actions, previous, next, onNavigate }) {
+  const t = useT();
   if (!actions.length && !previous && !next) return null;
 
   return (
     <section className="next-steps" aria-labelledby="next-steps-title">
-      <h2 id="next-steps-title">What's next</h2>
+      <h2 id="next-steps-title">{t("path.whatsNext")}</h2>
       {actions.length > 0 && (
         <div className="next-steps-actions">
           {actions.map((action, index) => (
@@ -107,12 +110,12 @@ export function NextSteps({ actions, previous, next, onNavigate }) {
         </div>
       )}
       {(previous || next) && (
-        <nav className="path-pager" aria-label="Previous and next">
+        <nav className="path-pager" aria-label={t("path.previousNext")}>
           {previous ? (
             <PathLink link={previous} onNavigate={onNavigate} className="path-pager-link" rel="prev">
               <ArrowLeft size={16} aria-hidden="true" />
               <span>
-                <small>Previous</small>
+                <small>{t("path.previous")}</small>
                 {previous.label}
               </span>
             </PathLink>
@@ -122,7 +125,7 @@ export function NextSteps({ actions, previous, next, onNavigate }) {
           {next && (
             <PathLink link={next} onNavigate={onNavigate} className="path-pager-link is-next" rel="next">
               <span>
-                <small>Next</small>
+                <small>{t("path.next")}</small>
                 {next.label}
               </span>
               <ArrowRight size={16} aria-hidden="true" />

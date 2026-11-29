@@ -14,7 +14,8 @@ import volume2Terms from "../data/volume2Terms.json";
 import EmptyState from "../components/EmptyState";
 import VolumeChapterPage from "../components/VolumeChapterPage";
 import FillTheGap from "../components/FillTheGap";
-import { getChapterById } from "../constants/chapterMeta";
+import { getChapterById, getChapterLabel } from "../constants/chapterMeta";
+import { useT } from "../i18n";
 
 const REVIEW_KEY = "maths-clil-review-words";
 const STUDY_MODES = {
@@ -64,6 +65,7 @@ function shuffleArray(items) {
 // chapterId comes from the URL. The app gives this component a new key when the
 // chapter changes, so card position, search and study mode start fresh.
 export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
+  const t = useT();
   const selectedChapter = chapterId;
   const [search, setSearch] = useState("");
   const [cardIndex, setCardIndex] = useState(0);
@@ -206,9 +208,13 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
     : null;
 
   const frontLabel =
-    flipDirection === "eng-to-vie" ? "ENGLISH TERM" : "VIETNAMESE TERM";
+    flipDirection === "eng-to-vie"
+      ? t("flash.englishTerm")
+      : t("flash.vietnameseTerm");
   const backLabel =
-    flipDirection === "eng-to-vie" ? "VIETNAMESE" : "ENGLISH TERM";
+    flipDirection === "eng-to-vie"
+      ? t("flash.vietnamese")
+      : t("flash.englishTerm");
   const displayFront =
     flipDirection === "eng-to-vie"
       ? activeCard?.english
@@ -219,14 +225,22 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
       : activeCard?.english;
 
   const modeOptions = [
-    { id: STUDY_MODES.FLASHCARD, label: "Flashcard", icon: Layers3 },
+    { id: STUDY_MODES.FLASHCARD, label: t("flash.mode.flashcard"), icon: Layers3 },
     {
       id: STUDY_MODES.MULTIPLE_CHOICE,
-      label: "Multiple choice",
+      label: t("flash.mode.multipleChoice"),
       icon: Layers3,
     },
-    { id: STUDY_MODES.ACTIVE_RECALL, label: "Active recall", icon: Star },
-    { id: STUDY_MODES.FILL_THE_GAP, label: "Fill the gap", icon: ListChecks },
+    {
+      id: STUDY_MODES.ACTIVE_RECALL,
+      label: t("flash.mode.activeRecall"),
+      icon: Star,
+    },
+    {
+      id: STUDY_MODES.FILL_THE_GAP,
+      label: t("flash.mode.fillTheGap"),
+      icon: ListChecks,
+    },
   ];
 
   const progressValue = filteredCards.length
@@ -275,7 +289,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
   const activeRecallView = activeCard ? (
     <div className="active-recall-screen">
       <div className="active-recall-card">
-        <div className="active-recall-header">Fill in the English word</div>
+        <div className="active-recall-header">{t("flash.recallHeader")}</div>
         <div className="active-recall-word">{activeCard.vietnamese}</div>
 
         <div
@@ -301,21 +315,21 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
             }}
             readOnly={activeRecallStatus === "revealed"}
             className="active-recall-input"
-            placeholder="Type the English term"
-            aria-label="Type the English term"
+            placeholder={t("flash.recallPlaceholder")}
+            aria-label={t("flash.recallPlaceholder")}
           />
         </div>
 
         {activeRecallStatus === "incorrect" && (
           <div className="active-recall-feedback error">
-            Incorrect — the correct answer is{" "}
+            {t("flash.incorrect")}{" "}
             <strong>{activeCard.english}</strong>
           </div>
         )}
 
         {activeRecallStatus === "revealed" && (
           <div className="active-recall-feedback revealed">
-            Correct answer: <strong>{activeCard.english}</strong>
+            {t("flash.correctAnswer")} <strong>{activeCard.english}</strong>
           </div>
         )}
 
@@ -326,7 +340,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
             onClick={handleActiveRecallCheck}
             disabled={activeRecallStatus === "revealed"}
           >
-            Check
+            {t("flash.check")}
           </button>
           <button
             type="button"
@@ -335,13 +349,13 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
             }`}
             onClick={handleActiveRecallSkip}
           >
-            Skip
+            {t("flash.skip")}
           </button>
         </div>
       </div>
     </div>
   ) : (
-    <EmptyState text="No flashcards found. Try another search." />
+    <EmptyState text={t("flash.noCards")} />
   );
 
   const flashcardView = activeCard ? (
@@ -354,7 +368,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
           <div
             className="flashcard-progress-track"
             role="progressbar"
-            aria-label="Flashcard progress"
+            aria-label={t("flash.progress")}
             aria-valuemin={0}
             aria-valuemax={filteredCards.length}
             aria-valuenow={cardIndex + 1}
@@ -373,7 +387,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
           }}
           role="button"
           tabIndex={0}
-          aria-label="Flip flashcard"
+          aria-label={t("flash.flip")}
         >
           <div className="flashcard-inner">
             <div className="flashcard-face flashcard-front">
@@ -384,8 +398,8 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
                   event.stopPropagation();
                   toggleReviewWord(activeCard.id);
                 }}
-                aria-label="Mark word for review"
-                title="Mark for review"
+                aria-label={t("flash.markReview")}
+                title={t("flash.markReviewShort")}
               >
                 <Star size={16} fill="currentColor" />
               </button>
@@ -396,16 +410,14 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
                   event.stopPropagation();
                   speak(activeCard.english);
                 }}
-                aria-label="Listen to pronunciation"
-                title="Listen to pronunciation"
+                aria-label={t("flash.listen")}
+                title={t("flash.listen")}
               >
                 <Volume2 size={15} />
               </button>
               <span className="flashcard-label">{frontLabel}</span>
               <strong>{displayFront}</strong>
-              <span className="flip-hint">
-                Flip the card to see Vietnamese and example
-              </span>
+              <span className="flip-hint">{t("flash.hintFront")}</span>
             </div>
 
             <div className="flashcard-face flashcard-back">
@@ -416,8 +428,8 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
                   event.stopPropagation();
                   toggleReviewWord(activeCard.id);
                 }}
-                aria-label="Mark word for review"
-                title="Mark for review"
+                aria-label={t("flash.markReview")}
+                title={t("flash.markReviewShort")}
               >
                 <Star size={16} fill="currentColor" />
               </button>
@@ -428,8 +440,8 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
                   event.stopPropagation();
                   speak(activeCard.english);
                 }}
-                aria-label="Listen to pronunciation"
-                title="Listen to pronunciation"
+                aria-label={t("flash.listen")}
+                title={t("flash.listen")}
               >
                 <Volume2 size={15} />
               </button>
@@ -438,9 +450,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
               {activeCard.example && (
                 <span className="flash-example">{activeCard.example}</span>
               )}
-              <span className="flip-hint">
-                Flip the card to see the English term
-              </span>
+              <span className="flip-hint">{t("flash.hintBack")}</span>
             </div>
           </div>
         </div>
@@ -450,7 +460,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
             type="button"
             className="secondary-button"
             onClick={() => nextCard(-1)}
-            aria-label="Previous flashcard"
+            aria-label={t("flash.previous")}
           >
             <ArrowLeft size={34} />
           </button>
@@ -458,7 +468,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
             type="button"
             className="primary-button"
             onClick={() => nextCard(1)}
-            aria-label="Next flashcard"
+            aria-label={t("flash.next")}
           >
             <ArrowRight size={34} />
           </button>
@@ -466,7 +476,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
       </div>
     </div>
   ) : (
-    <EmptyState text="No flashcards found. Try another search." />
+    <EmptyState text={t("flash.noCards")} />
   );
 
   const searchTools = (
@@ -481,13 +491,13 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
               setCardIndex(0);
               setFlipped(false);
             }}
-            placeholder="Find a flashcard..."
+            placeholder={t("flash.search")}
           />
           {search && (
             <button
               type="button"
               className="clear-search-button"
-              aria-label="Clear search"
+              aria-label={t("terms.clearSearch")}
               onClick={() => {
                 setSearch("");
                 setCardIndex(0);
@@ -506,8 +516,8 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
               type="button"
               className="flip-direction-button"
               onClick={toggleFlipDirection}
-              aria-label="Reverse card direction"
-              title="Reverse card direction"
+              aria-label={t("flash.reverse")}
+              title={t("flash.reverse")}
             >
               <ArrowUpDown size={16} />
             </button>
@@ -518,7 +528,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
             className="review-button"
             onClick={() => setShowReviewList((value) => !value)}
           >
-            <Star size={15} /> Words to review{" "}
+            <Star size={15} /> {t("flash.wordsToReview")}{" "}
             <span>{reviewCards.length}</span>
           </button>
         </div>
@@ -549,7 +559,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
               </button>
             ))
           ) : (
-            <p className="review-empty">No words marked for review yet.</p>
+            <p className="review-empty">{t("flash.noReview")}</p>
           )}
         </div>
       )}
@@ -559,7 +569,9 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
   const multipleChoiceView = activeCard ? (
     <div className="multiple-choice-screen">
       <div className="multiple-choice-card">
-        <div className="multiple-choice-header">CHOOSE THE CORRECT MEANING</div>
+        <div className="multiple-choice-header">
+          {t("flash.chooseMeaning")}
+        </div>
         <div className="multiple-choice-word">{activeCard.english}</div>
 
         <div className="multiple-choice-grid">
@@ -603,16 +615,24 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
       </div>
 
       <div className="multiple-choice-nav">
-        <button className="secondary-button" onClick={() => nextCard(-1)}>
+        <button
+          className="secondary-button"
+          onClick={() => nextCard(-1)}
+          aria-label={t("flash.previous")}
+        >
           <ArrowLeft size={18} />
         </button>
-        <button className="primary-button" onClick={() => nextCard(1)}>
+        <button
+          className="primary-button"
+          onClick={() => nextCard(1)}
+          aria-label={t("flash.next")}
+        >
           <ArrowRight size={18} />
         </button>
       </div>
     </div>
   ) : (
-    <EmptyState text="No flashcards found. Try another search." />
+    <EmptyState text={t("flash.noCards")} />
   );
 
   return (
@@ -621,11 +641,11 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
         <VolumeChapterPage
           eyebrow={
             <>
-              <Layers3 size={14} /> ACTIVE RECALL
+              <Layers3 size={14} /> {t("flash.eyebrow")}
             </>
           }
-          title="Flip it. <em>Learn it.</em>"
-          description="Practise key maths vocabulary with your flashcard deck."
+          title={t("flash.title")}
+          description={t("flash.description")}
           volumeId="volume-1"
           onOpenChapter={onSelectChapter}
         />
@@ -638,12 +658,12 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
         >
           <div className="chapter-detail-header">
             <div className="chapter-detail-title">
-              <span>{selectedChapterMeta.label}</span>
+              <span>{getChapterLabel(selectedChapterMeta)}</span>
               <h2>{selectedChapterMeta.title}</h2>
             </div>
           </div>
 
-          <div className="study-mode-switch" aria-label="Study mode selector">
+          <div className="study-mode-switch" aria-label={t("flash.modeSelector")}>
             {modeOptions.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
@@ -676,7 +696,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
       ) : (
         <section className="page-section flashcards-page-shell">
           <div className="empty-chapter-panel">
-            No flashcards available yet for this chapter.
+            {t("flash.noChapter")}
           </div>
         </section>
       )}

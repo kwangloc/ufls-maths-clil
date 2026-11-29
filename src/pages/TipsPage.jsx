@@ -2,24 +2,21 @@ import React from "react";
 import { Lightbulb } from "lucide-react";
 import teachingTips from "../data/teachingTips";
 import LetsTalkOrbit from "../components/LetsTalkOrbit";
+import { html, useT } from "../i18n";
 
 export default function TipsPage({ onOpenTip, onOpenTalkMove }) {
+  const t = useT();
   return (
     <section className="page-section">
       <div className="eyebrow">
-        <Lightbulb size={14} /> FOR TEACHERS
+        <Lightbulb size={14} /> {t("tips.eyebrow")}
       </div>
       <LetsTalkOrbit onOpenMove={onOpenTalkMove} />
 
       <div className="page-heading">
         <div>
-          <h1>
-            Teach with <em>purpose.</em>
-          </h1>
-          <p>
-            Ideas and practical guidance for bringing language and maths
-            together.
-          </p>
+          <h1 {...html("tips.title")} />
+          <p>{t("tips.description")}</p>
         </div>
       </div>
 
@@ -41,6 +38,7 @@ export default function TipsPage({ onOpenTip, onOpenTalkMove }) {
 }
 
 export function TeachingTipDetailPage({ tipId }) {
+  const t = useT();
   const tip = teachingTips.find((item) => item.id === tipId);
 
   if (!tip) {
@@ -59,7 +57,7 @@ export function TeachingTipDetailPage({ tipId }) {
           alt={tip.imageAlt}
         />
         <div className="teaching-tip-detail-content">
-          <div className="eyebrow">TEACHING TIP</div>
+          <div className="eyebrow">{t("tips.detailEyebrow")}</div>
           <h1 id={`teaching-tip-title-${tip.id}`}>{tip.title}</h1>
           <div className="teaching-tip-copy">
             {tip.intro.map((paragraph) => (

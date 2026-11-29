@@ -1,5 +1,6 @@
 import React from "react";
 import { GraduationCap, Star } from "lucide-react";
+import { html, useT } from "../i18n";
 
 const TEAM = [
   "Tran Thi Huy Tram",
@@ -18,7 +19,7 @@ const RINGS = [
 
 // A ringed planet drawn in SVG. The rings are drawn twice: the back half
 // before the planet and the front half after it, so they wrap around it.
-function Planet() {
+function Planet({ label }) {
   const rings = (clip) => (
     <g clipPath={`url(#${clip})`}>
       {RINGS.map((ring) => (
@@ -42,7 +43,7 @@ function Planet() {
       className="about-planet"
       viewBox="0 0 600 520"
       role="img"
-      aria-label="A ringed purple planet"
+      aria-label={label}
     >
       <defs>
         <radialGradient id="about-planet-body" cx="0.68" cy="0.3" r="0.85">
@@ -105,51 +106,34 @@ function Planet() {
   );
 }
 
+
 export default function AboutPage() {
+  const t = useT();
   return (
     <section className="page-section about-page">
       <div className="about-hero">
         <div className="about-hero-text">
           <div className="eyebrow">
-            <GraduationCap size={14} /> ABOUT US
+            <GraduationCap size={14} /> {t("about.eyebrow")}
           </div>
-          <h1>
-            Learning maths <em>with language.</em>
-          </h1>
-          <p className="about-lead">
-            Our goal is to help teachers and learners build confidence through
-            CLIL-based maths vocabulary.
-          </p>
+          <h1 {...html("about.title")} />
+          <p className="about-lead">{t("about.lead")}</p>
 
           <div className="about-card">
-            <p>
-              <strong>The Hunt</strong> is a dedicated digital hub designed
-              specifically for educators teaching Secondary school Mathematics
-              in English.
-            </p>
-            <p>
-              Based on the <strong>Kết nối tri thức với cuộc sống</strong>{" "}
-              curriculum, our platform provides you with practical,
-              ready-to-use resources to make your bilingual lessons engaging
-              and effective.
-            </p>
+            <p {...html("about.p1")} />
+            <p {...html("about.p2")} />
           </div>
         </div>
 
         <div className="about-hero-art">
-          <Planet />
+          <Planet label={t("about.planetAlt")} />
         </div>
       </div>
 
       <div className="about-team">
         <div className="about-team-text">
-          <h2>
-            The Hunt <em>team</em>
-          </h2>
-          <p>
-            We are a group of English education students from the University
-            of Foreign Language Studies – University of Da Nang.
-          </p>
+          <h2 {...html("about.teamTitle")} />
+          <p>{t("about.teamText")}</p>
         </div>
 
         <ul className="about-team-list">

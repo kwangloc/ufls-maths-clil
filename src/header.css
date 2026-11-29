@@ -1,6 +1,13 @@
 /* Site header, shared by the app (styles.css imports this file) and the
    standalone worksheet.html page (via src/site-header.jsx). */
 
+/* Fonts. One typeface for the whole site: Public Sans, which has the
+   Vietnamese letters too, so it serves both interface languages. */
+:root {
+  --font-body: "Public Sans", "Segoe UI", sans-serif;
+  --font-feature: "Public Sans", "Segoe UI", sans-serif;
+}
+
 .horizontal-header {
   position: sticky;
   top: 0;
@@ -10,7 +17,7 @@
   justify-content: space-between;
   gap: 40px;
   padding: 4px 20px 4px 30px;
-  font-family: var(--font-sans, "Public Sans", "Segoe UI", sans-serif);
+  font-family: var(--font-body);
   line-height: 1.4;
   background: rgba(7, 9, 19, 0.84);
   border-bottom: 1px solid rgba(165, 180, 252, 0.14);
@@ -179,6 +186,128 @@
   font-weight: 600;
 }
 
+/* Language switcher: flag + EN/VN, opening a menu with the full names. */
+.language-switcher {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.language-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid rgba(165, 180, 252, 0.24);
+  border-radius: 999px;
+  background: rgba(19, 23, 46, 0.9);
+  color: #f4f6ff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.language-button:hover,
+.language-switcher.open .language-button {
+  background: rgba(110, 94, 245, 0.22);
+  border-color: rgba(165, 180, 252, 0.5);
+  color: #f3e0c2;
+}
+
+.language-chevron {
+  transition: transform 0.18s ease;
+}
+
+.language-switcher.open .language-chevron {
+  transform: rotate(180deg);
+}
+
+.language-flag {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 24px;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.language-flag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.language-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 60;
+  min-width: 200px;
+  padding: 10px;
+  border: 1px solid rgba(165, 180, 252, 0.2);
+  border-radius: 16px;
+  background: rgba(15, 19, 38, 0.97);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+}
+
+.language-menu[hidden] {
+  display: none;
+}
+
+.language-menu-title {
+  padding: 2px 8px 8px;
+  color: #9aa3c2;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.language-menu ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.language-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #f4f6ff;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  transition: background 0.18s ease;
+}
+
+.language-option:hover {
+  background: rgba(110, 94, 245, 0.18);
+}
+
+.language-option.active {
+  background: rgba(110, 94, 245, 0.35);
+  color: #f3e0c2;
+}
+
+.language-option-name {
+  flex: 1;
+}
+
 @media (max-width: 1100px) {
   .top-nav {
     gap: 10px;
@@ -220,5 +349,8 @@
   }
   .grade-option-status {
     display: inline;
+  }
+  .language-switcher {
+    margin-left: auto;
   }
 }

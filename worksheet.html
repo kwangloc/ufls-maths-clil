@@ -14,7 +14,8 @@
     <link rel="stylesheet" href="/drawing-pad.css" />
     <style>
       :root {
-        font-family: "Public Sans", "Segoe UI", sans-serif;
+        /* --font-body comes from src/header.css (Public Sans). */
+        font-family: var(--font-body, "Public Sans", "Segoe UI", sans-serif);
         color: #f4f6ff;
         background: #070812;
         font-synthesis: none;
@@ -83,6 +84,29 @@
       .answer-modes button { padding: 6px 16px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; }
       .answer-modes button[aria-pressed="true"] { background: #f3e0c2; color: #090b16; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
       .answer-modes button.has-content::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%; background: #a5b4fc; vertical-align: middle; }
+      .write-box { overflow: hidden; border: 1px solid rgba(165, 180, 252, 0.24); border-radius: 12px; background: rgba(7, 9, 19, 0.85); }
+      .write-box:focus-within { border-color: #a5b4fc; box-shadow: 0 0 0 3px rgba(110, 94, 245, 0.35); }
+      .write-box .answer { border: 0; border-radius: 0; }
+      .write-box .answer:focus-visible { outline: none; }
+      .symbol-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 5px 6px; border-bottom: 1px solid var(--line); background: rgba(19, 23, 46, 0.9); }
+      .symbol-bar .quick { display: flex; flex-wrap: wrap; gap: 2px; min-width: 0; }
+      .symbol-btn { min-width: 32px; height: 32px; padding: 0 6px; border: 0; border-radius: 7px; background: transparent; color: var(--ink); font-family: "Cambria Math", "STIX Two Math", "Segoe UI Symbol", serif; font-size: 18px; line-height: 1; cursor: pointer; }
+      .symbol-btn:hover { background: rgba(110, 94, 245, 0.22); color: #f3e0c2; }
+      .symbol-btn:active { background: rgba(110, 94, 245, 0.35); }
+      .symbol-toggle { display: inline-flex; flex: none; align-items: center; gap: 4px; height: 32px; margin-left: 4px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; }
+      .symbol-toggle:hover { background: rgba(110, 94, 245, 0.22); color: #f3e0c2; }
+      .symbol-toggle svg { width: 14px; height: 14px; transition: transform 0.15s; }
+      .symbol-toggle[aria-expanded="true"] { color: #f3e0c2; }
+      .symbol-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+      .symbol-panel { display: grid; gap: 4px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: rgba(15, 19, 38, 0.95); }
+      .symbol-group { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 8px; }
+      .symbol-group-name { color: var(--muted); font-size: 12px; font-weight: 700; }
+      .symbol-group-items { display: flex; flex-wrap: wrap; gap: 2px; }
+      @media (max-width: 600px) {
+        .symbol-toggle span { display: none; }
+        .symbol-group { grid-template-columns: 1fr; gap: 0; }
+        .symbol-group-name { margin-top: 4px; }
+      }
       @media (max-width: 600px) {
         .page { width: min(100% - 24px, 1050px); padding-top: 20px; }
         .progress-panel { grid-template-columns: 1fr; gap: 6px; }
@@ -95,10 +119,10 @@
   <body>
     <div id="site-header" data-active-page="worksheets"></div>
     <main class="page" id="worksheet">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb">
         <ol>
-          <li><a href="/">Home</a></li>
-          <li><a href="/?page=worksheets">Worksheets</a></li>
+          <li><a href="/" id="breadcrumb-home">Home</a></li>
+          <li><a href="/?page=worksheets" id="breadcrumb-worksheets">Worksheets</a></li>
           <li id="breadcrumb-chapter" hidden><a id="worksheet-back-link" href="/?page=worksheets">Chapter</a></li>
           <li><span id="breadcrumb-current" aria-current="page">Worksheet</span></li>
         </ol>
@@ -107,6 +131,7 @@
       <div id="worksheet-content"></div>
       <div id="next-steps"></div>
     </main>
+    <script src="/worksheet-i18n.js"></script>
     <script src="/worksheet-content.js"></script>
     <script src="/worksheet-content-chapter-2.js"></script>
     <script src="/worksheet-content-chapter-3.js"></script>
@@ -118,6 +143,13 @@
     <script src="/drawing-check.js"></script>
     <script src="/drawing-pad.js"></script>
     <script>
+      // Interface text only; worksheet content is shown as written.
+      const T = window.MathsI18n?.t ?? ((text, vars) =>
+        vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? vars[name] : match)) : text);
+      document.title = `${T("Interactive worksheet")} · Maths CLIL`;
+      document.getElementById("breadcrumb").setAttribute("aria-label", T("Breadcrumb"));
+      document.getElementById("breadcrumb-home").textContent = T("Home");
+      document.getElementById("breadcrumb-worksheets").textContent = T("Worksheets");
       const sets = window.WORKSHEET_SETS;
       const printablePdfs = {
         "lesson-1": "https://drive.google.com/file/d/1dBl0c7a2gNWKzc1lm0acqJUf00z7tnJU/view?usp=sharing",
@@ -161,14 +193,14 @@
       if (chapterNumber >= 1 && chapterNumber <= 9) {
         const chapterLink = document.getElementById("worksheet-back-link");
         chapterLink.href = `/?page=worksheets-chapter&chapter=chapter-${chapterNumber}`;
-        chapterLink.textContent = `Chapter ${["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][chapterNumber - 1]}`;
+        chapterLink.textContent = T("Chapter {roman}", { roman: ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][chapterNumber - 1] });
         document.getElementById("breadcrumb-chapter").hidden = false;
       }
       const pdfParameter = new URLSearchParams(window.location.search).get("pdf");
       const worksheet = sets[id];
       const root = document.getElementById("worksheet-content");
       const breadcrumbCurrent = document.getElementById("breadcrumb-current");
-      breadcrumbCurrent.textContent = worksheet ? worksheet.title : "Worksheet not found";
+      breadcrumbCurrent.textContent = worksheet ? worksheet.title : T("Worksheet not found");
       breadcrumbCurrent.title = breadcrumbCurrent.textContent;
 
       function getRequestedPdfUrl() {
@@ -185,7 +217,14 @@
       }
 
       if (!worksheet) {
-        root.innerHTML = '<section class="empty"><h1>Worksheet not found</h1><p>Choose a worksheet from the worksheets page.</p></section>';
+        const empty = document.createElement("section");
+        empty.className = "empty";
+        const emptyTitle = document.createElement("h1");
+        emptyTitle.textContent = T("Worksheet not found");
+        const emptyText = document.createElement("p");
+        emptyText.textContent = T("Choose a worksheet from the worksheets page.");
+        empty.append(emptyTitle, emptyText);
+        root.append(empty);
       } else {
         document.title = `${worksheet.title} · Maths CLIL`;
         const key = `maths-clil-worksheet:${id}`;
@@ -193,11 +232,11 @@
         heading.className = "heading";
         const eyebrow = document.createElement("div");
         eyebrow.className = "eyebrow";
-        eyebrow.textContent = "PRACTISE & APPLY";
+        eyebrow.textContent = T("PRACTISE & APPLY");
         const title = document.createElement("h1");
         title.textContent = worksheet.title;
         const description = document.createElement("p");
-        description.textContent = "Write or draw your answers below. Your work is saved in this browser. Print opens the original worksheet PDF.";
+        description.textContent = T("Write or draw your answers below. Your work is saved in this browser. Print opens the original worksheet PDF.");
         heading.append(eyebrow, title, description);
         root.append(heading);
 
@@ -205,7 +244,7 @@
         progressPanel.className = "progress-panel";
         const progressLabel = document.createElement("span");
         progressLabel.className = "progress-label";
-        progressLabel.textContent = "Worksheet progress";
+        progressLabel.textContent = T("Worksheet progress");
         const count = document.createElement("span");
         count.className = "progress-count";
         count.setAttribute("aria-live", "polite");
@@ -219,14 +258,14 @@
         toolbar.className = "toolbar";
         const printButton = document.createElement("button");
         printButton.type = "button";
-        printButton.textContent = "Print / Save as PDF";
+        printButton.textContent = T("Print / Save as PDF");
         printButton.addEventListener("click", openPrintablePdf);
         const checkButton = document.createElement("button");
         checkButton.type = "button";
-        checkButton.textContent = "Check answers";
+        checkButton.textContent = T("Check answers");
         const resetButton = document.createElement("button");
         resetButton.type = "button";
-        resetButton.textContent = "Clear my answers";
+        resetButton.textContent = T("Clear my answers");
         toolbar.append(printButton, checkButton, resetButton);
         root.append(toolbar);
 
@@ -239,7 +278,7 @@
         function openPrintablePdf() {
           const pdfUrl = getRequestedPdfUrl();
           if (!pdfUrl) {
-            status.textContent = "The printable PDF is unavailable for this worksheet.";
+            status.textContent = T("The printable PDF is unavailable for this worksheet.");
             status.classList.add("error");
             console.error(`No valid printable PDF is configured for worksheet "${id}".`);
             return;
@@ -250,16 +289,16 @@
             pdfLink.href = pdfUrl;
             pdfLink.target = "_blank";
             pdfLink.rel = "noopener noreferrer";
-            pdfLink.textContent = "Open the PDF manually.";
+            pdfLink.textContent = T("Open the PDF manually.");
             status.replaceChildren(
-              document.createTextNode("Your browser blocked the new tab. "),
+              document.createTextNode(T("Your browser blocked the new tab. ")),
               pdfLink,
             );
             status.classList.add("error");
             return;
           }
           printWindow.opener = null;
-          status.textContent = "The original worksheet PDF opened in a new tab. Use its Print button to print or save as PDF.";
+          status.textContent = T("The original worksheet PDF opened in a new tab. Use its Print button to print or save as PDF.");
           status.classList.remove("error");
         }
 
@@ -314,7 +353,7 @@
           }
         } catch (error) {
           storageAvailable = false;
-          status.textContent = "Saved work could not be loaded or stored in this browser.";
+          status.textContent = T("Saved work could not be loaded or stored in this browser.");
           status.classList.add("error");
           console.error("Unable to load worksheet progress.", error);
         }
@@ -323,7 +362,10 @@
           const completed = worksheet.questions.filter(
             (question) => saved.completed[question.number],
           ).length;
-          count.textContent = `${completed} of ${worksheet.questions.length} questions completed`;
+          count.textContent = T("{completed} of {total} questions completed", {
+            completed,
+            total: worksheet.questions.length,
+          });
           progress.value = completed;
         }
 
@@ -331,11 +373,11 @@
           if (!storageAvailable) return;
           try {
             localStorage.setItem(key, JSON.stringify(saved));
-            status.textContent = "Progress saved on this device.";
+            status.textContent = T("Progress saved on this device.");
             status.classList.remove("error");
           } catch (error) {
             storageAvailable = false;
-            status.textContent = "Your browser could not save this worksheet. Keep this page open to avoid losing your answers.";
+            status.textContent = T("Your browser could not save this worksheet. Keep this page open to avoid losing your answers.");
             status.classList.add("error");
             console.error("Unable to save worksheet progress.", error);
           }
@@ -371,14 +413,14 @@
           const answer = document.createElement("p");
           if (hasAnswer(question)) {
             feedback.className = "answer-feedback";
-            heading.textContent = question.answer ? "Suggested answer" : "Self-check";
+            heading.textContent = question.answer ? T("Suggested answer") : T("Self-check");
             answer.textContent =
               question.answer ||
-              "No suggested answer is provided for this exercise. Compare your work with the original worksheet or your teacher's answer key.";
+              T("No suggested answer is provided for this exercise. Compare your work with the original worksheet or your teacher's answer key.");
           } else {
             feedback.className = "answer-feedback unanswered-feedback";
-            heading.textContent = "Try this question first";
-            answer.textContent = "Write or draw your answer above, then select “Check answers” to reveal the suggested answer.";
+            heading.textContent = T("Try this question first");
+            answer.textContent = T("Write or draw your answer above, then select “Check answers” to reveal the suggested answer.");
           }
           feedback.append(heading, answer);
           feedback.hidden = !answersVisible;
@@ -386,14 +428,14 @@
 
         checkButton.addEventListener("click", () => {
           answersVisible = !answersVisible;
-          checkButton.textContent = answersVisible ? "Hide answers" : "Check answers";
+          checkButton.textContent = answersVisible ? T("Hide answers") : T("Check answers");
           worksheet.questions.forEach((question) => {
             updateAnswerFeedback(question, feedbackByQuestion.get(question.number));
           });
           if (answersVisible) {
-            status.textContent = "Suggested answers are shown for questions you have answered. Compare your work and mark each question complete when you are ready.";
+            status.textContent = T("Suggested answers are shown for questions you have answered. Compare your work and mark each question complete when you are ready.");
           } else {
-            status.textContent = "Suggested answers hidden.";
+            status.textContent = T("Suggested answers hidden.");
           }
         });
 
@@ -405,12 +447,140 @@
           wrap.className = "question-figure";
           const image = document.createElement("img");
           image.src = figure.src;
-          image.alt = figure.alt || `Figure for question ${question.number}`;
+          image.alt = figure.alt || T("Figure for question {number}", { number: question.number });
           image.loading = "lazy";
           wrap.append(image);
           return [wrap];
         }
 
+        // Common maths symbols for the Write box, in named groups.
+        // `insert` defaults to `symbol`; `cursor` is where the caret lands within it.
+        const mathSymbols = [
+          { name: "Operations", items: [
+            { symbol: "+", name: "plus" },
+            { symbol: "−", name: "minus" },
+            { symbol: "×", name: "times" },
+            { symbol: "÷", name: "divided by" },
+            { symbol: "·", name: "dot (multiply)" },
+            { symbol: "=", name: "equals" },
+            { symbol: "≠", name: "not equal to" },
+            { symbol: "≈", name: "approximately equal to" },
+          ] },
+          { name: "Compare", items: [
+            { symbol: "<", name: "less than" },
+            { symbol: ">", name: "greater than" },
+            { symbol: "≤", name: "less than or equal to" },
+            { symbol: "≥", name: "greater than or equal to" },
+          ] },
+          { name: "Numbers", items: [
+            { symbol: "²", label: "x²", name: "squared" },
+            { symbol: "³", label: "x³", name: "cubed" },
+            { symbol: "( )", name: "brackets", insert: "()", cursor: 1 },
+            { symbol: "[ ]", name: "square brackets", insert: "[]", cursor: 1 },
+            { symbol: "{ }", name: "curly brackets", insert: "{}", cursor: 1 },
+            { symbol: "a/b", name: "fraction bar", insert: "/" },
+            { symbol: "%", name: "percent" },
+            { symbol: "√", name: "square root" },
+            { symbol: "π", name: "pi" },
+            { symbol: "⋮", label: "a⋮b", name: "is divisible by" },
+          ] },
+          { name: "Sets", items: [
+            { symbol: "∈", name: "is an element of (belongs to)" },
+            { symbol: "∉", name: "is not an element of (does not belong to)" },
+            { symbol: "⊂", name: "is a subset of" },
+            { symbol: "⊄", name: "is not a subset of" },
+            { symbol: "⊃", name: "is a superset of" },
+            { symbol: "⊆", name: "is a subset of or equal to" },
+            { symbol: "⊇", name: "is a superset of or equal to" },
+            { symbol: "∪", name: "union" },
+            { symbol: "∩", name: "intersection" },
+            { symbol: "∅", name: "empty set" },
+            { symbol: "ℕ", name: "natural numbers" },
+            { symbol: "ℕ*", name: "non-zero natural numbers" },
+            { symbol: "ℤ", name: "integers" },
+          ] },
+          { name: "Geometry", items: [
+            { symbol: "°", name: "degrees" },
+            { symbol: "∠", name: "angle" },
+            { symbol: "△", name: "triangle" },
+            { symbol: "⊥", name: "is perpendicular to" },
+            { symbol: "∥", name: "is parallel to" },
+            { symbol: "…", name: "and so on" },
+          ] },
+        ];
+
+        // Symbols always shown in the bar; the rest open under "All symbols".
+        const quickSymbols = ["+", "−", "×", "÷", "=", "<", ">", "²", "( )", "⋮", "∈", "∉", "⊂"];
+        const symbolByText = new Map(mathSymbols.flatMap((group) => group.items).map((item) => [item.symbol, item]));
+
+        // Answer box with a symbol toolbar that inserts at the caret of `textarea`.
+        function writeBox(textarea, questionNumber) {
+          function symbolButton({ symbol, label = symbol, name, insert = symbol, cursor = insert.length }) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "symbol-btn";
+            button.textContent = label;
+            button.title = T(name);
+            button.setAttribute("aria-label", T("Insert {name}", { name: T(name) }));
+            // Keep focus (and the caret) in the textarea, so the phone keyboard stays open.
+            button.addEventListener("mousedown", (event) => event.preventDefault());
+            button.addEventListener("click", () => {
+              const start = textarea.selectionStart ?? textarea.value.length;
+              const end = textarea.selectionEnd ?? start;
+              textarea.focus();
+              textarea.setRangeText(insert, start, end, "end");
+              const caret = start + cursor;
+              textarea.setSelectionRange(caret, caret);
+              textarea.dispatchEvent(new Event("input", { bubbles: true }));
+            });
+            return button;
+          }
+
+          const bar = document.createElement("div");
+          bar.className = "symbol-bar";
+          bar.setAttribute("role", "toolbar");
+          bar.setAttribute("aria-label", T("Maths symbols for question {number}", { number: questionNumber }));
+          const quick = document.createElement("div");
+          quick.className = "quick";
+          quickSymbols.forEach((symbol) => quick.append(symbolButton(symbolByText.get(symbol))));
+
+          const panel = document.createElement("div");
+          panel.className = "symbol-panel";
+          panel.id = `symbols-${String(questionNumber).replace(/[^\w-]/g, "-")}`;
+          panel.hidden = true;
+          mathSymbols.forEach((group) => {
+            const row = document.createElement("div");
+            row.className = "symbol-group";
+            const label = document.createElement("span");
+            label.className = "symbol-group-name";
+            label.textContent = T(group.name);
+            const items = document.createElement("div");
+            items.className = "symbol-group-items";
+            group.items.forEach((item) => items.append(symbolButton(item)));
+            row.append(label, items);
+            panel.append(row);
+          });
+
+          const toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "symbol-toggle";
+          toggle.title = T("All symbols");
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.setAttribute("aria-controls", panel.id);
+          toggle.innerHTML = '<span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
+          toggle.querySelector("span").textContent = T("All symbols");
+          toggle.addEventListener("mousedown", (event) => event.preventDefault());
+          toggle.addEventListener("click", () => {
+            panel.hidden = !panel.hidden;
+            toggle.setAttribute("aria-expanded", String(!panel.hidden));
+          });
+          bar.append(quick, toggle);
+
+          const box = document.createElement("div");
+          box.className = "write-box";
+          box.append(bar, panel, textarea);
+          return box;
+        }
         const feedbackByQuestion = new Map();
         const answerViews = new Map();
         const safeTitle = worksheet.title.replace(/[^\w\s-]+/g, "").trim();
@@ -424,8 +594,8 @@
           prompt.textContent = question.prompt;
           const answer = document.createElement("textarea");
           answer.className = "answer";
-          answer.setAttribute("aria-label", `Answer to question ${question.number}`);
-          answer.placeholder = "Write your answer here...";
+          answer.setAttribute("aria-label", T("Answer to question {number}", { number: question.number }));
+          answer.placeholder = T("Write your answer here...");
           answer.value = saved.answers[question.number] || "";
           answer.addEventListener("input", () => {
             saved.answers[question.number] = answer.value;
@@ -441,15 +611,16 @@
           const modes = document.createElement("div");
           modes.className = "answer-modes";
           modes.setAttribute("role", "group");
-          modes.setAttribute("aria-label", `Answer type for question ${question.number}`);
+          modes.setAttribute("aria-label", T("Answer type for question {number}", { number: question.number }));
           const writeMode = document.createElement("button");
           writeMode.type = "button";
-          writeMode.textContent = "Write";
+          writeMode.textContent = T("Write");
           const drawMode = document.createElement("button");
           drawMode.type = "button";
-          drawMode.textContent = "Draw";
+          drawMode.textContent = T("Draw");
           modes.append(writeMode, drawMode);
 
+          const writePanel = writeBox(answer, question.number);
           const drawPanel = document.createElement("div");
           drawPanel.hidden = true;
           let pad = null;
@@ -463,18 +634,18 @@
             const drawing = mode === "draw";
             writeMode.setAttribute("aria-pressed", String(!drawing));
             drawMode.setAttribute("aria-pressed", String(drawing));
-            answer.hidden = drawing;
+            writePanel.hidden = drawing;
             drawPanel.hidden = !drawing;
             if (drawing && !pad) {
               if (!window.MathsDrawingPad) {
-                drawPanel.textContent = "The drawing tools could not be loaded. Refresh the page to try again.";
+                drawPanel.textContent = T("The drawing tools could not be loaded. Refresh the page to try again.");
                 return;
               }
               pad = window.MathsDrawingPad.create({
                 spec: question.drawing,
                 value: saved.drawings[question.number],
-                label: `Drawing area for question ${question.number}`,
-                filename: `${safeTitle} - question ${question.number}`,
+                label: T("Drawing area for question {number}", { number: question.number }),
+                filename: `${safeTitle} - ${T("question {number}", { number: question.number })}`,
                 onChange(value) {
                   if (value) saved.drawings[question.number] = value;
                   else delete saved.drawings[question.number];
@@ -498,7 +669,7 @@
           checkRow.className = "drawing-check";
           const checkDrawingButton = document.createElement("button");
           checkDrawingButton.type = "button";
-          checkDrawingButton.textContent = "Check my drawing";
+          checkDrawingButton.textContent = T("Check my drawing");
           const checkResult = document.createElement("div");
           checkResult.className = "check-result";
           checkResult.setAttribute("aria-live", "polite");
@@ -510,7 +681,7 @@
               result = window.MathsDrawingCheck.check(question.drawing, saved.drawings[question.number]);
             } catch (error) {
               console.error(`Drawing check for question ${question.number} failed.`, error);
-              result = { status: "incorrect", messages: ["This drawing cannot be checked automatically. Ask your teacher."], tips: [], highlight: [] };
+              result = { status: "incorrect", messages: [T("This drawing cannot be checked automatically. Ask your teacher.")], tips: [], highlight: [] };
             }
             const list = document.createElement("ul");
             for (const message of result.messages) {
@@ -560,13 +731,13 @@
             updateProgress();
             saveProgress();
           });
-          completion.append(checkbox, document.createTextNode("Mark this question complete"));
-          card.append(number, prompt, ...questionFigure(question), modes, answer, drawPanel, feedback, completion);
+          completion.append(checkbox, document.createTextNode(T("Mark this question complete")));
+          card.append(number, prompt, ...questionFigure(question), modes, writePanel, drawPanel, feedback, completion);
           list.append(card);
         });
 
         resetButton.addEventListener("click", () => {
-          if (!window.confirm("Clear all saved answers for this worksheet?")) return;
+          if (!window.confirm(T("Clear all saved answers for this worksheet?"))) return;
           saved = { answers: {}, completed: {}, drawings: {} };
           list.querySelectorAll("textarea").forEach((answer) => { answer.value = ""; });
           answerViews.forEach((view) => {
@@ -576,7 +747,7 @@
           list.querySelectorAll(".answer-feedback").forEach((feedback) => { feedback.hidden = true; });
           list.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => { checkbox.checked = false; });
           answersVisible = false;
-          checkButton.textContent = "Check answers";
+          checkButton.textContent = T("Check answers");
           updateCheckButton();
           updateProgress();
           saveProgress();

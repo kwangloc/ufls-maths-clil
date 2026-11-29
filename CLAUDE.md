@@ -190,8 +190,16 @@ All in `FlashcardsPage.jsx` unless noted:
 and so on) instead of new literal colours. Breakpoints are 1100px and 760px. Icons
 come from `lucide-react`.
 
-**Interface text is English, content is bilingual.** The multiple-choice heading
-`CHỌN NGHĨA ĐÚNG` is currently the one Vietnamese UI label.
+**The interface is English or Vietnamese; content is never translated.** The flag
+menu in `SiteHeader` (`components/LanguageSwitcher.jsx`) sets the language, kept in
+`localStorage` under `maths-clil-language`. App text goes through `t()` / `useT()`
+from `src/i18n.js` (keyed messages, both languages side by side); new UI text must
+be added there in both languages, never as a literal. `html(key)` renders a message
+containing `<em>`/`<strong>`: pass only numbers as its vars. worksheet.html,
+`drawing-pad.js` and `drawing-check.js` use `T()` from `public/worksheet-i18n.js`,
+keyed by the English text; that page reloads itself when the language changes.
+Terms, lesson and chapter titles, worksheet questions and answers, and teaching
+tips stay as written in the data files.
 
 **The name is not settled in the code.** Home and the logo (`components/BrandLogo.jsx`:
 `public/the-hunt-mark.svg` plus "THE HUNT" as Orbitron text) and the About page say "The Hunt"; the

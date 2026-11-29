@@ -7,6 +7,7 @@ import {
   getChapterShortLabel,
 } from "../constants/chapterMeta";
 import { getTermImage } from "../termImages";
+import { useT } from "../i18n";
 
 const REAL_LIFE_RESOURCES = {
   1: {
@@ -71,6 +72,7 @@ export default function LessonDetailPage({
   onLessonChange,
   initialTermId = null,
 }) {
+  const t = useT();
   const [selectedTermId, setSelectedTermId] = useState(initialTermId);
   const detailRef = useRef(null);
 
@@ -123,14 +125,14 @@ export default function LessonDetailPage({
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search a term, translation or example..."
-            aria-label="Search all maths terms"
+            placeholder={t("terms.search")}
+            aria-label={t("terms.search")}
           />
           {search && (
             <button
               type="button"
               className="clear-search-button"
-              aria-label="Clear search"
+              aria-label={t("terms.clearSearch")}
               onClick={() => setSearch("")}
             >
               ×
@@ -138,7 +140,7 @@ export default function LessonDetailPage({
           )}
         </div>
         <label className="select-wrap">
-          <span>Lesson</span>
+          <span>{t("terms.lessonPicker")}</span>
           <select value={lesson} onChange={(e) => onLessonChange(e.target.value)}>
             {lessons.map((item) => (
               <option key={item} value={item}>
@@ -188,17 +190,17 @@ export default function LessonDetailPage({
           )}
           {listedTerms.length ? (
             <ul>
-              {listedTerms.map((t) => (
-                <li key={t.id}>
+              {listedTerms.map((term) => (
+                <li key={term.id}>
                   <button
                     type="button"
-                    className={`terms-list-item${selectedTerm?.id === t.id ? " active" : ""}`}
-                    aria-pressed={selectedTerm?.id === t.id}
-                    onClick={() => selectTerm(t)}
+                    className={`terms-list-item${selectedTerm?.id === term.id ? " active" : ""}`}
+                    aria-pressed={selectedTerm?.id === term.id}
+                    onClick={() => selectTerm(term)}
                   >
-                    <strong>{t.english || "—"}</strong>
-                    <em>{t.vietnamese || "—"}</em>
-                    {query && <span className="terms-list-lesson">{t.lesson}</span>}
+                    <strong>{term.english || "—"}</strong>
+                    <em>{term.vietnamese || "—"}</em>
+                    {query && <span className="terms-list-lesson">{term.lesson}</span>}
                   </button>
                 </li>
               ))}
@@ -207,7 +209,7 @@ export default function LessonDetailPage({
             <EmptyState
               text={
                 query
-                  ? "No terms match your search. Try another keyword."
+                  ? t("terms.noMatch")
                   : "No terms in this lesson yet."
               }
             />
@@ -260,7 +262,7 @@ export default function LessonDetailPage({
           aria-labelledby={`real-life-title-${lessonNumber}`}
         >
           <div className="real-life-resource-preview">
-            <h2 id={`real-life-title-${lessonNumber}`}>Real-life Maths</h2>
+            <h2 id={`real-life-title-${lessonNumber}`}>{t("terms.realLife")}</h2>
             <img src={realLifeResource.image} alt={realLifeResource.alt} />
             {realLifeResource.previewHref ? (
               <a
@@ -268,30 +270,26 @@ export default function LessonDetailPage({
                 href={realLifeResource.previewHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Preview the Real-life Maths PowerPoint presentation for Lesson ${lessonNumber}`}
+                aria-label={t("terms.previewLabel", { number: lessonNumber })}
               >
-                PREVIEW NOW
+                {t("terms.previewNow")}
               </a>
             ) : (
               <button
                 className="real-life-download"
                 type="button"
                 disabled
-                aria-label={`Presentation preview for Lesson ${lessonNumber} coming soon`}
+                aria-label={t("terms.previewSoonLabel", { number: lessonNumber })}
               >
-                PREVIEW COMING SOON
+                {t("terms.previewSoon")}
               </button>
             )}
           </div>
           <div className="real-life-resource-description">
-            <p>
-              Bring Math to our life! Explore our ready-to-use PowerPoint
-              slideshow designed to teach Mathematics through daily, real-world
-              scenarios.
-            </p>
+            <p>{t("terms.realLifeText")}</p>
             <ul>
-              <li>Feel free to download and customize according to your preference</li>
-              <li>Assist you as a source of lesson plans</li>
+              <li>{t("terms.realLifeItem1")}</li>
+              <li>{t("terms.realLifeItem2")}</li>
             </ul>
           </div>
         </section>
