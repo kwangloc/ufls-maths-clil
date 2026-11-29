@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Search, Volume2 } from "lucide-react";
+import { useT } from "../i18n";
 
 const MAX_RESULTS = 8;
 
@@ -31,6 +32,7 @@ function shortLesson(lesson) {
 // Small search pill on the Maths terms page. It searches the same term list as the
 // Maths term pages (passed in from App), so new terms appear here too.
 export default function TermSearch({ terms, onOpenLesson }) {
+  const t = useT();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
@@ -88,8 +90,8 @@ export default function TermSearch({ terms, onOpenLesson }) {
             if (e.key === "Escape") setOpen(false);
             if (e.key === "Enter" && results[0]) onOpenLesson(results[0].lesson, results[0].id);
           }}
-          placeholder="Search a maths word, e.g. “vertex”"
-          aria-label="Search maths terms"
+          placeholder={t("termSearch.placeholder")}
+          aria-label={t("termSearch.label")}
           autoComplete="off"
         />
       </label>
@@ -97,7 +99,9 @@ export default function TermSearch({ terms, onOpenLesson }) {
       {showDropdown && (
         <div className="term-search-dropdown" aria-live="polite">
           {results.length === 0 ? (
-            <p className="term-search-empty">No terms match “{query.trim()}”.</p>
+            <p className="term-search-empty">
+              {t("termSearch.none", { query: query.trim() })}
+            </p>
           ) : (
             <ul>
               {results.map((term) => (
@@ -115,7 +119,7 @@ export default function TermSearch({ terms, onOpenLesson }) {
                   <button
                     type="button"
                     className="term-search-speak"
-                    aria-label={`Listen to ${term.english}`}
+                    aria-label={t("termSearch.listen", { term: term.english })}
                     onClick={() => speak(term.english)}
                   >
                     <Volume2 size={15} />

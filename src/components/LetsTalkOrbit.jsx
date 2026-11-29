@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import talkMoves from "../data/talkMoves";
+import { html, useT } from "../i18n";
 
 // "Let's talk Math!" on the Teaching tips page: the five talk moves orbit
 // slowly around a "Let's talk" sun along a dashed ellipse. Each move opens its
@@ -19,6 +20,7 @@ const SECONDS_PER_TURN = 60;
 const START_ANGLE = -Math.PI / 2; // first item at the top
 
 export default function LetsTalkOrbit({ onOpenMove }) {
+  const t = useT();
   const itemRefs = useRef([]);
   const pausedRef = useRef(false);
   const [radius, setRadius] = useState(currentRadius);
@@ -81,10 +83,8 @@ export default function LetsTalkOrbit({ onOpenMove }) {
 
   return (
     <section className="lets-talk" aria-labelledby="lets-talk-title">
-      <h2 id="lets-talk-title" className="lets-talk-title">
-        Let’s talk <span>Math</span>!
-      </h2>
-      <p className="lets-talk-subtitle">How to operate your Math lessons.</p>
+      <h2 id="lets-talk-title" className="lets-talk-title" {...html("talk.title")} />
+      <p className="lets-talk-subtitle">{t("talk.subtitle")}</p>
 
       <div
         className="lets-talk-orbit"
@@ -115,16 +115,14 @@ export default function LetsTalkOrbit({ onOpenMove }) {
             type="button"
             className="lets-talk-core"
             onClick={() => onOpenMove(talkMoves[0].id)}
-            aria-label="Let's talk: start with Read"
+            aria-label={t("talk.coreLabel")}
           >
-            Let's
-            <br />
-            talk
+            <span {...html("talk.core")} />
             <span aria-hidden="true">→</span>
           </button>
         </div>
 
-        <ul className="lets-talk-moves" aria-label="Talk moves">
+        <ul className="lets-talk-moves" aria-label={t("talk.moves")}>
           {talkMoves.map((move, index) => (
             <li
               key={move.id}

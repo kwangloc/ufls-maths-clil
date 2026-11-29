@@ -7,7 +7,7 @@ import {
   getChapterShortLabel,
 } from "../constants/chapterMeta";
 import { getTermImage } from "../termImages";
-import { useT } from "../i18n";
+import { html, useT } from "../i18n";
 
 const REAL_LIFE_RESOURCES = {
   1: {
@@ -153,8 +153,8 @@ export default function LessonDetailPage({
       </div>
 
       <div className="terms-explorer">
-        <nav className="terms-lessons" aria-label="Lessons in this chapter">
-          <h2>{chapterId ? getChapterShortLabel(chapterId) : "Lessons"}</h2>
+        <nav className="terms-lessons" aria-label={t("explorer.lessonsLabel")}>
+          <h2>{chapterId ? getChapterShortLabel(chapterId) : t("explorer.lessons")}</h2>
           <ul>
             {chapterLessons.map((item, index) => (
               <li key={item}>
@@ -184,9 +184,10 @@ export default function LessonDetailPage({
 
         <div className="terms-list" aria-live="polite">
           {query && (
-            <p className="terms-list-note">
-              <strong>{searchResults.length}</strong> terms found in all lessons
-            </p>
+            <p
+              className="terms-list-note"
+              {...html("explorer.found", { count: searchResults.length })}
+            />
           )}
           {listedTerms.length ? (
             <ul>
@@ -210,7 +211,7 @@ export default function LessonDetailPage({
               text={
                 query
                   ? t("terms.noMatch")
-                  : "No terms in this lesson yet."
+                  : t("explorer.noTerms")
               }
             />
           )}
@@ -223,12 +224,12 @@ export default function LessonDetailPage({
                 {selectedImage ? (
                   <img
                     src={selectedImage}
-                    alt={`Illustration of ${selectedTerm.english}`}
+                    alt={t("explorer.illustration", { term: selectedTerm.english })}
                   />
                 ) : (
                   <div className="term-detail-placeholder">
                     <ImageOff size={28} strokeWidth={1.5} />
-                    <span>Illustration coming soon</span>
+                    <span>{t("explorer.illustrationSoon")}</span>
                   </div>
                 )}
               </div>
@@ -246,12 +247,12 @@ export default function LessonDetailPage({
                   className="term-detail-listen"
                   onClick={() => speak(selectedTerm.english)}
                 >
-                  <Volume2 size={18} /> Listen
+                  <Volume2 size={18} /> {t("explorer.listen")}
                 </button>
               </div>
             </>
           ) : (
-            <p className="term-detail-empty">Choose a term to see it here.</p>
+            <p className="term-detail-empty">{t("explorer.choose")}</p>
           )}
         </aside>
       </div>

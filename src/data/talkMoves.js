@@ -1,7 +1,8 @@
 // Talk moves for the "Let's talk Math!" section of Teaching tips, from
 // "25 khung câu chung cho cả chương trình": 5 moves x 5 sentence frames.
 //
-// For each frame: the teacher's question (`frame`), its Vietnamese (`vi`) and
+// For each frame: an English title and its Vietnamese (`titleVi`, shown when
+// the interface is Vietnamese), the teacher's question (`frame`), its Vietnamese (`vi`) and
 // the teacher's line of the first example (Chapter I). Students' answers are
 // left out on purpose. Text in [square brackets] is replaced to suit the
 // lesson and is highlighted on the page.
@@ -15,6 +16,7 @@ const talkMoves = [
       {
         code: "R1",
         title: "Read symbols",
+        titleVi: "Đọc kí hiệu",
         frame: "Read this aloud: [expression].",
         vi: "Đọc to [biểu thức].",
         example: "Read this aloud: 2³ = 8.",
@@ -22,6 +24,7 @@ const talkMoves = [
       {
         code: "R2",
         title: "Find the given",
+        titleVi: "Tìm dữ kiện",
         frame: "What are we given? What do we need to find?",
         vi: "Đề cho gì? Cần tìm gì?",
         example: "Find x if x + 4 = 9. What are we given? What do we need to find?",
@@ -29,6 +32,7 @@ const talkMoves = [
       {
         code: "R3",
         title: "Spot the maths word",
+        titleVi: "Nhận ra từ Toán học",
         frame: "Which word in the question is a maths word? What does it mean here?",
         vi: "Từ nào là từ toán học? Ở đây nó nghĩa là gì?",
         example: "“Find the product of 3 and 4.” Which word is a maths word?",
@@ -36,6 +40,7 @@ const talkMoves = [
       {
         code: "R4",
         title: "Read a diagram",
+        titleVi: "Đọc hình vẽ",
         frame: "Look at the [diagram / number line / table]. What does it show?",
         vi: "Nhìn [hình / tia số / bảng]. Nó cho thấy gì?",
         example: "Look at the number line with 3 and 5. What does it show?",
@@ -43,6 +48,7 @@ const talkMoves = [
       {
         code: "R5",
         title: "Say it in your own words",
+        titleVi: "Nói lại bằng lời của em",
         frame: "Can you say the question in your own words?",
         vi: "Em nói lại đề bằng lời của mình được không?",
         example: "“Calculate 20 − 2 × 3².” Can you say it in your own words?",
@@ -58,6 +64,7 @@ const talkMoves = [
       {
         code: "D1",
         title: "Tell the steps",
+        titleVi: "Kể các bước",
         frame: "Describe how you [action].",
         vi: "Mô tả cách [làm gì].",
         example: "Describe how you divide 13 by 4.",
@@ -65,6 +72,7 @@ const talkMoves = [
       {
         code: "D2",
         title: "Show it",
+        titleVi: "Biểu diễn",
         frame: "How can you show [idea] [on a number line / in a diagram]?",
         vi: "Biểu diễn [ý] [trên tia số / bằng hình] thế nào?",
         example: "How can you show 9 − 4 on a number line?",
@@ -72,6 +80,7 @@ const talkMoves = [
       {
         code: "D3",
         title: "Choose a method",
+        titleVi: "Chọn cách làm",
         frame: "Which method will you use? Why?",
         vi: "Em sẽ dùng cách nào? Vì sao?",
         example: "Calculate 25 × 7 × 4. Which method will you use? Why?",
@@ -79,6 +88,7 @@ const talkMoves = [
       {
         code: "D4",
         title: "Spot a pattern",
+        titleVi: "Tìm quy luật",
         frame: "What do you notice about [these numbers / shapes]?",
         vi: "Em thấy gì về [các số / hình] này?",
         example: "What do you notice about 2¹, 2², 2³, 2⁴ = 2, 4, 8, 16?",
@@ -86,6 +96,7 @@ const talkMoves = [
       {
         code: "D5",
         title: "Compare",
+        titleVi: "So sánh",
         frame: "How are [A] and [B] the same? How are they different?",
         vi: "[A] và [B] giống và khác nhau thế nào?",
         example: "How are 2 + 3 × 4 and (2 + 3) × 4 the same? How are they different?",
@@ -101,6 +112,7 @@ const talkMoves = [
       {
         code: "E1",
         title: "Give a reason",
+        titleVi: "Nêu lí do",
         frame: "[Question]? Explain your answer.",
         vi: "[Câu hỏi]? Giải thích.",
         example: "Does 5 belong to A = {1; 2; 3}? Explain your answer.",
@@ -108,6 +120,7 @@ const talkMoves = [
       {
         code: "E2",
         title: "Define",
+        titleVi: "Định nghĩa",
         frame: "What is [a term]?",
         vi: "[Thuật ngữ] là gì?",
         example: "What is the empty set?",
@@ -115,6 +128,7 @@ const talkMoves = [
       {
         code: "E3",
         title: "Explain a step",
+        titleVi: "Giải thích một bước",
         frame: "Why did you [step]?",
         vi: "Vì sao em [làm bước này]?",
         example: "In 2 + 3 × 4, why did you calculate 3 × 4 first?",
@@ -122,6 +136,7 @@ const talkMoves = [
       {
         code: "E4",
         title: "Check the answer",
+        titleVi: "Kiểm tra đáp án",
         frame: "How can you check your answer?",
         vi: "Em kiểm tra đáp án thế nào?",
         example: "You found x = 5 for x + 4 = 9. How can you check your answer?",
@@ -129,6 +144,7 @@ const talkMoves = [
       {
         code: "E5",
         title: "Example and non-example",
+        titleVi: "Ví dụ đúng và ví dụ sai",
         frame: "Can you give an example of [concept]? And a non-example?",
         vi: "Cho một ví dụ đúng và một ví dụ sai về [khái niệm].",
         example: "Give an example of an element of A = {1; 2; 3}, and a non-example.",
@@ -144,6 +160,7 @@ const talkMoves = [
       {
         code: "A1",
         title: "Disagree",
+        titleVi: "Không đồng ý",
         frame: "[Name] says [claim]. Do you agree?",
         vi: "[Tên] nói […]. Em có đồng ý không?",
         example: "Nam says 2³ = 6. Do you agree?",
@@ -151,6 +168,7 @@ const talkMoves = [
       {
         code: "A2",
         title: "Partly agree",
+        titleVi: "Đồng ý một phần",
         frame: "[Name] says [claim]. Is [he / she] right?",
         vi: "Bạn ấy đúng không?",
         example: "Minh says x ≤ 7 means x is less than 7. Is he right?",
@@ -158,6 +176,7 @@ const talkMoves = [
       {
         code: "A3",
         title: "Counterexample",
+        titleVi: "Phản ví dụ",
         frame: "Is [statement] always true?",
         vi: "[Mệnh đề] có luôn đúng không?",
         example: "Is a − b = b − a always true?",
@@ -165,6 +184,7 @@ const talkMoves = [
       {
         code: "A4",
         title: "Who is right?",
+        titleVi: "Ai đúng?",
         frame: "[Name 1] got [answer 1] and [Name 2] got [answer 2]. Who is right? Why?",
         vi: "Ai đúng? Vì sao?",
         example: "An got 14 and Bình got 20 for 2 + 3 × 4. Who is right? Why?",
@@ -172,6 +192,7 @@ const talkMoves = [
       {
         code: "A5",
         title: "Add to an idea",
+        titleVi: "Bổ sung ý",
         frame: "[Name] says [answer]. Do you want to add something?",
         vi: "Em muốn bổ sung gì cho ý của [Tên]?",
         example: "Hoa says the empty set has no elements. Do you want to add something?",
@@ -187,6 +208,7 @@ const talkMoves = [
       {
         code: "P1",
         title: "Reason step by step",
+        titleVi: "Lập luận từng bước",
         frame: "Show that [statement].",
         vi: "Chứng tỏ [mệnh đề].",
         example: "Show that 345 = 300 + 40 + 5.",
@@ -194,6 +216,7 @@ const talkMoves = [
       {
         code: "P2",
         title: "Use a property",
+        titleVi: "Dùng tính chất",
         frame: "Prove that [statement]. Use [property or rule].",
         vi: "Chứng minh […] bằng [tính chất].",
         example: "Prove that 12 × 101 = 1212. Use the distributive property.",
@@ -201,6 +224,7 @@ const talkMoves = [
       {
         code: "P3",
         title: "Work out both sides",
+        titleVi: "Tính hai vế",
         frame: "Show that [left side] = [right side].",
         vi: "Chứng tỏ [vế trái] = [vế phải].",
         example: "Show that (12 + 5) + 8 = 12 + (5 + 8).",
@@ -208,6 +232,7 @@ const talkMoves = [
       {
         code: "P4",
         title: "Prove it is not true",
+        titleVi: "Chứng minh mệnh đề sai",
         frame: "Prove that [statement] is not true.",
         vi: "Chứng minh [mệnh đề] sai.",
         example: "Prove that “there is a natural number x with x + 3 = 2” is not true.",
@@ -215,6 +240,7 @@ const talkMoves = [
       {
         code: "P5",
         title: "Draw a conclusion",
+        titleVi: "Rút ra kết luận",
         frame: "[Fact 1] and [fact 2]. What can we conclude?",
         vi: "Ta rút ra được điều gì?",
         example: "3 < 5 and 5 < 8. What can we conclude?",

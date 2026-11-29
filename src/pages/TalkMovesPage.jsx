@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Check, Copy, Volume2 } from "lucide-react";
 import talkMoves from "../data/talkMoves";
+import { useLanguage, useT } from "../i18n";
 
 function speak(text) {
   if (!("speechSynthesis" in window) || !text) return;
@@ -31,13 +32,14 @@ function FrameText({ text, slotClass }) {
 }
 
 function SpeakButton({ text, label, className = "" }) {
+  const t = useT();
   return (
     <button
       type="button"
       className={`talk-icon-button ${className}`.trim()}
       onClick={() => speak(spokenText(text))}
       aria-label={label}
-      title="Listen"
+      title={t("talk.listen")}
     >
       <Volume2 size={17} aria-hidden="true" />
     </button>
@@ -45,6 +47,7 @@ function SpeakButton({ text, label, className = "" }) {
 }
 
 function CopyButton({ text }) {
+  const t = useT();
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -65,7 +68,7 @@ function CopyButton({ text }) {
   return (
     <button type="button" className="talk-copy-button" onClick={copy}>
       {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+      <span aria-live="polite">{copied ? t("talk.copied") : t("talk.copy")}</span>
     </button>
   );
 }
@@ -73,6 +76,8 @@ function CopyButton({ text }) {
 // One talk move (Read, Describe, ...) with its five sentence frames; the list
 // on the left switches between moves.
 export default function TalkMovesPage({ moveId, onSelectMove }) {
+  const t = useT();
+  const vietnamese = useLanguage() === "vi";
   const index = Math.max(
     0,
     talkMoves.findIndex((move) => move.id === moveId),
@@ -82,8 +87,8 @@ export default function TalkMovesPage({ moveId, onSelectMove }) {
   return (
     <section className="page-section talk-moves-page">
       <div className="talk-moves-layout">
-        <nav className="talk-moves-nav" aria-label="Talk moves">
-          <h2>Talk moves</h2>
+        <nav className="talk-moves-nav" aria-label={t("talk.moves")}>
+          <h2>{t("talk.moves")}</h2>
           <ul>
             {talkMoves.map((item) => (
               <li key={item.id}>
@@ -107,7 +112,7 @@ export default function TalkMovesPage({ moveId, onSelectMove }) {
 
         <article className="talk-move-panel" aria-labelledby="talk-move-title">
           <div className="talk-move-count">
-            Move {index + 1} of {talkMoves.length}
+            {t("talk.count", { number: index + 1, total: talkMoves.length })}
           </div>
           <h1 id="talk-move-title">
             {move.label}
@@ -115,14 +120,14 @@ export default function TalkMovesPage({ moveId, onSelectMove }) {
               {move.vi}
             </span>
           </h1>
-          <div className="talk-move-subtitle">What it might sound like</div>
+          <div className="talk-move-subtitle">{t("talk.soundsLike")}</div>
 
           <ol className="talk-frames">
             {move.frames.map((frame) => (
               <li key={frame.code} className="talk-frame">
                 <div className="talk-frame-label">
                   <strong style={{ color: move.color }}>{frame.code}</strong> ·{" "}
-                  {frame.title}
+                  {vietnamese ? frame.titleVi : frame.title}
                 </div>
 
                 <div className="talk-frame-main">
@@ -137,7 +142,7 @@ export default function TalkMovesPage({ moveId, onSelectMove }) {
                   <div className="talk-frame-actions">
                     <SpeakButton
                       text={frame.frame}
-                      label={`Listen to ${frame.code}`}
+                      label={t("talk.listenTo", { code: frame.code })}
                     />
                     <CopyButton text={frame.frame} />
                   </div>
@@ -148,7 +153,7 @@ export default function TalkMovesPage({ moveId, onSelectMove }) {
                   <p>{frame.example}</p>
                   <SpeakButton
                     text={frame.example}
-                    label={`Listen to the example for ${frame.code}`}
+                    label={t("talk.listenExample", { code: frame.code })}
                     className="is-small"
                   />
                 </div>

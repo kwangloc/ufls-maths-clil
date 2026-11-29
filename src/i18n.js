@@ -214,6 +214,37 @@ const MESSAGES = {
     "tips.description":
       "Ideas and practical guidance for bringing language and maths together.",
     "tips.detailEyebrow": "TEACHING TIP",
+
+    "talk.title": "Let’s talk <span>Math</span>!",
+    "talk.subtitle": "How to operate your Math lessons.",
+    "talk.core": "Let’s<br />talk",
+    "talk.coreLabel": "Let’s talk: start with Read",
+    "talk.moves": "Talk moves",
+    "talk.breadcrumb": "Let’s talk: {move}",
+    "talk.count": "Move {number} of {total}",
+    "talk.soundsLike": "What it might sound like",
+    "talk.listen": "Listen",
+    "talk.listenTo": "Listen to {code}",
+    "talk.listenExample": "Listen to the example for {code}",
+    "talk.copy": "Copy",
+    "talk.copied": "Copied",
+
+    "explorer.lessons": "Lessons",
+    "explorer.lessonsLabel": "Lessons in this chapter",
+    "explorer.found": "<strong>{count}</strong> terms found in all lessons",
+    "explorer.noTerms": "No terms in this lesson yet.",
+    "explorer.illustration": "Illustration of {term}",
+    "explorer.illustrationSoon": "Illustration coming soon",
+    "explorer.listen": "Listen",
+    "explorer.choose": "Choose a term to see it here.",
+
+    "termSearch.placeholder": "Search a maths word, e.g. “vertex”",
+    "termSearch.label": "Search maths terms",
+    "termSearch.none": "No terms match “{query}”.",
+    "termSearch.listen": "Listen to {term}",
+
+    "footer.explore": "Explore",
+    "footer.contact": "Contact",
   },
 
   vi: {
@@ -412,6 +443,37 @@ const MESSAGES = {
     "tips.description":
       "Ý tưởng và hướng dẫn thiết thực để kết hợp ngôn ngữ với Toán học.",
     "tips.detailEyebrow": "MẸO GIẢNG DẠY",
+
+    "talk.title": "Cùng nói <span>Toán</span>!",
+    "talk.subtitle": "Cách tổ chức các hoạt động nói trong giờ Toán.",
+    "talk.core": "Cùng<br />nói",
+    "talk.coreLabel": "Cùng nói: bắt đầu với Read",
+    "talk.moves": "Các hoạt động nói",
+    "talk.breadcrumb": "Cùng nói: {move}",
+    "talk.count": "Hoạt động {number}/{total}",
+    "talk.soundsLike": "Có thể nói như sau",
+    "talk.listen": "Nghe",
+    "talk.listenTo": "Nghe {code}",
+    "talk.listenExample": "Nghe ví dụ của {code}",
+    "talk.copy": "Sao chép",
+    "talk.copied": "Đã sao chép",
+
+    "explorer.lessons": "Các bài học",
+    "explorer.lessonsLabel": "Các bài học trong chương",
+    "explorer.found": "Tìm thấy <strong>{count}</strong> thuật ngữ trong tất cả các bài",
+    "explorer.noTerms": "Bài này chưa có thuật ngữ nào.",
+    "explorer.illustration": "Hình minh hoạ cho {term}",
+    "explorer.illustrationSoon": "Hình minh hoạ sắp có",
+    "explorer.listen": "Nghe",
+    "explorer.choose": "Chọn một thuật ngữ để xem ở đây.",
+
+    "termSearch.placeholder": "Tìm từ Toán học, ví dụ “vertex”",
+    "termSearch.label": "Tìm thuật ngữ Toán",
+    "termSearch.none": "Không có thuật ngữ nào khớp với “{query}”.",
+    "termSearch.listen": "Nghe {term}",
+
+    "footer.explore": "Khám phá",
+    "footer.contact": "Liên hệ",
   },
 };
 

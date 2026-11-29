@@ -203,7 +203,7 @@ function getBreadcrumbRoutes({ page, chapter, lesson, tip, move, grade }) {
       return [
         home,
         tips,
-        current(`Let's talk: ${talkMoves.find((item) => item.id === move)?.label ?? ""}`),
+        current(t("talk.breadcrumb", { move: talkMoves.find((item) => item.id === move)?.label ?? "" })),
       ];
     case PAGES.ABOUT:
       return [home, current(t("section.about"))];
@@ -523,32 +523,32 @@ function App() {
           {/* Col 1: Brand */}
           <div className="footer-brand">
             <BrandLogo className="footer-logo" />
-            <p className="footer-slogan">"Hunt the terms, grasp Mathematics"</p>
+            <p className="footer-slogan">{t("home.quote")}</p>
           </div>
 
           {/* Col 2: Navigation */}
           <div className="footer-nav">
-            <h4>Explore</h4>
+            <h4>{t("footer.explore")}</h4>
             <button type="button" onClick={() => navigate("terms")}>
-              <BookOpen size={14} /> Maths terms
+              <BookOpen size={14} /> {t("section.terms")}
             </button>
             <button type="button" onClick={() => navigate("flashcards")}>
-              <Layers size={14} /> Flashcards
+              <Layers size={14} /> {t("section.flashcards")}
             </button>
             <button type="button" onClick={() => navigate("worksheets")}>
-              <FileText size={14} /> Worksheets
+              <FileText size={14} /> {t("section.worksheets")}
             </button>
             <button type="button" onClick={() => navigate("tips")}>
-              <Lightbulb size={14} /> Teaching tips
+              <Lightbulb size={14} /> {t("section.tips")}
             </button>
             <button type="button" onClick={() => navigate("about")}>
-              <Info size={14} /> About us
+              <Info size={14} /> {t("section.about")}
             </button>
           </div>
 
           {/* Col 3: Contact */}
           <div className="footer-contact">
-            <h4>Contact</h4>
+            <h4>{t("footer.contact")}</h4>
             <a
               href="https://www.facebook.com/search/top?q=The%20Hunt"
               target="_blank"
