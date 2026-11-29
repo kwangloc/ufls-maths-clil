@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "figures": "node scripts/build-figure-manifest.mjs",
-    "predev": "npm run figures && npm run worksheet-titles",
+    "predev": "npm run figures && npm run worksheet-titles && npm run term-images",
     "dev": "vite",
-    "prebuild": "npm run figures && npm run worksheet-titles",
+    "prebuild": "npm run figures && npm run worksheet-titles && npm run term-images",
     "build": "vite build",
     "preview": "vite preview",
     "start": "serve dist -l tcp://0.0.0.0:${PORT:-3000}",
-    "worksheet-titles": "node scripts/build-worksheet-titles.mjs"
+    "worksheet-titles": "node scripts/build-worksheet-titles.mjs",
+    "term-images": "node scripts/build-term-images.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

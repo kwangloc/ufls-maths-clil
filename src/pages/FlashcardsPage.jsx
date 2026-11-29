@@ -235,6 +235,8 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
 
   function handleActiveRecallCheck() {
     if (!activeCard) return;
+    // Already right (moving on shortly) or shown with Skip: Check does nothing.
+    if (activeRecallStatus === "correct" || activeRecallStatus === "revealed") return;
 
     const trimmed = activeRecallInput.trim();
     if (!trimmed) {
@@ -258,8 +260,13 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
     setActiveRecallStatus("incorrect");
   }
 
+  // First Skip shows the answer; Skip again moves on to the next word.
   function handleActiveRecallSkip() {
-    if (!activeCard) return;
+    if (!activeCard || activeRecallStatus === "correct") return;
+    if (activeRecallStatus === "revealed") {
+      nextCard(1);
+      return;
+    }
 
     setActiveRecallInput(activeCard.english);
     setActiveRecallStatus("revealed");
@@ -285,6 +292,14 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
                 setActiveRecallStatus("idle");
               }
             }}
+            onKeyDown={(event) => {
+              if (event.key !== "Enter") return;
+              event.preventDefault();
+              // Enter checks; once the answer is shown, it moves on like Skip.
+              if (activeRecallStatus === "revealed") handleActiveRecallSkip();
+              else handleActiveRecallCheck();
+            }}
+            readOnly={activeRecallStatus === "revealed"}
             className="active-recall-input"
             placeholder="Type the English term"
             aria-label="Type the English term"
@@ -309,12 +324,15 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
             type="button"
             className="primary-button active-check-button"
             onClick={handleActiveRecallCheck}
+            disabled={activeRecallStatus === "revealed"}
           >
             Check
           </button>
           <button
             type="button"
-            className="secondary-button active-skip-button"
+            className={`secondary-button active-skip-button${
+              activeRecallStatus === "revealed" ? " is-next" : ""
+            }`}
             onClick={handleActiveRecallSkip}
           >
             Skip

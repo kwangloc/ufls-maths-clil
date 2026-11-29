@@ -3,21 +3,26 @@
    src/worksheet-path.jsx). Both pages define --green, --ink, --muted, --line. */
 
 .path-container {
-  max-width: 1320px;
+  max-width: var(--content-width, 1320px);
   margin: 0 auto;
-  padding: 16px 34px 0;
+  padding: 16px var(--content-pad, 34px) 0;
 }
 
+/* Kept compact so the page's own content (flashcards, terms, worksheet)
+   stays the focus. */
 .path-steps ol {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0;
-  padding: 6px;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 4px;
   list-style: none;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(165, 180, 252, 0.16);
+  border-radius: 999px;
+  background: rgba(15, 19, 38, 0.6);
+  backdrop-filter: blur(10px);
 }
 
 .path-steps li {
@@ -30,9 +35,9 @@
   content: "";
   position: absolute;
   top: 50%;
-  left: -7px;
-  width: 6px;
-  height: 6px;
+  left: -10px;
+  width: 5px;
+  height: 5px;
   border-top: 2px solid var(--muted);
   border-right: 2px solid var(--muted);
   transform: translateY(-50%) rotate(45deg);
@@ -42,29 +47,30 @@
 .path-step {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   height: 100%;
-  padding: 10px 12px;
-  border-radius: 13px;
+  padding: 5px 14px 5px 6px;
+  border-radius: 999px;
   color: var(--ink);
   text-decoration: none;
   transition: background 0.18s ease;
 }
 
 a.path-step:hover {
-  background: #eef6ee;
+  background: rgba(255, 255, 255, 0.06);
 }
 
 a.path-step:focus-visible,
 .next-action:focus-visible,
 .path-pager-link:focus-visible {
-  outline: 3px solid #8cc9a4;
+  outline: 3px solid #a5b4fc;
   outline-offset: 2px;
 }
 
 .path-steps .is-current .path-step {
-  background: var(--green);
+  background: linear-gradient(135deg, #6b5ce7 0%, #4f46e5 100%);
   color: #fff;
+  box-shadow: 0 3px 10px rgba(107, 92, 231, 0.3);
 }
 
 .path-step.is-disabled {
@@ -77,31 +83,39 @@ a.path-step:focus-visible,
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 2px solid currentColor;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid currentColor;
   border-radius: 50%;
-  font-size: 14px;
+  font-size: 11px;
   font-weight: 800;
 }
 
 .path-step-text {
   display: flex;
-  flex-direction: column;
+  align-items: baseline;
+  gap: 6px;
   min-width: 0;
+  white-space: nowrap;
 }
 
 .path-step-text strong {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 15px;
-  line-height: 1.25;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.path-step-text strong svg {
+  width: 13px;
+  height: 13px;
 }
 
 .path-step-text small {
   overflow: hidden;
-  font-size: 13px;
+  font-size: 12px;
   white-space: nowrap;
   text-overflow: ellipsis;
   opacity: 0.8;
@@ -110,9 +124,9 @@ a.path-step:focus-visible,
 .next-steps {
   margin-top: 32px;
   padding: 22px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(165, 180, 252, 0.16);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(15, 19, 38, 0.82);
 }
 
 .next-steps h2 {
@@ -132,26 +146,27 @@ a.path-step:focus-visible,
   align-items: center;
   gap: 10px;
   padding: 11px 16px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(165, 180, 252, 0.2);
   border-radius: 12px;
-  background: #fffefa;
+  background: rgba(255, 255, 255, 0.05);
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
 }
 
 .next-action:hover {
-  border-color: var(--green);
+  border-color: #f3e0c2;
+  background: rgba(255, 255, 255, 0.09);
 }
 
 .next-action.is-primary {
-  border-color: var(--green);
-  background: var(--green);
-  color: #fff;
+  border-color: #f3e0c2;
+  background: #f3e0c2;
+  color: #090b16;
 }
 
 .next-action.is-primary:hover {
-  background: #24563f;
+  background: #f7ebd7;
 }
 
 .path-pager {
@@ -199,25 +214,30 @@ a.path-step:focus-visible,
     padding-left: 18px;
     padding-right: 18px;
   }
+  .path-steps ol {
+    width: 100%;
+    gap: 10px;
+  }
   .path-step {
-    flex-direction: column;
-    align-items: flex-start;
     gap: 6px;
-    padding: 8px;
+    padding: 4px 8px 4px 4px;
+  }
+  .path-step-text {
+    white-space: normal;
+  }
+  .path-step-text small {
+    display: none;
   }
   .path-step-text strong {
-    font-size: 13px;
+    font-size: 12px;
   }
   .path-step-text strong svg {
     display: none;
   }
-  .path-step-text small {
-    font-size: 12px;
-  }
   .path-step-number {
-    width: 24px;
-    height: 24px;
-    font-size: 12px;
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
   }
   .next-steps {
     padding: 18px;

@@ -1,22 +1,28 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Facebook, Mail, BookOpen, Layers, FileText, Lightbulb, Info } from "lucide-react";
 import content from "./data/content.json";
 import volume2Terms from "./data/volume2Terms.json";
 import teachingTips from "./data/teachingTips";
+import talkMoves from "./data/talkMoves";
 import {
   CHAPTERS,
   getChapterIdForLesson,
   getChapterShortLabel,
+  CHAPTER_LESSON_RANGES,
 } from "./constants/chapterMeta";
 import HomePage from "./pages/HomePage";
-import TermsPage, { TermsChapterPage } from "./pages/TermsPage";
+import TermsPage from "./pages/TermsPage";
 import LessonDetailPage from "./pages/LessonDetailPage";
 import FlashcardsPage from "./pages/FlashcardsPage";
 import WorksheetsPage, { WorksheetsChapterPage } from "./pages/WorksheetsPage";
 import TipsPage, { TeachingTipDetailPage } from "./pages/TipsPage";
 import AboutPage from "./pages/AboutPage";
+import TalkMovesPage from "./pages/TalkMovesPage";
 import FeedbackForm from "./components/FeedbackForm";
 import Breadcrumb from "./components/Breadcrumb";
 import SiteHeader from "./components/SiteHeader";
+import Starfield, { makeStars } from "./components/Starfield";
+import BrandLogo from "./components/BrandLogo";
 import { NextSteps, PathSteps } from "./components/LearningPath";
 import {
   STEPS,
@@ -33,15 +39,38 @@ import {
 } from "./routing";
 
 const DEFAULT_CHAPTER = "chapter-1";
+
+// Twinkling background behind every page: sparser than the home hero,
+// no shooting stars. Raise the number for more stars.
+const SITE_STARS = makeStars(60, 7);
+const SITE_GLINTS = [
+  { left: 12, top: 18, size: 14, delay: -1 },
+  { left: 88, top: 30, size: 12, delay: -3 },
+  { left: 70, top: 82, size: 12, delay: -2 },
+];
 const terms = [...content.terms, ...volume2Terms];
 
 function getDefaultLesson() {
   return terms[0]?.lesson || "all";
 }
 
-// "lesson-18" -> "Lesson 18: Equilateral triangle..."; "all" stays "all".
+// The first lesson of a chapter that has terms, e.g. "Lesson 1: Set".
+function getFirstLessonOfChapter(chapterId) {
+  const range = CHAPTER_LESSON_RANGES[chapterId];
+  if (!range) return undefined;
+  for (let number = range[0]; number <= range[1]; number += 1) {
+    const lesson = terms.find((term) =>
+      term.lesson.startsWith(`Lesson ${number}:`),
+    )?.lesson;
+    if (lesson) return lesson;
+  }
+  return undefined;
+}
+
+// "lesson-18" -> "Lesson 18: Equilateral triangle...". The old "all" view
+// no longer exists, so it opens the first lesson.
 function lessonFromSlug(slug) {
-  if (slug === "all") return "all";
+  if (slug === "all") return getDefaultLesson();
   const number = /^lesson-(\d+)$/.exec(slug ?? "")?.[1];
   return number
     ? terms.find((term) => term.lesson.startsWith(`Lesson ${number}:`))?.lesson
@@ -61,6 +90,7 @@ function readRoute(search) {
     chapter: DEFAULT_CHAPTER,
     lesson: getDefaultLesson(),
     tip: null,
+    move: talkMoves[0].id,
     grade: GRADES.includes(grade) ? grade : 6,
   };
 
@@ -68,6 +98,18 @@ function readRoute(search) {
     const chapter = params.get("chapter");
     if (CHAPTERS.some((item) => item.id === chapter)) route.chapter = chapter;
     else route.page = CHAPTER_PAGES[route.page];
+  }
+
+  // A chapter of Maths terms opens straight into its first lesson.
+  if (route.page === PAGES.TERMS_CHAPTER) {
+    const lesson = getFirstLessonOfChapter(route.chapter);
+    if (lesson) {
+      route.page = PAGES.TERMS_LESSON;
+      route.lesson = lesson;
+    } else {
+      route.page = PAGES.TERMS;
+    }
+    return route;
   }
 
   if (route.page === PAGES.TERMS_LESSON) {
@@ -82,6 +124,11 @@ function readRoute(search) {
     else route.page = PAGES.TIPS;
   }
 
+  if (route.page === PAGES.TALK_MOVES) {
+    const move = params.get("move");
+    if (talkMoves.some((item) => item.id === move)) route.move = move;
+  }
+
   return route;
 }
 
@@ -90,6 +137,7 @@ function withRouteDefaults(route) {
     chapter: DEFAULT_CHAPTER,
     lesson: getDefaultLesson(),
     tip: null,
+    move: talkMoves[0].id,
     grade: 6,
     ...route,
   };
@@ -97,7 +145,7 @@ function withRouteDefaults(route) {
 
 // The trail of pages leading to the current one, as routes. The last entry is
 // the current page.
-function getBreadcrumbRoutes({ page, chapter, lesson, tip, grade }) {
+function getBreadcrumbRoutes({ page, chapter, lesson, tip, move, grade }) {
   const home = { label: "Home", route: { page: PAGES.HOME } };
   const section = (sectionPage, label) => ({ label, route: { page: sectionPage } });
   const terms = section(PAGES.TERMS, "Maths terms");
@@ -128,7 +176,10 @@ function getBreadcrumbRoutes({ page, chapter, lesson, tip, grade }) {
           ? [
               {
                 label: getChapterShortLabel(lessonChapter),
-                route: { page: PAGES.TERMS_CHAPTER, chapter: lessonChapter },
+                route: {
+                  page: PAGES.TERMS_LESSON,
+                  lesson: getFirstLessonOfChapter(lessonChapter),
+                },
               },
             ]
           : []),
@@ -147,6 +198,12 @@ function getBreadcrumbRoutes({ page, chapter, lesson, tip, grade }) {
         tips,
         current(teachingTips.find((item) => item.id === tip)?.title ?? ""),
       ];
+    case PAGES.TALK_MOVES:
+      return [
+        home,
+        tips,
+        current(`Let's talk: ${talkMoves.find((item) => item.id === move)?.label ?? ""}`),
+      ];
     case PAGES.ABOUT:
       return [home, current("About us")];
     default:
@@ -164,12 +221,16 @@ function App() {
     initialRoute.tip,
   );
   const [selectedGrade, setSelectedGrade] = useState(initialRoute.grade);
+  const [selectedTalkMove, setSelectedTalkMove] = useState(initialRoute.move);
+  // Term to select when a lesson opens from the search; not part of the URL.
+  const [focusTermId, setFocusTermId] = useState(null);
 
   const url = buildUrl({
     page,
     chapter: selectedChapter,
     lesson: selectedLesson,
     tip: selectedTeachingTip,
+    move: selectedTalkMove,
     grade: selectedGrade,
   });
   const lastPageInHistory = useRef(null);
@@ -199,6 +260,7 @@ function App() {
     setSelectedChapter(next.chapter);
     setSelectedLesson(next.lesson);
     setSelectedTeachingTip(next.tip);
+    setSelectedTalkMove(next.move);
     setSelectedGrade(next.grade);
     setSearch("");
   }
@@ -218,6 +280,7 @@ function App() {
     chapter: selectedChapter,
     lesson: selectedLesson,
     tip: selectedTeachingTip,
+    move: selectedTalkMove,
     grade: selectedGrade,
   }).map(({ label, route }) =>
     route
@@ -311,16 +374,19 @@ function App() {
     }
   }
 
-  function openLesson(lessonName) {
+  // termId (optional) selects that term in the lesson, e.g. from the search.
+  function openLesson(lessonName, termId = null) {
     setPage(PAGES.TERMS_LESSON);
     setSelectedLesson(lessonName);
+    setFocusTermId(termId);
     resetSearch();
   }
 
   function openTermsChapter(chapterId) {
+    const lesson = getFirstLessonOfChapter(chapterId);
+    if (!lesson) return;
     setSelectedChapter(chapterId);
-    setPage(PAGES.TERMS_CHAPTER);
-    resetSearch();
+    openLesson(lesson);
   }
 
   function openFlashcardsChapter(chapterId) {
@@ -335,6 +401,13 @@ function App() {
     resetSearch();
   }
 
+  // Opens a talk move from the "Let's talk" orbit; on the talk moves page the
+  // list only switches the move (same page, so the URL entry is replaced).
+  function openTalkMove(moveId) {
+    setSelectedTalkMove(moveId);
+    setPage(PAGES.TALK_MOVES);
+  }
+
   function openTeachingTip(tipId) {
     setSelectedTeachingTip(tipId);
     setPage(PAGES.TIPS_DETAIL);
@@ -342,6 +415,11 @@ function App() {
 
   return (
     <div className="app-shell">
+      <Starfield
+        className="site-starfield"
+        stars={SITE_STARS}
+        glints={SITE_GLINTS}
+      />
       <SiteHeader
         activePage={page}
         onNavigate={navigate}
@@ -359,7 +437,9 @@ function App() {
             />
           </div>
         )}
-        {page === "home" && <HomePage navigate={navigate} />}
+        {page === "home" && (
+          <HomePage navigate={navigate} />
+        )}
         {page === "terms" && selectedGrade !== 6 && (
           <GradeComingSoon
             grade={selectedGrade}
@@ -368,12 +448,10 @@ function App() {
           />
         )}
         {page === "terms" && selectedGrade === 6 && (
-          <TermsPage lessons={lessons} onOpenChapter={openTermsChapter} />
-        )}
-        {page === "terms-chapter" && (
-          <TermsChapterPage
-            chapterId={selectedChapter}
+          <TermsPage
             lessons={lessons}
+            terms={terms}
+            onOpenChapter={openTermsChapter}
             onOpenLesson={openLesson}
           />
         )}
@@ -384,6 +462,7 @@ function App() {
             lessons={lessons}
             search={search}
             setSearch={setSearch}
+            initialTermId={focusTermId}
             onLessonChange={(nextLesson) => {
               setSelectedLesson(nextLesson);
               setSearch("");
@@ -416,7 +495,12 @@ function App() {
         {page === "worksheets-chapter" && (
           <WorksheetsChapterPage chapterId={selectedChapter} />
         )}
-        {page === PAGES.TIPS && <TipsPage onOpenTip={openTeachingTip} />}
+        {page === PAGES.TIPS && (
+          <TipsPage onOpenTip={openTeachingTip} onOpenTalkMove={openTalkMove} />
+        )}
+        {page === PAGES.TALK_MOVES && (
+          <TalkMovesPage moveId={selectedTalkMove} onSelectMove={openTalkMove} />
+        )}
         {page === PAGES.TIPS_DETAIL && (
           <TeachingTipDetailPage tipId={selectedTeachingTip} />
         )}
@@ -430,6 +514,55 @@ function App() {
 
         {page === PAGES.HOME && <FeedbackForm />}
       </main>
+
+      <footer className="main-footer">
+        <div className="footer-inner">
+          {/* Col 1: Brand */}
+          <div className="footer-brand">
+            <BrandLogo className="footer-logo" />
+            <p className="footer-slogan">"Hunt the terms, grasp Mathematics"</p>
+          </div>
+
+          {/* Col 2: Navigation */}
+          <div className="footer-nav">
+            <h4>Explore</h4>
+            <button type="button" onClick={() => navigate("terms")}>
+              <BookOpen size={14} /> Maths terms
+            </button>
+            <button type="button" onClick={() => navigate("flashcards")}>
+              <Layers size={14} /> Flashcards
+            </button>
+            <button type="button" onClick={() => navigate("worksheets")}>
+              <FileText size={14} /> Worksheets
+            </button>
+            <button type="button" onClick={() => navigate("tips")}>
+              <Lightbulb size={14} /> Teaching tips
+            </button>
+            <button type="button" onClick={() => navigate("about")}>
+              <Info size={14} /> About us
+            </button>
+          </div>
+
+          {/* Col 3: Contact */}
+          <div className="footer-contact">
+            <h4>Contact</h4>
+            <a
+              href="https://www.facebook.com/search/top?q=The%20Hunt"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Facebook size={16} /> The Hunt
+            </a>
+            <a href="mailto:thehuntmathclil@gmail.com">
+              <Mail size={16} /> thehuntmathclil@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Maths CLIL — The Hunt</span>
+        </div>
+      </footer>
     </div>
   );
 }

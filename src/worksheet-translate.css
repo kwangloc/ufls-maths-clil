@@ -1,0 +1,74 @@
+/* Selection translator on worksheet.html (src/worksheet-translate.js). */
+
+.translate-pop {
+  position: absolute;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #f3e0c2;
+  border-radius: 999px;
+  background: #f3e0c2;
+  color: #090b16;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  animation: translate-pop-in 0.12s ease-out;
+}
+
+.translate-pop:hover {
+  background: #f7ebd7;
+}
+
+.translate-pop.is-loading {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.translate-pop.is-error {
+  border-color: #fca5a5;
+  background: #fde2e2;
+  color: #7f1d1d;
+}
+
+@keyframes translate-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.ws-translated {
+  border-radius: 4px;
+  background: rgba(165, 180, 252, 0.16);
+  color: #c7d2fe;
+  text-decoration: underline dotted rgba(199, 210, 254, 0.7);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ws-translated.is-original {
+  background: rgba(243, 207, 164, 0.12);
+  color: inherit;
+}
+
+.ws-translated:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .translate-pop {
+    animation: none;
+  }
+}
+
+/* Maths terms inside a translation: the glossary wording. */
+.ws-translated .ws-term {
+  color: #f3cfa4;
+  font-weight: 800;
+}

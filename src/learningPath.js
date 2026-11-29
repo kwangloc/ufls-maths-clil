@@ -1,5 +1,5 @@
 // The learning path for a lesson: 1 learn the terms -> 2 practise with
-// flashcards -> 3 do the worksheet, plus "what's next" suggestions and
+// flashcards -> 3 practice with worksheet, plus "what's next" suggestions and
 // previous/next links. Used by the app and by worksheet.html.
 //
 // A link is { label, detail?, route? , href?, disabled? }: `route` is an app
@@ -69,12 +69,12 @@ export function getPathSteps({ chapterId, lessonNumber = null }) {
   let apply;
   if (lessonNumber) {
     apply = lessonWorksheet
-      ? { ...worksheetLink(lessonWorksheet, "Do the worksheet"), detail: `Lesson ${lessonNumber}` }
-      : { ...comingSoon("Do the worksheet"), detail: "Coming soon" };
+      ? { ...worksheetLink(lessonWorksheet, "Practice with worksheet"), detail: `Lesson ${lessonNumber}` }
+      : { ...comingSoon("Practice with worksheet"), detail: "Coming soon" };
   } else {
     apply = hasChapterWorksheets
-      ? { ...worksheetsChapterLink(chapterId, "Do the worksheets"), detail: chapter }
-      : { ...comingSoon("Do the worksheets"), detail: "Coming soon" };
+      ? { ...worksheetsChapterLink(chapterId, "Practice with worksheets"), detail: chapter }
+      : { ...comingSoon("Practice with worksheets"), detail: "Coming soon" };
   }
 
   return [
@@ -177,7 +177,7 @@ export function getPathStepsForWorksheet(worksheetId) {
   });
   // A review is chapter-wide, but step 3 is this worksheet rather than the list.
   if (worksheet.isReview) {
-    steps[2] = { ...steps[2], ...worksheetLink(worksheet, "Do the worksheet"), detail: worksheetShortName(worksheet), disabled: false };
+    steps[2] = { ...steps[2], ...worksheetLink(worksheet, "Practice with worksheet"), detail: worksheetShortName(worksheet), disabled: false };
   }
   return steps;
 }

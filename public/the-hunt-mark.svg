@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<defs><radialGradient id="g1"><stop offset="0" stop-color="#7CF5C8" stop-opacity=".55"/><stop offset="1" stop-color="#7CF5C8" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="100" cy="100" rx="94" ry="30" transform="rotate(-25 100 100)" fill="none" stroke="#A78BFA" stroke-width="3" opacity=".55" stroke-dasharray="150 400" stroke-dashoffset="-260"/>
+<circle cx="100" cy="100" r="74" fill="none" stroke="#7CF5C8" stroke-width="7"/>
+<g stroke="#7CF5C8" stroke-width="8" stroke-linecap="round"><line x1="100" y1="8" x2="100" y2="34"/><line x1="100" y1="166" x2="100" y2="192"/><line x1="8" y1="100" x2="34" y2="100"/><line x1="166" y1="100" x2="192" y2="100"/></g>
+<ellipse cx="100" cy="100" rx="94" ry="30" transform="rotate(-25 100 100)" fill="none" stroke="#A78BFA" stroke-width="3" stroke-dasharray="260 400"/>
+<circle cx="100" cy="100" r="40" fill="url(#g1)"/>
+<path d="M100 62 C103 92 108 97 138 100 C108 103 103 108 100 138 C97 108 92 103 62 100 C92 97 97 92 100 62 Z" fill="#FFFFFF"/>
+<circle cx="178" cy="80" r="8" fill="#FBBF24"/><circle cx="175.5" cy="77.5" r="2.5" fill="#FDE68A"/>
+</svg>

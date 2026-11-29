@@ -36,7 +36,7 @@
   const MAX_ZOOM = ZOOM_LEVELS[ZOOM_LEVELS.length - 1];
   const MIN_STROKE_PX = 1.2; // thinnest drawn line on screen, in CSS px
   const MAX_BACKING = 4096; // largest canvas side in device pixels
-  const FONT = '"DM Sans", "Segoe UI", sans-serif';
+  const FONT = '"Public Sans", "Segoe UI", sans-serif';
   const GIVEN_COLOR = "#1f8fc9";
   const HIGHLIGHT_COLOR = "#d03b2a";
   const SELECT_COLOR = "#2d8a4e";

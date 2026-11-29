@@ -1,15 +1,18 @@
 import React from "react";
 import { Lightbulb } from "lucide-react";
 import teachingTips from "../data/teachingTips";
+import LetsTalkOrbit from "../components/LetsTalkOrbit";
 
-export default function TipsPage({ onOpenTip }) {
+export default function TipsPage({ onOpenTip, onOpenTalkMove }) {
   return (
     <section className="page-section">
+      <div className="eyebrow">
+        <Lightbulb size={14} /> FOR TEACHERS
+      </div>
+      <LetsTalkOrbit onOpenMove={onOpenTalkMove} />
+
       <div className="page-heading">
         <div>
-          <div className="eyebrow">
-            <Lightbulb size={14} /> FOR TEACHERS
-          </div>
           <h1>
             Teach with <em>purpose.</em>
           </h1>

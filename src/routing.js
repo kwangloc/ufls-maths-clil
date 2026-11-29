@@ -13,6 +13,7 @@ export const PAGES = {
   WORKSHEETS_CHAPTER: "worksheets-chapter",
   TIPS: "tips",
   TIPS_DETAIL: "tips-detail",
+  TALK_MOVES: "talk-moves",
   ABOUT: "about",
 };
 
@@ -48,6 +49,7 @@ const NAV_SECTION = {
   [PAGES.FLASHCARDS_CHAPTER]: PAGES.FLASHCARDS,
   [PAGES.WORKSHEETS_CHAPTER]: PAGES.WORKSHEETS,
   [PAGES.TIPS_DETAIL]: PAGES.TIPS,
+  [PAGES.TALK_MOVES]: PAGES.TIPS,
 };
 
 export function getNavSection(page) {
@@ -60,13 +62,14 @@ export function lessonToSlug(lesson) {
   return number ? `lesson-${number}` : lesson;
 }
 
-export function buildUrl({ page, chapter, lesson, tip, grade = 6 }) {
+export function buildUrl({ page, chapter, lesson, tip, move, grade = 6 }) {
   if (page === PAGES.HOME) return "/";
   const params = new URLSearchParams({ page });
   if (RESOURCE_PAGES[page] && grade !== 6) params.set("grade", grade);
   if (CHAPTER_PAGES[page]) params.set("chapter", chapter);
   if (page === PAGES.TERMS_LESSON) params.set("lesson", lessonToSlug(lesson));
   if (page === PAGES.TIPS_DETAIL && tip) params.set("tip", tip);
+  if (page === PAGES.TALK_MOVES && move) params.set("move", move);
   return `/?${params.toString()}`;
 }
 

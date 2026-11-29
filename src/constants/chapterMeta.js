@@ -5,26 +5,31 @@ export const VOLUMES = [
     chapters: [
       {
         id: "chapter-1",
+        topic: "number",
         label: "Chapter I:",
         title: "THE SET OF NATURAL NUMBERS",
       },
       {
         id: "chapter-2",
+        topic: "number",
         label: "Chapter II:",
         title: "DIVISIBILITY IN THE SET OF NATURAL NUMBER",
       },
       {
         id: "chapter-3",
+        topic: "number",
         label: "Chapter III:",
         title: "INTEGER",
       },
       {
         id: "chapter-4",
+        topic: "geometry",
         label: "Chapter IV:",
         title: "SOME PLANE SHAPES IN REAL LIFE",
       },
       {
         id: "chapter-5",
+        topic: "geometry",
         label: "Chapter V:",
         title: "SYMMETRY OF PLANE SHAPES IN NATURE",
       },
@@ -36,21 +41,25 @@ export const VOLUMES = [
     chapters: [
       {
         id: "chapter-6",
+        topic: "number",
         label: "Chapter VI:",
         title: "FRACTIONS",
       },
       {
         id: "chapter-7",
+        topic: "number",
         label: "Chapter VII:",
         title: "DECIMALS",
       },
       {
         id: "chapter-8",
+        topic: "geometry",
         label: "Chapter VIII:",
         title: "BASIC GEOMETRIC FIGURES",
       },
       {
         id: "chapter-9",
+        topic: "data",
         label: "Chapter IX:",
         title: "DATA AND EXPERIMENTAL PROBABILITY",
       },

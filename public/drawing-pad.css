@@ -4,13 +4,16 @@
 
 /* Whiteboard frame with the toolbox in its top-left corner. */
 .drawing-board { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 8px; border: 1px solid #cbd6cc; border-radius: 14px; background: #fff; }
-.drawing-toolbox { flex: none; display: grid; grid-template-columns: repeat(2, 36px); gap: 4px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: #fbfdfb; box-shadow: 0 2px 8px rgba(37, 52, 45, 0.12); }
-.tool-button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--ink); cursor: pointer; }
-.tool-button:hover:not(:disabled) { background: #eaf2ec; }
+.drawing-toolbox { flex: none; display: grid; grid-template-columns: repeat(2, 36px); gap: 4px; padding: 6px; border: 1px solid #d5dbe7; border-radius: 12px; background: #fbfdfb; box-shadow: 0 2px 8px rgba(37, 52, 45, 0.12); }
+.tool-button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid transparent; border-radius: 9px; background: transparent; color: #1f2a37; cursor: pointer; }
+/* The toolbox is light even on the dark site, so its icons use a dark colour
+   of their own instead of --ink (which is near-white there). */
+.tool-button svg { stroke-width: 2.2; }
+.tool-button:hover:not(:disabled) { background: #e3e8f4; color: #0f1326; }
 .tool-button[aria-pressed="true"] { background: var(--green); color: #fff; }
-.tool-button:disabled { cursor: not-allowed; opacity: 0.35; }
+.tool-button:disabled { cursor: not-allowed; opacity: 0.4; }
 .tool-button:focus-visible, .drawing-swatch:focus-visible { outline: 3px solid #8cc9a4; outline-offset: 1px; }
-.toolbox-separator { grid-column: 1 / -1; height: 1px; margin: 2px 2px; background: var(--line); }
+.toolbox-separator { grid-column: 1 / -1; height: 1px; margin: 2px 2px; background: #d5dbe7; }
 .toolbox-colors { grid-column: 1 / -1; display: flex; justify-content: space-between; padding: 2px 3px; }
 .drawing-swatch { width: 16px; height: 16px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--swatch); box-shadow: 0 0 0 1px #cbd6cc; cursor: pointer; }
 .drawing-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--green); }
@@ -23,14 +26,14 @@
 .tool-button.zoom-level { font-size: 11px; font-weight: 800; letter-spacing: -0.3px; }
 
 /* Full screen: the board fills the screen. */
-.drawing-pad:fullscreen { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: #edf3ee; overflow: auto; }
+.drawing-pad:fullscreen { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: #070812; overflow: auto; }
 .drawing-pad:fullscreen .drawing-board { flex: 1 1 auto; min-height: 0; align-items: stretch; }
 .drawing-pad:fullscreen .drawing-toolbox { align-self: flex-start; }
 .drawing-pad:fullscreen .drawing-props, .drawing-pad:fullscreen .drawing-hint { flex: none; }
 .drawing-canvas[data-tool="select"] { cursor: default; }
 .drawing-canvas[data-tool="text"] { cursor: text; }
 .drawing-canvas[data-tool="eraser"] { cursor: cell; }
-.drawing-canvas:focus-visible { outline: 3px solid #8cc9a4; outline-offset: 3px; }
+.drawing-canvas:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 3px; }
 .read-only .drawing-canvas { cursor: default; }
 .drawing-text-input { position: absolute; transform: translate(-50%, -50%); width: 9em; padding: 4px 8px; border: 2px solid var(--green); border-radius: 8px; font: inherit; font-size: 15px; text-align: center; }
 .drawing-hint { margin: 0; min-height: 22px; color: var(--muted); font-size: 13px; }
@@ -46,20 +49,20 @@
 }
 
 /* Panel with exact values for the selected item. */
-.drawing-props { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 12px; border: 1px solid #cbd6cc; border-radius: 10px; background: #f3f7f3; font-size: 14px; }
+.drawing-props { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(19, 23, 46, 0.9); color: var(--ink); font-size: 14px; }
 .drawing-prop { display: inline-flex; align-items: center; gap: 4px; }
-.drawing-prop input { width: 5.5em; padding: 4px 6px; border: 1px solid #cbd6cc; border-radius: 7px; font: inherit; }
+.drawing-prop input { width: 5.5em; padding: 4px 6px; border: 1px solid rgba(165, 180, 252, 0.25); border-radius: 7px; background: rgba(7, 9, 19, 0.85); color: var(--ink); font: inherit; }
 .drawing-prop input[type="text"] { width: 10em; }
 .drawing-prop-note { color: var(--muted); font-size: 13px; }
-.drawing-props button { padding: 4px 10px; border: 1px solid #cbd6cc; border-radius: 8px; background: #fff; color: #9a3324; font-weight: 700; cursor: pointer; }
+.drawing-props button { padding: 4px 10px; border: 1px solid rgba(248, 113, 113, 0.35); border-radius: 8px; background: rgba(248, 113, 113, 0.14); color: #fca5a5; font-weight: 700; cursor: pointer; }
 
 /* Result of "Check my drawing". */
 .drawing-check { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; margin-top: 4px; }
-.drawing-check > button { padding: 7px 14px; border: 1px solid var(--green); border-radius: 9px; background: var(--green); color: #fff; font-weight: 700; cursor: pointer; }
-.check-result { flex: 1 1 260px; margin: 0; padding: 10px 14px; border-left: 4px solid; border-radius: 8px; font-size: 14px; }
+.drawing-check > button { padding: 7px 14px; border: 1px solid #f3e0c2; border-radius: 9px; background: #f3e0c2; color: #090b16; font-weight: 700; cursor: pointer; }
+.check-result { flex: 1 1 260px; margin: 0; padding: 10px 14px; border-left: 4px solid; border-radius: 8px; font-size: 14px; color: var(--ink); }
 .check-result ul { margin: 0; padding-left: 18px; }
-.check-result.correct { border-color: var(--green); background: #eff7f0; }
-.check-result.incorrect, .check-result.empty { border-color: #c2412d; background: #fbefec; }
+.check-result.correct { border-color: #34d399; background: rgba(16, 185, 129, 0.14); }
+.check-result.incorrect, .check-result.empty { border-color: #f87171; background: rgba(239, 68, 68, 0.14); }
 .check-result .tip { color: var(--muted); }
 
 /* Picture shown under a question's prompt. */

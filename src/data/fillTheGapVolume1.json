@@ -6,8 +6,8 @@
     "wordBank": [
       "Set",
       "Element/member",
-      "Belongs to",
-      "Does not belong to",
+      "Belong to",
+      "Do not belong to",
       "Empty set",
       "Set of natural numbers"
     ],
@@ -25,15 +25,15 @@
         ]
       },
       {
-        "text": "If the number 3 is part of group A, we write 3 ∈ A and say that 3 __________ group A.",
+        "text": "If the numbers 2 and 3 are part of group A, we write 2 ∈ A, 3 ∈ A and say that 2 and 3 __________ group A.",
         "answers": [
-          "belongs to"
+          "belong to"
         ]
       },
       {
-        "text": "Since 10 is not inside the group of single-digit numbers, we say that 10 __________ that specific collection.",
+        "text": "Since 10 and 11 are not inside the group of single-digit numbers, we say that 10 and 11 __________ that specific collection.",
         "answers": [
-          "does not belong to"
+          "do not belong to"
         ]
       },
       {

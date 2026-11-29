@@ -22,17 +22,17 @@
       "id": "3",
       "lesson": "Lesson 1: Set",
       "vietnamese": "Thuộc",
-      "english": "Belongs to",
-      "example": "3 belongs to A.",
-      "ipa": "/bɪˈlɔŋz tuː/"
+      "english": "Belong to",
+      "example": "2 and 3 belong to A.",
+      "ipa": "/bɪˈlɔŋ tuː/"
     },
     {
       "id": "4",
       "lesson": "Lesson 1: Set",
       "vietnamese": "Không thuộc",
-      "english": "Does not belong to",
-      "example": "5 does not belong to A.",
-      "ipa": "/dʌz nɒt bɪˈlɔŋz tuː/"
+      "english": "Do not belong to",
+      "example": "5 and 6 do not belong to A.",
+      "ipa": "/duː nɒt bɪˈlɔŋ tuː/"
     },
     {
       "id": "5",
@@ -981,7 +981,7 @@
     {
       "id": "124",
       "lesson": "Lesson 21: Line / axial symmetry",
-      "vietnamese": "Chồng khít",
+      "vietnamese": "Trùng nhau",
       "english": "Overlap",
       "example": "Two equal triangles overlap completely when placed together.",
       "ipa": "/ˌəʊ.vəˈlæp/"
@@ -1062,15 +1062,15 @@
       "id": "FC_03",
       "chapterCode": "MATH6_U1_C1",
       "vietnamese": "Thuộc",
-      "english": "Belongs to",
-      "example": "3 belongs to A."
+      "english": "Belong to",
+      "example": "2 and 3 belong to A."
     },
     {
       "id": "FC_04",
       "chapterCode": "MATH6_U1_C1",
       "vietnamese": "Không thuộc",
-      "english": "Does not belong to",
-      "example": "5 does not belong to A."
+      "english": "Do not belong to",
+      "example": "5 and 6 do not belong to A."
     },
     {
       "id": "FC_05",
@@ -1901,7 +1901,7 @@
     {
       "id": "FC_124",
       "chapterCode": "MATH6_U1_C5",
-      "vietnamese": "Chồng khít",
+      "vietnamese": "Trùng nhau",
       "english": "Overlap",
       "example": "Two equal triangles overlap completely when placed together."
     },

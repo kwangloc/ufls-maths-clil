@@ -1,54 +1,51 @@
 import React from "react";
 import {
-  BookOpen,
   Layers3,
   ArrowRight,
-  UserRound,
   NotebookPen,
   PencilRuler,
   Star,
   UsersRound,
 } from "lucide-react";
+import Starfield, { makeStars } from "../components/Starfield";
+
+const HERO_STARS = makeStars(140);
+
+const HERO_GLINTS = [
+  { left: 78, top: 3, size: 26, delay: 0 },
+  { left: 41, top: 72, size: 20, delay: -1.6 },
+  { left: 92, top: 38, size: 16, delay: -3.1 },
+  { left: 63, top: 18, size: 14, delay: -0.8 },
+  { left: 55, top: 88, size: 12, delay: -2.4 },
+  { left: 86, top: 70, size: 18, delay: -4.2 },
+  { left: 30, top: 12, size: 12, delay: -2.9 },
+];
+
+// Shooting stars: position (%), tail length (px), seconds per cycle, start delay.
+// Add a row to get another one; a smaller duration makes it appear more often.
+const HERO_SHOOTING_STARS = [
+  { left: 70, top: 10, width: 140, duration: 6, delay: 0.5 },
+  { left: 95, top: 28, width: 100, duration: 7, delay: 2.5 },
+  { left: 55, top: 4, width: 120, duration: 8, delay: 4.5 },
+  { left: 88, top: 55, width: 90, duration: 6.5, delay: 3.5 },
+  { left: 40, top: 20, width: 110, duration: 9, delay: 6 },
+  { left: 100, top: 8, width: 160, duration: 7.5, delay: 1.5 },
+];
 
 export default function HomePage({ navigate }) {
   return (
     <section className="home-page hunt-homepage">
       <div className="hunt-hero">
+        <Starfield
+          stars={HERO_STARS}
+          glints={HERO_GLINTS}
+          shootingStars={HERO_SHOOTING_STARS}
+        />
         <div className="hunt-copy">
           <h1>Welcome to The Hunt</h1>
           <p className="hunt-quote">"Hunt the terms, grasp Mathematics"</p>
           <p className="hunt-sub">
             — assisting you with Mathematics teaching materials.
-          </p>
-        </div>
-
-        <img
-          className="hunt-illustration-image"
-          src="/Home-search-logo.svg"
-          alt="Home search logo"
-          aria-label="Home search logo"
-        />
-      </div>
-
-      <div className="hunt-info-grid">
-        <div className="info-panel">
-          <div className="info-avatar">
-            <UserRound size={28} strokeWidth={2.2} />
-          </div>
-          <p>
-            The Hunt is a dedicated digital hub designed specifically for
-            educators teaching Secondary school Mathematics in English.
-          </p>
-        </div>
-
-        <div className="info-panel info-panel-alt">
-          <div className="info-icon">
-            <BookOpen size={36} />
-          </div>
-          <p>
-            Based on the Kết nối tri thức với cuộc sống curriculum, our platform
-            provides you with practical, ready-to-use resources to make your
-            bilingual lessons engaging and effective.
           </p>
         </div>
       </div>

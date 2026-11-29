@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import BrandLogo from "./BrandLogo";
 import {
   GRADES,
   NAV_ITEMS,
@@ -30,13 +31,13 @@ export default function SiteHeader({ activePage, onNavigate, onSelectGrade }) {
       <a
         className="brand-block"
         href="/"
-        aria-label="Maths CLIL home"
+        aria-label="The Hunt home"
         onClick={(event) =>
           followLink(event, onNavigate && (() => onNavigate(PAGES.HOME)))
         }
       >
         <div className="brand-identity">
-          <img className="brand-mark" src="/Main-logo.svg" alt="" />
+          <BrandLogo className="brand-mark" />
         </div>
       </a>
 
