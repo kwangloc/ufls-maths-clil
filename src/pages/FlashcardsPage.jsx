@@ -323,13 +323,13 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
         {activeRecallStatus === "incorrect" && (
           <div className="active-recall-feedback error">
             {t("flash.incorrect")}{" "}
-            <strong>{activeCard.english}</strong>
+            <strong>“{activeCard.english}”</strong>
           </div>
         )}
 
         {activeRecallStatus === "revealed" && (
           <div className="active-recall-feedback revealed">
-            {t("flash.correctAnswer")} <strong>{activeCard.english}</strong>
+            {t("flash.correctAnswer")} <strong>“{activeCard.english}”</strong>
           </div>
         )}
 

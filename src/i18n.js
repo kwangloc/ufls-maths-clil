@@ -83,7 +83,7 @@ const MESSAGES = {
     "home.sub": "— assisting you with Mathematics teaching materials.",
     "home.logoAlt": "Home search logo",
     "home.info1":
-      "The Hunt is a dedicated digital hub designed specifically for educators teaching Secondary school Mathematics in English.",
+      "The Hunt is a dedicated digital website designed specifically for educators teaching Secondary school Mathematics in English.",
     "home.info2":
       "Based on the Kết nối tri thức với cuộc sống curriculum, our platform provides you with practical, ready-to-use resources to make your bilingual lessons engaging and effective.",
     "home.start": "Where will we <em>start?</em>",
@@ -107,7 +107,7 @@ const MESSAGES = {
     "about.lead":
       "Our goal is to help teachers and learners build confidence through CLIL-based maths vocabulary.",
     "about.p1":
-      "<strong>The Hunt</strong> is a dedicated digital hub designed specifically for educators teaching Secondary school Mathematics in English.",
+      "<strong>The Hunt</strong> is a dedicated digital website designed specifically for educators teaching Secondary school Mathematics in English.",
     "about.p2":
       "Based on the <strong>Kết nối tri thức với cuộc sống</strong> curriculum, our platform provides you with practical, ready-to-use resources to make your bilingual lessons engaging and effective.",
     "about.planetAlt": "A ringed purple planet",
@@ -338,7 +338,7 @@ const MESSAGES = {
     "about.lead":
       "Mục tiêu của chúng tôi là giúp giáo viên và học sinh tự tin hơn nhờ vốn từ vựng Toán học theo phương pháp CLIL.",
     "about.p1":
-      "<strong>The Hunt</strong> là trung tâm học liệu số dành riêng cho giáo viên dạy Toán trung học cơ sở bằng tiếng Anh.",
+      "<strong>The Hunt</strong> là trang web học liệu số dành riêng cho giáo viên dạy Toán trung học cơ sở bằng tiếng Anh.",
     "about.p2":
       "Dựa trên chương trình <strong>Kết nối tri thức với cuộc sống</strong>, nền tảng của chúng tôi cung cấp tài liệu thiết thực, dùng được ngay, giúp tiết học song ngữ của bạn sinh động và hiệu quả.",
     "about.planetAlt": "Hành tinh tím có vành đai",

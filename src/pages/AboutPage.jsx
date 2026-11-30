@@ -10,30 +10,49 @@ const TEAM = [
   "Nguyen Hoang Nhu",
 ];
 
+// `dash` is the pattern of bright streaks that travel round each ring (in
+// hundredths of its length); inner rings turn faster, as real ones do.
 const RINGS = [
-  { rx: 250, ry: 62, opacity: 0.5 },
-  { rx: 232, ry: 56, opacity: 0.35 },
-  { rx: 214, ry: 50, opacity: 0.45 },
-  { rx: 196, ry: 45, opacity: 0.3 },
+  { rx: 250, ry: 62, opacity: 0.5, dash: "7 5 2 6", seconds: 34 },
+  { rx: 232, ry: 56, opacity: 0.35, dash: "4 8 9 4", seconds: 30 },
+  { rx: 214, ry: 50, opacity: 0.45, dash: "10 6 3 6", seconds: 26 },
+  { rx: 196, ry: 45, opacity: 0.3, dash: "5 7 6 7", seconds: 22 },
 ];
 
 // A ringed planet drawn in SVG. The rings are drawn twice: the back half
-// before the planet and the front half after it, so they wrap around it.
+// before the planet and the front half after it, so they wrap around it. Each
+// ring is a faint full line plus brighter streaks that move round it.
 function Planet({ label }) {
   const rings = (clip) => (
     <g clipPath={`url(#${clip})`}>
       {RINGS.map((ring) => (
-        <ellipse
-          key={ring.rx}
-          cx="0"
-          cy="0"
-          rx={ring.rx}
-          ry={ring.ry}
-          fill="none"
-          stroke="#c9cbe6"
-          strokeOpacity={ring.opacity}
-          strokeWidth="1.6"
-        />
+        <React.Fragment key={ring.rx}>
+          <ellipse
+            cx="0"
+            cy="0"
+            rx={ring.rx}
+            ry={ring.ry}
+            fill="none"
+            stroke="#c9cbe6"
+            strokeOpacity={ring.opacity * 0.45}
+            strokeWidth="1.6"
+          />
+          <ellipse
+            className="about-ring-flow"
+            cx="0"
+            cy="0"
+            rx={ring.rx}
+            ry={ring.ry}
+            fill="none"
+            stroke="#e4e6ff"
+            strokeOpacity={Math.min(1, ring.opacity * 1.5)}
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            pathLength="100"
+            strokeDasharray={ring.dash}
+            style={{ animationDuration: `${ring.seconds}s` }}
+          />
+        </React.Fragment>
       ))}
     </g>
   );
@@ -67,11 +86,27 @@ function Planet({ label }) {
           <stop offset="1" stopColor="#6e5ef5" stopOpacity="0" />
         </radialGradient>
         <filter id="about-planet-clouds" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="7" />
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.018"
+            numOctaves="4"
+            seed="7"
+            stitchTiles="stitch"
+          />
           <feColorMatrix
             values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 -0.35"
           />
         </filter>
+        {/* One seamless tile of clouds; two copies side by side scroll across
+            the disc so the planet seems to turn. */}
+        <rect
+          id="about-planet-cloud-tile"
+          x="-160"
+          y="-200"
+          width="320"
+          height="400"
+          filter="url(#about-planet-clouds)"
+        />
         <clipPath id="about-planet-disc">
           <circle cx="300" cy="270" r="150" />
         </clipPath>
@@ -88,15 +123,14 @@ function Planet({ label }) {
       <g transform="translate(300 270) rotate(-24)">{rings("about-rings-back")}</g>
 
       <circle cx="300" cy="270" r="150" fill="url(#about-planet-body)" />
-      <rect
-        x="150"
-        y="120"
-        width="300"
-        height="300"
-        filter="url(#about-planet-clouds)"
-        clipPath="url(#about-planet-disc)"
-        opacity="0.22"
-      />
+      <g clipPath="url(#about-planet-disc)" opacity="0.3">
+        <g transform="translate(300 270) rotate(-24)">
+          <g className="about-planet-spin">
+            <use href="#about-planet-cloud-tile" x="-320" />
+            <use href="#about-planet-cloud-tile" />
+          </g>
+        </g>
+      </g>
       <circle cx="300" cy="270" r="150" fill="url(#about-planet-shade)" />
 
       <g transform="translate(300 270) rotate(-24)">{rings("about-rings-front")}</g>

@@ -372,7 +372,7 @@ select:focus-visible {
 .hunt-hero {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 20px;
   min-height: 460px;
   margin: 0 -34px;
@@ -1328,20 +1328,9 @@ select:focus-visible {
     opacity 0.28s ease;
 }
 
-.hunt-homepage .feature-card-simple:nth-child(1) {
-  transform: perspective(1200px) rotateY(10deg) scale(0.92);
-}
-.hunt-homepage .feature-card-simple:nth-child(2) {
-  transform: perspective(1200px) rotateY(7deg) scale(0.95);
-}
-.hunt-homepage .feature-card-simple:nth-child(3) {
-  transform: perspective(1200px) rotateY(4deg) scale(0.98);
-}
-.hunt-homepage .feature-card-simple:nth-child(4) {
-  transform: perspective(1200px) rotateY(2deg) scale(1);
-}
-.hunt-homepage .feature-card-simple:nth-child(5) {
-  transform: perspective(1200px) rotateY(0deg) scale(1.02);
+/* Every card leans the same way (rotateY 10deg), straightening on hover. */
+.hunt-homepage .feature-card-simple {
+  transform: perspective(1200px) rotateY(10deg) scale(0.95);
 }
 
 .hunt-homepage .feature-grid:hover .feature-card-simple:not(:hover) {
@@ -2809,6 +2798,7 @@ select:focus-visible {
   position: relative;
   width: 100%;
   min-height: 340px;
+  -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -2828,9 +2818,19 @@ select:focus-visible {
   border-radius: 26px;
   background: linear-gradient(180deg, #131832 0%, #0b0e1e 100%);
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+  /* Its own 3D layer, so iOS Safari hides the face when it is turned away. */
+  transform: rotateX(0deg);
   text-align: left;
   padding: 18px 20px;
+}
+
+/* iOS Safari draws positioned children (the star, the speaker) of a hidden
+   face anyway, so they hide their own backs too. */
+.flashcard-face * {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .flashcard-back {
@@ -3546,8 +3546,33 @@ select:focus-visible {
   }
 }
 
+/* The clouds move one tile width (320 units) per turn, along the rings. */
+.about-planet-spin {
+  animation: about-planet-spin 36s linear infinite;
+}
+
+/* Streaks travel round each ring; the front of the ring moves the same way
+   as the clouds. Durations are set per ring in AboutPage.jsx. */
+.about-ring-flow {
+  animation: about-ring-flow 30s linear infinite;
+}
+
+@keyframes about-ring-flow {
+  to {
+    stroke-dashoffset: 100;
+  }
+}
+
+@keyframes about-planet-spin {
+  to {
+    transform: translateX(320px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .about-planet-sun {
+  .about-planet-sun,
+  .about-planet-spin,
+  .about-ring-flow {
     animation: none;
   }
 }
