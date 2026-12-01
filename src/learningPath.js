@@ -4,7 +4,7 @@
 //
 // A link is { label, detail?, route? , href?, disabled? }: `route` is an app
 // page (see routing.js), `href` is another page such as a worksheet.
-import { PAGES } from "./routing";
+import { isGradeReady, PAGES } from "./routing";
 import { t } from "./i18n";
 import {
   CHAPTER_LESSON_RANGES,
@@ -278,11 +278,10 @@ export function getGradePathSteps(termSet, { chapterId, lesson = null }) {
         : gradeTermsChapterLink(grade, chapterId, t("path.learn"))),
       detail: lessonNumber ? t("lesson", { number: lessonNumber }) : chapter,
     },
-    {
-      step: STEPS.PRACTISE,
-      ...gradeFlashcardsLink(grade, chapterId, t("path.practise")),
-      detail: chapter,
-    },
+    // A grade whose flashcards are not ready yet shows step 2 as coming soon.
+    isGradeReady(PAGES.FLASHCARDS, grade)
+      ? { step: STEPS.PRACTISE, ...gradeFlashcardsLink(grade, chapterId, t("path.practise")), detail: chapter }
+      : { step: STEPS.PRACTISE, ...comingSoon(t("path.practise")), detail: t("comingSoon") },
     { step: STEPS.APPLY, ...apply },
   ];
 }
@@ -304,7 +303,9 @@ export function getGradeNextStepsForLesson(termSet, lesson) {
   const next = index >= 0 ? lessons[index + 1] : undefined;
   return {
     actions: [
-      gradeFlashcardsLink(grade, chapterId, t("path.practiseChapter", { chapter })),
+      ...(isGradeReady(PAGES.FLASHCARDS, grade)
+        ? [gradeFlashcardsLink(grade, chapterId, t("path.practiseChapter", { chapter }))]
+        : []),
       ...(worksheet
         ? [gradeWorksheetLink(worksheet, t("path.doLessonWorksheet", { number: lessonNumber }))]
         : []),

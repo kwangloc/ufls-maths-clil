@@ -57,7 +57,7 @@ Pictures come from `src/data/termImages.json`, generated from `public/term-image
 (file name = `termImageName(term)` in `src/termImages.js`, e.g.
 `lesson-1-do-not-belong-to.png`).
 
-**Maths terms, flashcards and worksheets exist for Grades 6 and 7.**
+**Maths terms and flashcards exist for Grades 6–9; worksheets for Grades 6 and 7.**
 `READY_GRADES` in `routing.js` says which grades each section has (the header's grade
 menu shows "Coming soon" for the rest). Grade 7 comes from `grade 7/Maths terms grade
 7.xlsx` via `npm run grade-terms -- 7`, which writes `src/data/grade7Terms.json` (volumes,
@@ -94,9 +94,11 @@ Maths terms lesson names, which differ. `npm run worksheet-titles` copies them t
 (`gradeWorksheetTitle`). Other grades' PDFs show on `?page=worksheet-view`
 (`WorksheetViewPage`).
 
-The `grade 8/` and `grade 9/` folders hold term workbooks in the same layout that are not
-imported yet: run the importer, add the JSON to `IMPORTED` in `termSets.js` and the grade
-to `READY_GRADES`.
+Grades 8 and 9 have Maths terms and flashcards made from them (`npm run grade-terms -- 8` /
+`-- 9`, from `grade 8/` and `grade 9/`, whose chapter rows put the English title on a second
+line instead of in brackets; the importer reads both). They have no fill-the-gap or
+worksheets yet, so the learning path shows step 3 as "Coming soon". To add another grade: run the
+importer, add the JSON to `IMPORTED` in `termSets.js` and the grade to `READY_GRADES`.
 
 **Lessons follow a learning path: 1 learn the terms -> 2 practise flashcards -> 3
 practice with worksheet.** `learningPath.js` decides where each step and "What's next"

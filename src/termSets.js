@@ -2,17 +2,19 @@
 // terms pages need not know where a grade's data comes from.
 //
 //   Grade 6  content.json + volume2Terms.json, chapters in constants/chapterMeta.js
-//   Grade 7  data/grade7Terms.json (scripts/import-grade-terms.mjs)
+//   Grades 7, 8, 9  data/grade<N>Terms.json (scripts/import-grade-terms.mjs)
 //
 // To add a grade: run the importer for it, import its JSON here and add it to
-// IMPORTED, then add the grade to TERM_GRADES in routing.js.
+// IMPORTED, then add the grade to READY_GRADES[PAGES.TERMS] in routing.js.
 import content from "./data/content.json";
 import volume2Terms from "./data/volume2Terms.json";
 import grade7 from "./data/grade7Terms.json";
+import grade8 from "./data/grade8Terms.json";
+import grade9 from "./data/grade9Terms.json";
 import { VOLUMES, getChapterIdForLesson } from "./constants/chapterMeta";
 import { t } from "./i18n";
 
-const IMPORTED = [grade7];
+const IMPORTED = [grade7, grade8, grade9];
 
 export function lessonNumberOf(lesson) {
   return Number(/^Lesson\s+(\d+)/.exec(lesson ?? "")?.[1]) || null;

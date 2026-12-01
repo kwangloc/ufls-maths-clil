@@ -35,8 +35,8 @@ export const GRADES = [6, 7, 8, 9];
 // other than 6 get their Maths terms and flashcards from src/termSets.js and
 // their worksheets from src/gradeWorksheets.js.
 const READY_GRADES = {
-  [PAGES.TERMS]: [6, 7],
-  [PAGES.FLASHCARDS]: [6, 7],
+  [PAGES.TERMS]: [6, 7, 8, 9],
+  [PAGES.FLASHCARDS]: [6, 7, 8, 9],
   [PAGES.WORKSHEETS]: [6, 7],
 };
 

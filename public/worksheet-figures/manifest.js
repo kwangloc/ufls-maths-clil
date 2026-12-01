@@ -142,7 +142,8 @@ window.WORKSHEET_FIGURES = {
   },
   "grade-7-lesson-2": {
     "1.10": "/worksheet-figures/grade-7-lesson-2/1.10.png",
-    "1.11": "/worksheet-figures/grade-7-lesson-2/1.11.png"
+    "1.11": "/worksheet-figures/grade-7-lesson-2/1.11.png",
+    "1.12": "/worksheet-figures/grade-7-lesson-2/1.12.png"
   },
   "grade-7-lesson-36": {
     "10.1": "/worksheet-figures/grade-7-lesson-36/10.1.png",

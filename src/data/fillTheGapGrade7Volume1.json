@@ -7,7 +7,7 @@
       "Rational number",
       "Number line",
       "Equal rational numbers",
-      "Opposite number"
+      "Negative rational number"
     ],
     "exercises": [
       {
@@ -29,15 +29,15 @@
         ]
       },
       {
-        "text": "Two rational numbers a and b can always be compared by writing them as fractions; if they represent the exact same value, they are _____________.",
+        "text": "Two rational numbers can be compared by writing them as fractions with a common positive denominator; if the two fractions are equal, the rational numbers are _____________.",
         "answers": [
           "Equal rational numbers"
         ]
       },
       {
-        "text": "A positive rational number is greater than 0, while its _____________ (such as -a for a > 0) is a negative rational number less than 0.",
+        "text": "A rational number greater than 0 is a positive rational number, while a rational number less than 0 is called a _____________.",
         "answers": [
-          "Opposite number"
+          "Negative rational number"
         ]
       }
     ]
@@ -73,12 +73,6 @@
           "Division of rational numbers",
           "Reciprocal"
         ]
-      },
-      {
-        "text": "If two rational numbers are given as decimals, we can directly apply the decimal rules for _____________ and multiplication.",
-        "answers": [
-          "Addition of rational numbers"
-        ]
       }
     ]
   },
@@ -96,32 +90,32 @@
     ],
     "exercises": [
       {
-        "text": "The nth _____________ of a rational number x, denoted as x^n, is the product of n factors of x (where n is a natural number greater than 1).",
+        "text": "The nth _____________ of a rational number x, denoted as xⁿ, is the product of n factors of x (where n is a natural number greater than 1).",
         "answers": [
           "Power"
         ]
       },
       {
-        "text": "In the expression x^n, x is called the _____________ and n is called the _____________.",
+        "text": "In the expression xⁿ, x is called the _____________ and n is called the _____________.",
         "answers": [
           "Base",
           "Exponent"
         ]
       },
       {
-        "text": "To find the _____________, we keep the common base and add the two exponents: x^m · x^n = x^(m+n).",
+        "text": "To find the _____________, we keep the common base and add the two exponents: xᵐ · xⁿ = xᵐ⁺ⁿ.",
         "answers": [
           "Product of powers with the same base"
         ]
       },
       {
-        "text": "To find the _____________ (with a non-zero base), we keep the base and subtract the exponent of the divisor from the dividend: x^m : x^n = x^(m-n).",
+        "text": "To find the _____________ (with a non-zero base and m ≥ n), we keep the base and subtract the exponent of the divisor from the dividend: xᵐ : xⁿ = xᵐ⁻ⁿ.",
         "answers": [
           "Quotient of powers with the same base"
         ]
       },
       {
-        "text": "When calculating the _____________, we keep the base and multiply the two exponents together: (x^m)^n = x^(m·n).",
+        "text": "When calculating the _____________, we keep the base and multiply the two exponents together: (xᵐ)ⁿ = xᵐⁿ.",
         "answers": [
           "Power of a power"
         ]

@@ -618,6 +618,14 @@
           const prompt = document.createElement("p");
           prompt.className = "prompt";
           prompt.textContent = question.prompt;
+          // Optional text that the printed worksheet places below the figure.
+          const promptAfter = [];
+          if (typeof question.promptAfter === "string" && question.promptAfter) {
+            const after = document.createElement("p");
+            after.className = "prompt";
+            after.textContent = question.promptAfter;
+            promptAfter.push(after);
+          }
           const answer = document.createElement("textarea");
           answer.className = "answer";
           answer.setAttribute("aria-label", T("Answer to question {number}", { number: question.number }));
@@ -758,7 +766,7 @@
             saveProgress();
           });
           completion.append(checkbox, document.createTextNode(T("Mark this question complete")));
-          card.append(number, prompt, ...questionFigure(question), modes, writePanel, drawPanel, feedback, completion);
+          card.append(number, prompt, ...questionFigure(question), ...promptAfter, modes, writePanel, drawPanel, feedback, completion);
           list.append(card);
         });
 

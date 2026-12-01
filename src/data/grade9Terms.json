@@ -1,0 +1,1516 @@
+{
+  "grade": 9,
+  "source": "grade 9\\Maths terms grade 9.xlsx",
+  "volumes": [
+    {
+      "id": "volume-1",
+      "label": "Volume 1",
+      "chapters": [
+        {
+          "id": "chapter-1",
+          "topic": "geometry",
+          "label": "Chapter I:",
+          "title": "LINEAR EQUATIONS AND SYSTEMS OF TWO LINEAR EQUATIONS WITH TWO VARIABLES",
+          "titleVi": "PHƯƠNG TRÌNH VÀ HỆ HAI PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN"
+        },
+        {
+          "id": "chapter-2",
+          "topic": "geometry",
+          "label": "Chapter II:",
+          "title": "LINEAR EQUATIONS AND INEQUALITIES WITH ONE VARIABLE",
+          "titleVi": "PHƯƠNG TRÌNH VÀ BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+        },
+        {
+          "id": "chapter-3",
+          "topic": "number",
+          "label": "Chapter III:",
+          "title": "SQUARE ROOTS AND CUBE ROOTS",
+          "titleVi": "CĂN BẬC HAI VÀ CĂN BẬC BA"
+        },
+        {
+          "id": "chapter-4",
+          "topic": "geometry",
+          "label": "Chapter IV:",
+          "title": "METRIC RELATIONS IN RIGHT TRIANGLES",
+          "titleVi": "HỆ THỨC LƯỢNG TRONG TAM GIÁC VUÔNG"
+        },
+        {
+          "id": "chapter-5",
+          "topic": "geometry",
+          "label": "Chapter V:",
+          "title": "CIRCLES",
+          "titleVi": "ĐƯỜNG TRÒN"
+        }
+      ]
+    },
+    {
+      "id": "volume-2",
+      "label": "Volume 2",
+      "chapters": [
+        {
+          "id": "chapter-6",
+          "topic": "number",
+          "label": "Chapter VI:",
+          "title": "THE FUNCTION Y = AX² (A ≠ 0). QUADRATIC EQUATIONS WITH ONE VARIABLE",
+          "titleVi": "HÀM SỐ y = ax² (a ≠ 0). PHƯƠNG TRÌNH BẬC HAI MỘT ẨN"
+        },
+        {
+          "id": "chapter-7",
+          "topic": "number",
+          "label": "Chapter VII:",
+          "title": "FREQUENCY AND RELATIVE FREQUENCY",
+          "titleVi": "TẦN SỐ VÀ TẦN SỐ TƯƠNG ĐỐI"
+        },
+        {
+          "id": "chapter-8",
+          "topic": "data",
+          "label": "Chapter VIII:",
+          "title": "PROBABILITY OF EVENTS IN SOME SIMPLE PROBABILITY MODELS",
+          "titleVi": "XÁC SUẤT CỦA BIẾN CỐ TRONG MỘT SỐ MÔ HÌNH XÁC SUẤT ĐƠN GIẢN"
+        },
+        {
+          "id": "chapter-9",
+          "topic": "geometry",
+          "label": "Chapter IX:",
+          "title": "CIRCUMCIRCLES AND INCIRCLES",
+          "titleVi": "ĐƯỜNG TRÒN NGOẠI TIẾP VÀ ĐƯỜNG TRÒN NỘI TIẾP"
+        },
+        {
+          "id": "chapter-10",
+          "topic": "geometry",
+          "label": "Chapter X:",
+          "title": "SOME GEOMETRIC SOLIDS IN PRACTICAL LIFE",
+          "titleVi": "MỘT SỐ HÌNH KHỐI TRONG THỰC TIỄN"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "number": 1,
+      "name": "Lesson 1: Concept of linear equations and systems of two linear equations with two variables",
+      "nameVi": "Bài 1: Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn",
+      "chapter": "chapter-1"
+    },
+    {
+      "number": 2,
+      "name": "Lesson 2: Solving systems of two linear equations with two variables",
+      "nameVi": "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn",
+      "chapter": "chapter-1"
+    },
+    {
+      "number": 3,
+      "name": "Lesson 3: Solving problems by setting up systems of equations",
+      "nameVi": "Bài 3: Giải bài toán bằng cách lập hệ phương trình",
+      "chapter": "chapter-1"
+    },
+    {
+      "number": 4,
+      "name": "Lesson 4: Equations reducible to linear equations with one variable",
+      "nameVi": "Bài 4: Phương trình quy về phương trình bậc nhất một ẩn",
+      "chapter": "chapter-2"
+    },
+    {
+      "number": 5,
+      "name": "Lesson 5: Inequality and its properties",
+      "nameVi": "Bài 5: Bất đẳng thức và tính chất",
+      "chapter": "chapter-2"
+    },
+    {
+      "number": 6,
+      "name": "Lesson 6: Linear inequalities with one variable",
+      "nameVi": "Bài 6: Bất phương trình bậc nhất một ẩn",
+      "chapter": "chapter-2"
+    },
+    {
+      "number": 7,
+      "name": "Lesson 7: Square roots and quadratic radicals",
+      "nameVi": "Bài 7: Căn bậc hai và căn thức bậc hai",
+      "chapter": "chapter-3"
+    },
+    {
+      "number": 8,
+      "name": "Lesson 8: Extracting square roots involving multiplication and division",
+      "nameVi": "Bài 8: Khai căn bậc hai với phép nhân và phép chia",
+      "chapter": "chapter-3"
+    },
+    {
+      "number": 9,
+      "name": "Lesson 9: Simple transformations and simplification of expressions containing quadratic radicals",
+      "nameVi": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+      "chapter": "chapter-3"
+    },
+    {
+      "number": 10,
+      "name": "Lesson 10: Cube roots and cubic radicals",
+      "nameVi": "Bài 10: Căn bậc ba và căn thức bậc ba",
+      "chapter": "chapter-3"
+    },
+    {
+      "number": 11,
+      "name": "Lesson 11: Trigonometric ratios of acute angles",
+      "nameVi": "Bài 11: Tỉ số lượng giác của góc nhọn",
+      "chapter": "chapter-4"
+    },
+    {
+      "number": 12,
+      "name": "Lesson 12: Relationships between sides and angles in a right triangle and their applications",
+      "nameVi": "Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng",
+      "chapter": "chapter-4"
+    },
+    {
+      "number": 13,
+      "name": "Lesson 13: Introduction to circles",
+      "nameVi": "Bài 13: Mở đầu về đường tròn",
+      "chapter": "chapter-5"
+    },
+    {
+      "number": 14,
+      "name": "Lesson 14: Arcs and chords of a circle",
+      "nameVi": "Bài 14: Cung và dây của một đường tròn",
+      "chapter": "chapter-5"
+    },
+    {
+      "number": 15,
+      "name": "Lesson 15: Length of circular arcs. Area of circular sectors and annulus",
+      "nameVi": "Bài 15: Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+      "chapter": "chapter-5"
+    },
+    {
+      "number": 16,
+      "name": "Lesson 16: Relative positions of a line and a circle",
+      "nameVi": "Bài 16: Vị trí tương đối của đường thẳng và đường tròn",
+      "chapter": "chapter-5"
+    },
+    {
+      "number": 17,
+      "name": "Lesson 17: Relative positions of two circles",
+      "nameVi": "Bài 17: Vị trí tương đối của hai đường tròn",
+      "chapter": "chapter-5"
+    },
+    {
+      "number": 18,
+      "name": "Lesson 18: The function y = ax² (a ≠ 0)",
+      "nameVi": "Bài 18: Hàm số y = ax² (a ≠ 0)",
+      "chapter": "chapter-6"
+    },
+    {
+      "number": 19,
+      "name": "Lesson 19: Quadratic equations with one variable",
+      "nameVi": "Bài 19: Phương trình bậc hai một ẩn",
+      "chapter": "chapter-6"
+    },
+    {
+      "number": 20,
+      "name": "Lesson 20: Vieta's Theorem and its applications",
+      "nameVi": "Bài 20: Định lí Viète và ứng dụng",
+      "chapter": "chapter-6"
+    },
+    {
+      "number": 21,
+      "name": "Lesson 21: Solving problems by setting up equations",
+      "nameVi": "Bài 21: Giải bài toán bằng cách lập phương trình",
+      "chapter": "chapter-6"
+    },
+    {
+      "number": 22,
+      "name": "Lesson 22: Frequency tables and frequency charts",
+      "nameVi": "Bài 22: Bảng tần số và biểu đồ tần số",
+      "chapter": "chapter-7"
+    },
+    {
+      "number": 23,
+      "name": "Lesson 23: Relative frequency tables and relative frequency charts",
+      "nameVi": "Bài 23: Bảng tần số tương đối và biểu đồ tần số tương đối",
+      "chapter": "chapter-7"
+    },
+    {
+      "number": 24,
+      "name": "Lesson 24: Grouped frequency tables, grouped relative frequency tables, and charts",
+      "nameVi": "Bài 24: Bảng tần số, tần số tương đối ghép nhóm và biểu đồ",
+      "chapter": "chapter-7"
+    },
+    {
+      "number": 25,
+      "name": "Lesson 25: Random experiments and sample spaces",
+      "nameVi": "Bài 25: Phép thử ngẫu nhiên và không gian mẫu",
+      "chapter": "chapter-8"
+    },
+    {
+      "number": 26,
+      "name": "Lesson 26: Probability of events associated with experiments",
+      "nameVi": "Bài 26: Xác suất của biến cố liên quan tới phép thử",
+      "chapter": "chapter-8"
+    },
+    {
+      "number": 27,
+      "name": "Lesson 27: Inscribed angles",
+      "nameVi": "Bài 27: Góc nội tiếp",
+      "chapter": "chapter-9"
+    },
+    {
+      "number": 28,
+      "name": "Lesson 28: Circumcircles and incircles of a triangle",
+      "nameVi": "Bài 28: Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác",
+      "chapter": "chapter-9"
+    },
+    {
+      "number": 29,
+      "name": "Lesson 29: Cyclic quadrilaterals",
+      "nameVi": "Bài 29: Tứ giác nội tiếp",
+      "chapter": "chapter-9"
+    },
+    {
+      "number": 30,
+      "name": "Lesson 30: Regular polygons",
+      "nameVi": "Bài 30: Đa giác đều",
+      "chapter": "chapter-9"
+    },
+    {
+      "number": 31,
+      "name": "Lesson 31: Cylinders and cones",
+      "nameVi": "Bài 31: Hình trụ và hình nón",
+      "chapter": "chapter-10"
+    },
+    {
+      "number": 32,
+      "name": "Lesson 32: Spheres",
+      "nameVi": "Bài 32: Hình cầu",
+      "chapter": "chapter-10"
+    }
+  ],
+  "terms": [
+    {
+      "id": "g9-1",
+      "grade": 9,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 1: Concept of linear equations and systems of two linear equations with two variables",
+      "vietnamese": "Phương trình bậc nhất hai ẩn",
+      "english": "Linear equation in two variables",
+      "example": "An equation of the form ax + by = c where a and b are not both zero.",
+      "ipa": "/ˈlɪn.i.ər ɪˈkweɪ.ʒən ɪn tuː ˈveə.ri.ə.bəlz/",
+      "image": "/term-images/grade-9/g9-ch1-01-linear-equation-in-two-variables.png"
+    },
+    {
+      "id": "g9-2",
+      "grade": 9,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 1: Concept of linear equations and systems of two linear equations with two variables",
+      "vietnamese": "Nghiệm của phương trình bậc nhất hai ẩn",
+      "english": "Solution of a linear equation in two variables",
+      "example": "An ordered pair (x, y) that satisfies ax + by = c.",
+      "ipa": "/səˈluː.ʃən əv ə ˈlɪn.i.ər ɪˈkweɪ.ʒən/",
+      "image": "/term-images/grade-9/g9-ch1-02-solution-of-a-linear-equation-in-two-variables.png"
+    },
+    {
+      "id": "g9-3",
+      "grade": 9,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 1: Concept of linear equations and systems of two linear equations with two variables",
+      "vietnamese": "Tập nghiệm",
+      "english": "Solution set",
+      "example": "The set of all ordered pairs that satisfy the linear equation.",
+      "ipa": "/səˈluː.ʃən set/",
+      "image": "/term-images/grade-9/g9-ch1-03-solution-set.png"
+    },
+    {
+      "id": "g9-4",
+      "grade": 9,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 2: Solving systems of two linear equations with two variables",
+      "vietnamese": "Hệ hai phương trình bậc nhất hai ẩn",
+      "english": "System of two linear equations in two variables",
+      "example": "A set of two linear equations with two shared variables.",
+      "ipa": "/ˈsɪs.təm əv tuː ˈlɪn.i.ər ɪˈkweɪ.ʒənz/",
+      "image": "/term-images/grade-9/g9-ch1-04-system-of-two-linear-equations-in-two-variables.png"
+    },
+    {
+      "id": "g9-5",
+      "grade": 9,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 2: Solving systems of two linear equations with two variables",
+      "vietnamese": "Phương pháp thế",
+      "english": "Substitution method",
+      "example": "A method of solving systems of equations by expressing one variable in terms of the other.",
+      "ipa": "/ˌsʌb.stɪˈtʃuː.ʃən ˈmeθ.əd/",
+      "image": "/term-images/grade-9/g9-ch1-05-substitution-method.png"
+    },
+    {
+      "id": "g9-6",
+      "grade": 9,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 2: Solving systems of two linear equations with two variables",
+      "vietnamese": "Phương pháp cộng đại số",
+      "english": "Elimination method (Addition method)",
+      "example": "A method of solving systems by adding or subtracting equations to eliminate a variable.",
+      "ipa": "/ɪˌlɪm.ɪˈneɪ.ʃən ˈmeθ.əd/",
+      "image": "/term-images/grade-9/g9-ch1-06-elimination-method.png"
+    },
+    {
+      "id": "g9-7",
+      "grade": 9,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 3: Solving problems by setting up systems of equations",
+      "vietnamese": "Lập hệ phương trình",
+      "english": "Setting up a system of equations",
+      "example": "Translating a word problem into a system of two linear equations.",
+      "ipa": "/ˈset.ɪŋ ʌp ə ˈsɪs.təm əv ɪˈkweɪ.ʒənz/",
+      "image": "/term-images/grade-9/g9-ch1-07-setting-up-a-system-of-equations.png"
+    },
+    {
+      "id": "g9-8",
+      "grade": 9,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 3: Solving problems by setting up systems of equations",
+      "vietnamese": "Ẩn số",
+      "english": "Unknown",
+      "example": "A quantity whose value is not known and must be determined.",
+      "ipa": "/ʌnˈnəʊn/",
+      "image": "/term-images/grade-9/g9-ch1-08-unknown.png"
+    },
+    {
+      "id": "g9-9",
+      "grade": 9,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 3: Solving problems by setting up systems of equations",
+      "vietnamese": "Biến số",
+      "english": "Variable",
+      "example": "A symbol representing a quantity that can take different values.",
+      "ipa": "/ˈveəriəbl/",
+      "image": "/term-images/grade-9/g9-ch1-09-variable.png"
+    },
+    {
+      "id": "g9-10",
+      "grade": 9,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 4: Equations reducible to linear equations with one variable",
+      "vietnamese": "Nhân tử",
+      "english": "Factor",
+      "example": "In the equation (2x+1)(3x-1)=0, the expressions (2x+1) and (3x-1) are factors.",
+      "ipa": "/ˈfæktə(r)/",
+      "image": "/term-images/grade-9/g9-ch2-01-factor.png"
+    },
+    {
+      "id": "g9-11",
+      "grade": 9,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 4: Equations reducible to linear equations with one variable",
+      "vietnamese": "Phương trình chứa ẩn ở mẫu",
+      "english": "Equation with a variable in the denominator",
+      "example": "An equation in which the variable appears in the denominator of at least one fraction.",
+      "ipa": "/ɪˈkweɪʒən wɪð ə ˈveəriəbl ɪn ðə dɪˈnɒmɪneɪtə(r)/",
+      "image": "/term-images/grade-9/g9-ch2-02-equation-with-a-variable-in-the-denominator.png"
+    },
+    {
+      "id": "g9-12",
+      "grade": 9,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 4: Equations reducible to linear equations with one variable",
+      "vietnamese": "Tử thức",
+      "english": "Numerator",
+      "example": "The numerator is the expression above the fraction bar.",
+      "ipa": "/ˈnjuːməreɪtə(r)/",
+      "image": "/term-images/grade-9/g9-ch2-03-numerator.png"
+    },
+    {
+      "id": "g9-13",
+      "grade": 9,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 4: Equations reducible to linear equations with one variable",
+      "vietnamese": "Mẫu thức",
+      "english": "Denominator",
+      "example": "The denominator is the expression below the fraction bar.",
+      "ipa": "/dɪˈnɒmɪneɪtə(r)/",
+      "image": "/term-images/grade-9/g9-ch2-04-denominator.png"
+    },
+    {
+      "id": "g9-14",
+      "grade": 9,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 4: Equations reducible to linear equations with one variable",
+      "vietnamese": "Quy đồng mẫu thức",
+      "english": "Find a common denominator",
+      "example": "First, find a common denominator for the fractions on both sides of the equation.",
+      "ipa": "/faɪnd ə ˈkɒmən dɪˈnɒmɪneɪtə(r)/",
+      "image": "/term-images/grade-9/g9-ch2-05-find-a-common-denominator.png"
+    },
+    {
+      "id": "g9-15",
+      "grade": 9,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 4: Equations reducible to linear equations with one variable",
+      "vietnamese": "Phương trình tương đương",
+      "english": "Equivalent equations",
+      "example": "Two equations are equivalent if they have the same solution set.",
+      "ipa": "/ɪˈkwɪvələnt ɪˈkweɪʒənz/",
+      "image": "/term-images/grade-9/g9-ch2-06-equivalent-equations.png"
+    },
+    {
+      "id": "g9-16",
+      "grade": 9,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 5: Inequality and its properties",
+      "vietnamese": "Bất đẳng thức",
+      "english": "Inequality",
+      "example": "A mathematical statement comparing two expressions using inequality signs like <, >, ≤, or ≥.",
+      "ipa": "/ˌɪn.ɪˈkwɒl.ə.ti/",
+      "image": "/term-images/grade-9/g9-ch2-07-inequality.png"
+    },
+    {
+      "id": "g9-17",
+      "grade": 9,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 5: Inequality and its properties",
+      "vietnamese": "Bất đẳng thức ngặt",
+      "english": "Strict inequality",
+      "example": "An inequality that uses strict relations such as strictly less than (<) or strictly greater than (>).",
+      "ipa": "/strɪkt ˌɪn.ɪˈkwɒl.ə.ti/",
+      "image": "/term-images/grade-9/g9-ch2-08-strict-inequality.png"
+    },
+    {
+      "id": "g9-18",
+      "grade": 9,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 5: Inequality and its properties",
+      "vietnamese": "Bất đẳng thức không ngặt",
+      "english": "Non-strict inequality",
+      "example": "An inequality that includes equality, such as ≤ or ≥.",
+      "ipa": "/nɒn-strɪkt ˌɪn.ɪˈkwɒl.ə.ti/",
+      "image": "/term-images/grade-9/g9-ch2-09-non-strict-inequality.png"
+    },
+    {
+      "id": "g9-19",
+      "grade": 9,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 6: Linear inequalities with one variable",
+      "vietnamese": "Bất phương trình bậc nhất một ẩn",
+      "english": "Linear inequality in one variable",
+      "example": "An inequality that can be written in the form ax + b < 0 (or >, ≤, ≥) where a ≠ 0.",
+      "ipa": "/ˈlɪn.i.ər ˌɪn.ɪˈkwɒl.ə.ti ɪn wʌn ˈveə.ri.ə.bəl/",
+      "image": "/term-images/grade-9/g9-ch2-10-linear-inequality-in-one-variable.png"
+    },
+    {
+      "id": "g9-20",
+      "grade": 9,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 6: Linear inequalities with one variable",
+      "vietnamese": "Nghiệm của bất phương trình",
+      "english": "Solution of an inequality",
+      "example": "A number that makes the inequality a true statement when substituted for the variable.",
+      "ipa": "/səˈluː.ʃən əv ən ˌɪn.ɪˈkwɒl.ə.ti/",
+      "image": "/term-images/grade-9/g9-ch2-11-solution-of-an-inequality.png"
+    },
+    {
+      "id": "g9-21",
+      "grade": 9,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 6: Linear inequalities with one variable",
+      "vietnamese": "Biểu diễn tập nghiệm trên trục số",
+      "english": "Representing the solution set on a number line",
+      "example": "Plotting the set of solutions visually using an interval on the real number line.",
+      "ipa": "/ˌrep.rɪˈzent.ɪŋ ðə səˈluː.ʃən set ɒn ə ˈnʌm.bə laɪn/",
+      "image": "/term-images/grade-9/g9-ch2-12-representing-the-solution-set-on-a-number-line.png"
+    },
+    {
+      "id": "g9-22",
+      "grade": 9,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 7: Square roots and quadratic radicals",
+      "vietnamese": "Căn bậc hai số học",
+      "english": "Principal square root",
+      "example": "The non-negative square root of a non-negative real number a, denoted by √a.",
+      "ipa": "/ˈprɪn.sə.pəl skweə ruːt/",
+      "image": "/term-images/grade-9/g9-ch3-01-principal-square-root.png"
+    },
+    {
+      "id": "g9-23",
+      "grade": 9,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 7: Square roots and quadratic radicals",
+      "vietnamese": "Căn thức bậc hai",
+      "english": "Quadratic radical",
+      "example": "An algebraic expression involving a square root symbol √A.",
+      "ipa": "/kwɒdˌræt.ɪk ˈræd.ɪ.kəl/",
+      "image": "/term-images/grade-9/g9-ch3-02-quadratic-radical.png"
+    },
+    {
+      "id": "g9-24",
+      "grade": 9,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 7: Square roots and quadratic radicals",
+      "vietnamese": "Biểu thức lấy căn (Biểu thức dưới dấu căn)",
+      "english": "Radicand",
+      "example": "The expression under the radical sign in √A.",
+      "ipa": "/ˈræd.ɪ.kænd/",
+      "image": "/term-images/grade-9/g9-ch3-03-radicand.png"
+    },
+    {
+      "id": "g9-25",
+      "grade": 9,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 8: Extracting square roots involving multiplication and division",
+      "vietnamese": "Khai căn bậc hai của một tích",
+      "english": "Square root of a product",
+      "example": "The square root of a product equals the product of the square roots of its non-negative factors.",
+      "ipa": "/ˌskweə ˈruːt əv ə ˈprɒdʌkt/",
+      "image": "/term-images/grade-9/g9-ch3-04-square-root-of-a-product.png"
+    },
+    {
+      "id": "g9-26",
+      "grade": 9,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 8: Extracting square roots involving multiplication and division",
+      "vietnamese": "Khai căn bậc hai của một thương",
+      "english": "Square root of a quotient",
+      "example": "The square root of a quotient equals the quotient of the square roots",
+      "ipa": "ˌskweə ˈruːt əv ə ˈkwəʊʃənt",
+      "image": "/term-images/grade-9/g9-ch3-05-square-root-of-a-quotient.png"
+    },
+    {
+      "id": "g9-27",
+      "grade": 9,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 9: Simple transformations and simplification of expressions containing quadratic radicals",
+      "vietnamese": "Đưa thừa số ra ngoài dấu căn",
+      "english": "Taking a factor out of the square root",
+      "example": "Simplifying √a²b = |a|√b by bringing a perfect square outside the root.",
+      "ipa": "/ˈteɪ.kɪŋ ə ˈfæk.tər aʊt əv ðə ˌskweə ˈruːt/",
+      "image": "/term-images/grade-9/g9-ch3-06-taking-a-factor-out-of-the-square-root.png"
+    },
+    {
+      "id": "g9-28",
+      "grade": 9,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 9: Simple transformations and simplification of expressions containing quadratic radicals",
+      "vietnamese": "Đưa thừa số vào trong dấu căn",
+      "english": "Moving a factor inside the square root",
+      "example": "Rewriting a√b as √(a²b) for a ≥ 0 under the radical sign.",
+      "ipa": "/ˈmuː.vɪŋ ə ˈfæk.tər ɪnˈsaɪd ðə ˌskweə ˈruːt/",
+      "image": "/term-images/grade-9/g9-ch3-07-moving-a-factor-inside-the-square-root.png"
+    },
+    {
+      "id": "g9-29",
+      "grade": 9,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 9: Simple transformations and simplification of expressions containing quadratic radicals",
+      "vietnamese": "Khử mẫu của biểu thức lấy căn",
+      "english": "Clearing the denominator of a radical expression",
+      "example": "Transforming √(a/b) into √(ab)/b so that no fraction remains inside the root.",
+      "ipa": "/ˈklɪə.rɪŋ ðə dɪˈnɒm.ɪ.neɪ.tər/",
+      "image": "/term-images/grade-9/g9-ch3-08-clearing-the-denominator-of-a-radical-expression.png"
+    },
+    {
+      "id": "g9-30",
+      "grade": 9,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 9: Simple transformations and simplification of expressions containing quadratic radicals",
+      "vietnamese": "Trục căn thức ở mẫu",
+      "english": "Rationalizing the denominator",
+      "example": "Removing radical signs from the denominator of a algebraic fraction.",
+      "ipa": "/ˈræʃ.ən.əl.aɪz.ɪŋ ðə dɪˈnɒm.ɪ.neɪ.tər/",
+      "image": "/term-images/grade-9/g9-ch3-09-rationalizing-the-denominator.png"
+    },
+    {
+      "id": "g9-31",
+      "grade": 9,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 10: Cube roots and cubic radicals",
+      "vietnamese": "Căn bậc ba",
+      "english": "Cube root",
+      "example": "The number x such that x³ = a, denoted by ∛a.",
+      "ipa": "/kjuːb ruːt/",
+      "image": "/term-images/grade-9/g9-ch3-10-cube-root.png"
+    },
+    {
+      "id": "g9-32",
+      "grade": 9,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 10: Cube roots and cubic radicals",
+      "vietnamese": "Căn thức bậc ba",
+      "english": "Cubic radical",
+      "example": "An algebraic expression under a cube root sign ∛A.",
+      "ipa": "/ˈkjuː.bɪk ˈræd.ɪ.kəl/",
+      "image": "/term-images/grade-9/g9-ch3-11-cubic-radical.png"
+    },
+    {
+      "id": "g9-33",
+      "grade": 9,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 11: Trigonometric ratios of acute angles",
+      "vietnamese": "Tỉ số lượng giác",
+      "english": "Trigonometric ratios",
+      "example": "Ratios of the sides of a right triangle with respect to an acute angle.",
+      "ipa": "/ˌtrɪɡ.ən.əˈmet.rɪk ˈreɪ.ʃi.əʊz/",
+      "image": "/term-images/grade-9/g9-ch4-01-trigonometric-ratios.png"
+    },
+    {
+      "id": "g9-34",
+      "grade": 9,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 11: Trigonometric ratios of acute angles",
+      "vietnamese": "Sin",
+      "english": "Sine (sin)",
+      "example": "The ratio of the length of the opposite side to the hypotenuse in a right triangle.",
+      "ipa": "/saɪn/",
+      "image": "/term-images/grade-9/g9-ch4-02-sine.png"
+    },
+    {
+      "id": "g9-35",
+      "grade": 9,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 11: Trigonometric ratios of acute angles",
+      "vietnamese": "Côsin (Cos)",
+      "english": "Cosine (cos)",
+      "example": "The ratio of the length of the adjacent side to the hypotenuse in a right triangle.",
+      "ipa": "/ˈkəʊ.saɪn/",
+      "image": "/term-images/grade-9/g9-ch4-03-cosine.png"
+    },
+    {
+      "id": "g9-36",
+      "grade": 9,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 11: Trigonometric ratios of acute angles",
+      "vietnamese": "Tang (Tan)",
+      "english": "Tangent (tan)",
+      "example": "The ratio of the length of the opposite side to the adjacent side in a right triangle.",
+      "ipa": "/ˈtæn.dʒənt/",
+      "image": "/term-images/grade-9/g9-ch4-04-tangent.png"
+    },
+    {
+      "id": "g9-37",
+      "grade": 9,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 11: Trigonometric ratios of acute angles",
+      "vietnamese": "Côtang (Cot)",
+      "english": "Cotangent (cot)",
+      "example": "The ratio of the length of the adjacent side to the opposite side in a right triangle.",
+      "ipa": "/kəʊˈtæn.dʒənt/",
+      "image": "/term-images/grade-9/g9-ch4-05-cotangent.png"
+    },
+    {
+      "id": "g9-38",
+      "grade": 9,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 12: Relationships between sides and angles in a right triangle and their applications",
+      "vietnamese": "Cạnh đối",
+      "english": "Opposite side",
+      "example": "The side across from a given angle in a right triangle.",
+      "ipa": "/ˈɒp.ə.zɪt saɪd/",
+      "image": "/term-images/grade-9/g9-ch4-06-opposite-side.png"
+    },
+    {
+      "id": "g9-39",
+      "grade": 9,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 12: Relationships between sides and angles in a right triangle and their applications",
+      "vietnamese": "Cạnh kề",
+      "english": "Adjacent side",
+      "example": "The side next to a given acute angle that is not the hypotenuse.",
+      "ipa": "/əˈdʒeɪ.sənt saɪd/",
+      "image": "/term-images/grade-9/g9-ch4-07-adjacent-side.png"
+    },
+    {
+      "id": "g9-40",
+      "grade": 9,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 12: Relationships between sides and angles in a right triangle and their applications",
+      "vietnamese": "Cạnh huyền",
+      "english": "Hypotenuse",
+      "example": "The longest side of a right triangle, opposite the right angle.",
+      "ipa": "/haɪˈpɒt.ən.juːz/",
+      "image": "/term-images/grade-9/g9-ch4-08-hypotenuse.png"
+    },
+    {
+      "id": "g9-41",
+      "grade": 9,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 12: Relationships between sides and angles in a right triangle and their applications",
+      "vietnamese": "Góc nâng (Góc trông lên)",
+      "english": "Angle of elevation",
+      "example": "The angle between the line of sight and the horizontal line when looking up.",
+      "ipa": "/ˈæŋ.ɡəl əv ˌel.ɪˈveɪ.ʃən/",
+      "image": "/term-images/grade-9/g9-ch4-09-angle-of-elevation.png"
+    },
+    {
+      "id": "g9-42",
+      "grade": 9,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 12: Relationships between sides and angles in a right triangle and their applications",
+      "vietnamese": "Góc hạ (Góc trông xuống)",
+      "english": "Angle of depression",
+      "example": "The angle between the line of sight and the horizontal line when looking down.",
+      "ipa": "/ˈæŋ.ɡəl əv dɪˈpreʃ.ən/",
+      "image": "/term-images/grade-9/g9-ch4-10-angle-of-depression.png"
+    },
+    {
+      "id": "g9-43",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 13: Introduction to circles",
+      "vietnamese": "Đường tròn",
+      "english": "Circle",
+      "example": "The set of all points in a plane that are at a fixed distance from a center.",
+      "ipa": "/ˈsɜː.kəl/",
+      "image": "/term-images/grade-9/g9-ch5-01-circle.png"
+    },
+    {
+      "id": "g9-44",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 13: Introduction to circles",
+      "vietnamese": "Tâm đường tròn",
+      "english": "Center of a circle",
+      "example": "The fixed point inside a circle from which all points on the circle are equidistant.",
+      "ipa": "/ˈsen.tər əv ə ˈsɜː.kəl/",
+      "image": "/term-images/grade-9/g9-ch5-02-center-of-a-circle.png"
+    },
+    {
+      "id": "g9-45",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 13: Introduction to circles",
+      "vietnamese": "Bán kính",
+      "english": "Radius",
+      "example": "The distance from the center of a circle to any point on its boundary.",
+      "ipa": "/ˈreɪ.di.əs/",
+      "image": "/term-images/grade-9/g9-ch5-03-radius.png"
+    },
+    {
+      "id": "g9-46",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 13: Introduction to circles",
+      "vietnamese": "Đường kính",
+      "english": "Diameter",
+      "example": "A straight line segment passing through the center connecting two points on the circle.",
+      "ipa": "/daɪˈæm.ɪ.tər/",
+      "image": "/term-images/grade-9/g9-ch5-04-diameter.png"
+    },
+    {
+      "id": "g9-47",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 14: Arcs and chords of a circle",
+      "vietnamese": "Dây (Dây cung)",
+      "english": "Chord",
+      "example": "A straight line segment whose endpoints both lie on the circle.",
+      "ipa": "/kɔːd/",
+      "image": "/term-images/grade-9/g9-ch5-05-chord.png"
+    },
+    {
+      "id": "g9-48",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 14: Arcs and chords of a circle",
+      "vietnamese": "Cung tròn",
+      "english": "Arc",
+      "example": "A portion of the circumference of a circle between two points.",
+      "ipa": "/ɑːk/",
+      "image": "/term-images/grade-9/g9-ch5-06-arc.png"
+    },
+    {
+      "id": "g9-49",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 14: Arcs and chords of a circle",
+      "vietnamese": "Cung bị chắn",
+      "english": "Intercepted arc",
+      "example": "The arc enclosed between two rays forming an angle at the center or circumference.",
+      "ipa": "/ˌɪn.təˈsep.tɪd ɑːk/",
+      "image": "/term-images/grade-9/g9-ch5-07-intercepted-arc.png"
+    },
+    {
+      "id": "g9-50",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 15: Length of circular arcs. Area of circular sectors and annulus",
+      "vietnamese": "Độ dài cung tròn",
+      "english": "Arc length",
+      "example": "The distance along the curved line of an arc of a circle.",
+      "ipa": "/ɑːk leŋθ/",
+      "image": "/term-images/grade-9/g9-ch5-08-arc-length.png"
+    },
+    {
+      "id": "g9-51",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 15: Length of circular arcs. Area of circular sectors and annulus",
+      "vietnamese": "Hình quạt tròn",
+      "english": "Circular sector",
+      "example": "The portion of a disk enclosed by two radii and an arc.",
+      "ipa": "/ˈsɜː.kjə.lər ˈsek.tər/",
+      "image": "/term-images/grade-9/g9-ch5-09-circular-sector.png"
+    },
+    {
+      "id": "g9-52",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 15: Length of circular arcs. Area of circular sectors and annulus",
+      "vietnamese": "Hình vành khuyên",
+      "english": "Annulus (Circular ring)",
+      "example": "The region bounded by two concentric circles of different radii.",
+      "ipa": "/ˈæn.jə.ləs/",
+      "image": "/term-images/grade-9/g9-ch5-10-annulus.png"
+    },
+    {
+      "id": "g9-53",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 16: Relative positions of a line and a circle",
+      "vietnamese": "Đường thẳng cắt đường tròn (Cát tuyến)",
+      "english": "Secant line",
+      "example": "A line that intersects a circle at two distinct points.",
+      "ipa": "/ˈsiː.kənt laɪn/",
+      "image": "/term-images/grade-9/g9-ch5-11-secant-line.png"
+    },
+    {
+      "id": "g9-54",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 16: Relative positions of a line and a circle",
+      "vietnamese": "Đường thẳng tiếp xúc đường tròn (Tiếp tuyến)",
+      "english": "Tangent line",
+      "example": "A line in the same plane that touches a circle at exactly one point.",
+      "ipa": "/ˈtæn.dʒənt laɪn/",
+      "image": "/term-images/grade-9/g9-ch5-12-tangent-line.png"
+    },
+    {
+      "id": "g9-55",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 16: Relative positions of a line and a circle",
+      "vietnamese": "Tiếp điểm",
+      "english": "Point of tangency",
+      "example": "The single point where a tangent line touches a circle.",
+      "ipa": "/pɔɪnt əv ˈtæn.dʒən.si/",
+      "image": "/term-images/grade-9/g9-ch5-13-point-of-tangency.png"
+    },
+    {
+      "id": "g9-56",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 17: Relative positions of two circles",
+      "vietnamese": "Hai đường tròn đồng tâm",
+      "english": "Concentric circles",
+      "example": "Circles that share the exact same center point.",
+      "ipa": "/kənˈsen.trɪk ˈsɜː.kəlz/",
+      "image": "/term-images/grade-9/g9-ch5-14-concentric-circles.png"
+    },
+    {
+      "id": "g9-57",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 17: Relative positions of two circles",
+      "vietnamese": "Hai đường tròn cắt nhau",
+      "english": "Intersecting circles",
+      "example": "Two circles that cross each other at exactly two points.",
+      "ipa": "/ˌɪn.təˈsek.tɪŋ ˈsɜː.kəlz/",
+      "image": "/term-images/grade-9/g9-ch5-15-intersecting-circles.png"
+    },
+    {
+      "id": "g9-58",
+      "grade": 9,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 17: Relative positions of two circles",
+      "vietnamese": "Hai đường tròn tiếp xúc nhau",
+      "english": "Tangent circles",
+      "example": "Two circles that touch each other at exactly one point (internally or externally).",
+      "ipa": "/ˈtæn.dʒənt ˈsɜː.kəlz/",
+      "image": "/term-images/grade-9/g9-ch5-16-tangent-circles.png"
+    },
+    {
+      "id": "g9-59",
+      "grade": 9,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 18: The function y = ax² (a ≠ 0)",
+      "vietnamese": "Hàm số bậc hai",
+      "english": "Quadratic function",
+      "example": "A non-linear function defined by a polynomial of degree two, y = ax².",
+      "ipa": "/kwɒdˈræt.ɪk ˈfʌŋk.ʃən/",
+      "image": "/term-images/grade-9/g9-ch6-01-quadratic-function.png"
+    },
+    {
+      "id": "g9-60",
+      "grade": 9,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 18: The function y = ax² (a ≠ 0)",
+      "vietnamese": "Parabol",
+      "english": "Parabola",
+      "example": "A U-shaped plane curve that represents the graph of a quadratic function.",
+      "ipa": "/pəˈræb.əl.ə/",
+      "image": "/term-images/grade-9/g9-ch6-02-parabola.png"
+    },
+    {
+      "id": "g9-61",
+      "grade": 9,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 18: The function y = ax² (a ≠ 0)",
+      "vietnamese": "Đỉnh của parabol",
+      "english": "Vertex of a parabola",
+      "example": "The turning point of a parabola, which is its highest or lowest point.",
+      "ipa": "/ˈvɜː.teks əv ə pəˈræb.əl.ə/",
+      "image": "/term-images/grade-9/g9-ch6-03-vertex-of-a-parabola.png"
+    },
+    {
+      "id": "g9-62",
+      "grade": 9,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 18: The function y = ax² (a ≠ 0)",
+      "vietnamese": "Trục đối xứng",
+      "english": "Axis of symmetry",
+      "example": "A vertical line that divides a parabola into two congruent, mirror-image halves.",
+      "ipa": "/ˈæk.sɪs əv ˈsɪm.ə.tri/",
+      "image": "/term-images/grade-9/g9-ch6-04-axis-of-symmetry.png"
+    },
+    {
+      "id": "g9-63",
+      "grade": 9,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 19: Quadratic equations with one variable",
+      "vietnamese": "Phương trình bậc hai một ẩn",
+      "english": "Quadratic equation with one variable",
+      "example": "An equation that can be written in standard form ax² + bx + c = 0 where a ≠ 0.",
+      "ipa": "/kwɒdˈræt.ɪk ɪˈkweɪ.ʒən wɪð wʌn ˈveə.ri.ə.bəl/",
+      "image": "/term-images/grade-9/g9-ch6-05-quadratic-equation-with-one-variable.png"
+    },
+    {
+      "id": "g9-64",
+      "grade": 9,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 19: Quadratic equations with one variable",
+      "vietnamese": "Biệt thức (Delta)",
+      "english": "Discriminant (Delta)",
+      "example": "The expression Δ = b² - 4ac used to determine the nature of roots of a quadratic equation.",
+      "ipa": "/dɪˈskrɪm.ɪ.nənt/ (/ˈdel.tə/)",
+      "image": "/term-images/grade-9/g9-ch6-06-discriminant.png"
+    },
+    {
+      "id": "g9-65",
+      "grade": 9,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 19: Quadratic equations with one variable",
+      "vietnamese": "Biệt thức thu gọn (Delta phẩy)",
+      "english": "Reduced discriminant (Delta prime)",
+      "example": "The expression Δ' = (b')² - ac where b = 2b'.",
+      "ipa": "/rɪˈdʒuːst dɪˈskrɪm.ɪ.nənt/ (/ˈdel.tə praɪm/)",
+      "image": "/term-images/grade-9/g9-ch6-07-reduced-discriminant.png"
+    },
+    {
+      "id": "g9-66",
+      "grade": 9,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 19: Quadratic equations with one variable",
+      "vietnamese": "Nghiệm kép",
+      "english": "Double root",
+      "example": "A solution to a quadratic equation that occurs twice when Δ = 0.",
+      "ipa": "/ˈdʌb.əl ruːt/",
+      "image": "/term-images/grade-9/g9-ch6-08-double-root.png"
+    },
+    {
+      "id": "g9-67",
+      "grade": 9,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 20: Vieta's Theorem and its applications",
+      "vietnamese": "Định lí Viète",
+      "english": "Vieta's formulas",
+      "example": "Formulas relating the roots of a polynomial to its coefficients: x₁ + x₂ = -b/a and x₁x₂ = c/a.",
+      "ipa": "/viˈɛtəz ˈfɔː.mjə.ləz/",
+      "image": "/term-images/grade-9/g9-ch6-09-vieta-s-formulas.png"
+    },
+    {
+      "id": "g9-68",
+      "grade": 9,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 20: Vieta's Theorem and its applications",
+      "vietnamese": "Nhẩm nghiệm",
+      "english": "Mental root calculation",
+      "example": "Finding the roots of a quadratic equation quickly using Vieta's relations.",
+      "ipa": "/ˈmen.təl ruːt kæl.kjəˈleɪ.ʃən/",
+      "image": "/term-images/grade-9/g9-ch6-10-mental-root-calculation.png"
+    },
+    {
+      "id": "g9-69",
+      "grade": 9,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 21: Solving problems by setting up equations",
+      "vietnamese": "Lập phương trình bậc hai",
+      "english": "Setting up a quadratic equation",
+      "example": "Formulating a quadratic equation to model and solve a word problem.",
+      "ipa": "/ˈset.ɪŋ ʌp ə kwɒdˈræt.ɪk ɪˈkweɪ.ʒən/",
+      "image": "/term-images/grade-9/g9-ch6-11-setting-up-a-quadratic-equation.png"
+    },
+    {
+      "id": "g9-70",
+      "grade": 9,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 22: Frequency tables and frequency charts",
+      "vietnamese": "Tần số",
+      "english": "Frequency",
+      "example": "The number of times a particular value or outcome occurs in a dataset.",
+      "ipa": "/ˈfriː.kwən.si/",
+      "image": "/term-images/grade-9/g9-ch7-01-frequency.png"
+    },
+    {
+      "id": "g9-71",
+      "grade": 9,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 22: Frequency tables and frequency charts",
+      "vietnamese": "Bảng tần số",
+      "english": "Frequency table",
+      "example": "A statistical table showing values alongside their corresponding frequencies.",
+      "ipa": "/ˈfriː.kwən.si ˈteɪ.bəl/",
+      "image": "/term-images/grade-9/g9-ch7-02-frequency-table.png"
+    },
+    {
+      "id": "g9-72",
+      "grade": 9,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 22: Frequency tables and frequency charts",
+      "vietnamese": "Biểu đồ tần số (Biểu đồ cột/Đường)",
+      "english": "Frequency diagram",
+      "example": "A graphical representation showing frequency distribution using bars or lines.",
+      "ipa": "/ˈfriː.kwən.si ˈdaɪ.ə.ɡræm/",
+      "image": "/term-images/grade-9/g9-ch7-03-frequency-diagram.png"
+    },
+    {
+      "id": "g9-73",
+      "grade": 9,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 23: Relative frequency tables and relative frequency charts",
+      "vietnamese": "Tần số tương đối",
+      "english": "Relative frequency",
+      "example": "The ratio or percentage of the frequency of a category to the total sample size.",
+      "ipa": "/ˈrel.ə.tɪv ˈfriː.kwən.si/",
+      "image": "/term-images/grade-9/g9-ch7-04-relative-frequency.png"
+    },
+    {
+      "id": "g9-74",
+      "grade": 9,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 23: Relative frequency tables and relative frequency charts",
+      "vietnamese": "Bảng tần số tương đối",
+      "english": "Relative frequency table",
+      "example": "A statistical table showing categories alongside their relative frequencies (percentages).",
+      "ipa": "/ˈrel.ə.tɪv ˈfriː.kwən.si ˈteɪ.bəl/",
+      "image": "/term-images/grade-9/g9-ch7-05-relative-frequency-table.png"
+    },
+    {
+      "id": "g9-75",
+      "grade": 9,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 23: Relative frequency tables and relative frequency charts",
+      "vietnamese": "Biểu đồ tần số tương đối",
+      "english": "Relative frequency chart",
+      "example": "A bar chart or pie chart displaying relative frequencies or percentages.",
+      "ipa": "/ˈrel.ə.tɪv ˈfriː.kwən.si tʃɑːt/",
+      "image": "/term-images/grade-9/g9-ch7-06-relative-frequency-chart.png"
+    },
+    {
+      "id": "g9-76",
+      "grade": 9,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 24: Grouped frequency tables, grouped relative frequency tables, and charts",
+      "vietnamese": "Bảng tần số ghép nhóm",
+      "english": "Grouped frequency table",
+      "example": "A frequency table where continuous data is categorized into intervals (classes).",
+      "ipa": "/ɡruːpt ˈfriː.kwən.si ˈteɪ.bəl/",
+      "image": "/term-images/grade-9/g9-ch7-07-grouped-frequency-table.png"
+    },
+    {
+      "id": "g9-77",
+      "grade": 9,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 24: Grouped frequency tables, grouped relative frequency tables, and charts",
+      "vietnamese": "Nhóm số liệu (Khoảng lớp)",
+      "english": "Class interval (Group)",
+      "example": "A range of values used to group continuous quantitative data.",
+      "ipa": "/klɑːs ˈɪn.tə.vəl/ (/ɡruːp/)",
+      "image": "/term-images/grade-9/g9-ch7-08-class-interval.png"
+    },
+    {
+      "id": "g9-78",
+      "grade": 9,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 24: Grouped frequency tables, grouped relative frequency tables, and charts",
+      "vietnamese": "Giá trị đại diện của nhóm",
+      "english": "Class mark (Midpoint)",
+      "example": "The center or average value of a class interval.",
+      "ipa": "/klɑːs mɑːk/ (/ˈmɪd.pɔɪnt/)",
+      "image": "/term-images/grade-9/g9-ch7-09-class-mark.png"
+    },
+    {
+      "id": "g9-79",
+      "grade": 9,
+      "chapter": "chapter-8",
+      "lesson": "Lesson 25: Random experiments and sample spaces",
+      "vietnamese": "Phép thử ngẫu nhiên",
+      "english": "Random experiment",
+      "example": "An action or process that leads to one of several possible outcomes that cannot be predicted.",
+      "ipa": "/ˈræn.dəm ɪkˈsper.ɪ.mənt/",
+      "image": "/term-images/grade-9/g9-ch8-01-random-experiment.png"
+    },
+    {
+      "id": "g9-80",
+      "grade": 9,
+      "chapter": "chapter-8",
+      "lesson": "Lesson 25: Random experiments and sample spaces",
+      "vietnamese": "Không gian mẫu",
+      "english": "Sample space",
+      "example": "The set of all possible outcomes of a random experiment, denoted by Ω.",
+      "ipa": "/ˈsɑːm.pəl speɪs/",
+      "image": "/term-images/grade-9/g9-ch8-02-sample-space.png"
+    },
+    {
+      "id": "g9-81",
+      "grade": 9,
+      "chapter": "chapter-8",
+      "lesson": "Lesson 25: Random experiments and sample spaces",
+      "vietnamese": "Kết quả có thể",
+      "english": "Possible outcome",
+      "example": "An individual result that can occur from a random experiment.",
+      "ipa": "/ˈpɒs.ə.bəl ˈaʊt.kʌm/",
+      "image": "/term-images/grade-9/g9-ch8-03-possible-outcome.png"
+    },
+    {
+      "id": "g9-82",
+      "grade": 9,
+      "chapter": "chapter-8",
+      "lesson": "Lesson 26: Probability of events associated with experiments",
+      "vietnamese": "Biến cố",
+      "english": "Event",
+      "example": "A subset of the sample space representing a specific outcome or combination of outcomes.",
+      "ipa": "/ɪˈvent/",
+      "image": "/term-images/grade-9/g9-ch8-04-event.png"
+    },
+    {
+      "id": "g9-83",
+      "grade": 9,
+      "chapter": "chapter-8",
+      "lesson": "Lesson 26: Probability of events associated with experiments",
+      "vietnamese": "Kết quả thuận lợi",
+      "english": "Favorable outcome",
+      "example": "An outcome that satisfies the conditions defining a specific event.",
+      "ipa": "/ˈfeɪ.vər.ə.bəl ˈaʊt.kʌm/",
+      "image": "/term-images/grade-9/g9-ch8-05-favorable-outcome.png"
+    },
+    {
+      "id": "g9-84",
+      "grade": 9,
+      "chapter": "chapter-8",
+      "lesson": "Lesson 26: Probability of events associated with experiments",
+      "vietnamese": "Xác suất của biến cố",
+      "english": "Probability of an event",
+      "example": "The measure of the likelihood that an event will occur, calculated as P(A) = n(A) / n(Ω).",
+      "ipa": "/ˌprɒb.əˈbɪl.ə.ti əv ən ɪˈvent/",
+      "image": "/term-images/grade-9/g9-ch8-06-probability-of-an-event.png"
+    },
+    {
+      "id": "g9-85",
+      "grade": 9,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 27: Inscribed angles",
+      "vietnamese": "Góc nội tiếp",
+      "english": "Inscribed angle",
+      "example": "An angle formed by two chords in a circle that have a common endpoint on the circle.",
+      "ipa": "/ɪnˈskraɪbd ˈæŋ.ɡəl/",
+      "image": "/term-images/grade-9/g9-ch9-01-inscribed-angle.png"
+    },
+    {
+      "id": "g9-86",
+      "grade": 9,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 27: Inscribed angles",
+      "vietnamese": "Cung bị chắn",
+      "english": "Intercepted arc",
+      "example": "The arc of a circle lying inside an inscribed angle.",
+      "ipa": "/ˌɪntəˈseptɪd ɑːk/",
+      "image": "/term-images/grade-9/g9-ch9-02-intercepted-arc.png"
+    },
+    {
+      "id": "g9-87",
+      "grade": 9,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 28: Circumcircles and incircles of a triangle",
+      "vietnamese": "Đường tròn ngoại tiếp tam giác",
+      "english": "Circumscribed circle (Circumcircle)",
+      "example": "A circle that passes through all three vertices of a triangle.",
+      "ipa": "/ˈsɜː.kəm.skraɪbd ˈsɜː.kəl/ (/ˈsɜː.kəmˌsɜː.kəl/)",
+      "image": "/term-images/grade-9/g9-ch9-03-circumscribed-circle.png"
+    },
+    {
+      "id": "g9-88",
+      "grade": 9,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 28: Circumcircles and incircles of a triangle",
+      "vietnamese": "Tâm đường tròn ngoại tiếp",
+      "english": "Circumcenter",
+      "example": "The point of concurrency of the perpendicular bisectors of the sides of a triangle.",
+      "ipa": "/ˈsɜː.kəm.sen.tər/",
+      "image": "/term-images/grade-9/g9-ch9-04-circumcenter.png"
+    },
+    {
+      "id": "g9-89",
+      "grade": 9,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 28: Circumcircles and incircles of a triangle",
+      "vietnamese": "Tam giác nội tiếp đường tròn",
+      "english": "Inscribed triangle",
+      "example": "A triangle whose three vertices lie on a circle.",
+      "ipa": "/ɪnˈskraɪbd ˈtraɪæŋɡəl/",
+      "image": "/term-images/grade-9/g9-ch9-05-inscribed-triangle.png"
+    },
+    {
+      "id": "g9-90",
+      "grade": 9,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 28: Circumcircles and incircles of a triangle",
+      "vietnamese": "Đường tròn nội tiếp tam giác",
+      "english": "Inscribed circle (Incircle)",
+      "example": "A circle inside a triangle that touches all three sides tangentially.",
+      "ipa": "/ɪnˈskraɪbd ˈsɜː.kəl/ (/ˈɪnˌsɜːkəl/)",
+      "image": "/term-images/grade-9/g9-ch9-06-inscribed-circle.png"
+    },
+    {
+      "id": "g9-91",
+      "grade": 9,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 28: Circumcircles and incircles of a triangle",
+      "vietnamese": "Tâm đường tròn nội tiếp",
+      "english": "Incenter",
+      "example": "The point of intersection of the angle bisectors of a triangle.",
+      "ipa": "/ˈɪn.sen.tər/",
+      "image": "/term-images/grade-9/g9-ch9-07-incenter.png"
+    },
+    {
+      "id": "g9-92",
+      "grade": 9,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 28: Circumcircles and incircles of a triangle",
+      "vietnamese": "Tam giác ngoại tiếp đường tròn",
+      "english": "Circumscribed triangle",
+      "example": "A triangle whose three sides are tangent to a circle.",
+      "ipa": "/ˈsɜːkəmˌskraɪbd ˈtraɪæŋɡəl/",
+      "image": "/term-images/grade-9/g9-ch9-08-circumscribed-triangle.png"
+    },
+    {
+      "id": "g9-93",
+      "grade": 9,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 29: Cyclic quadrilaterals",
+      "vietnamese": "Tứ giác nội tiếp",
+      "english": "Cyclic quadrilateral",
+      "example": "A quadrilateral whose four vertices all lie on a single circle.",
+      "ipa": "/ˈsɪk.lɪk ˌkwɒd.rɪˈlæt.ər.əl/",
+      "image": "/term-images/grade-9/g9-ch9-09-cyclic-quadrilateral.png"
+    },
+    {
+      "id": "g9-94",
+      "grade": 9,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 29: Cyclic quadrilaterals",
+      "vietnamese": "Đường tròn ngoại tiếp tứ giác",
+      "english": "Circumcircle of a quadrilateral",
+      "example": "A circle passing through all four vertices of a quadrilateral.",
+      "ipa": "/ˈsɜːkəmˌsɜːkəl əv ə ˌkwɒdrɪˈlætərəl/",
+      "image": "/term-images/grade-9/g9-ch9-10-circumcircle-of-a-quadrilateral.png"
+    },
+    {
+      "id": "g9-95",
+      "grade": 9,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 30: Regular polygons",
+      "vietnamese": "Đa giác",
+      "english": "Polygon",
+      "example": "A closed plane figure formed by three or more straight line segments.",
+      "ipa": "/ˈpɒlɪɡɒn/",
+      "image": "/term-images/grade-9/g9-ch9-11-polygon.png"
+    },
+    {
+      "id": "g9-96",
+      "grade": 9,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 30: Regular polygons",
+      "vietnamese": "Đa giác đều",
+      "english": "Regular polygon",
+      "example": "A polygon that is both equiangular (all angles equal) and equilateral (all sides equal).",
+      "ipa": "/ˈreɡ.jə.lər ˈpɒl.i.ɡɒn/",
+      "image": "/term-images/grade-9/g9-ch9-12-regular-polygon.png"
+    },
+    {
+      "id": "g9-97",
+      "grade": 9,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 30: Regular polygons",
+      "vietnamese": "Phép quay",
+      "english": "Rotation",
+      "example": "A transformation that turns a figure around a fixed point through a given angle.",
+      "ipa": "/rəʊˈteɪʃən/",
+      "image": "/term-images/grade-9/g9-ch9-13-rotation.png"
+    },
+    {
+      "id": "g9-98",
+      "grade": 9,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 31: Cylinders and cones",
+      "vietnamese": "Hình trụ (Hình trụ tròn xoay)",
+      "english": "Cylinder (Right circular cylinder)",
+      "example": "A 3D solid bounded by two parallel congruent circular bases and a curved surface.",
+      "ipa": "/ˈsɪl.ɪn.dər/ (/raɪt ˈsɜː.kjə.lər ˈsɪl.ɪn.dər/)",
+      "image": "/term-images/grade-9/g9-ch10-01-cylinder.png"
+    },
+    {
+      "id": "g9-99",
+      "grade": 9,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 31: Cylinders and cones",
+      "vietnamese": "Mặt đáy của hình trụ",
+      "english": "Circular base of a cylinder",
+      "example": "One of the two parallel congruent circle faces at the top and bottom of a cylinder.",
+      "ipa": "/ˈsɜː.kjə.lər beɪs əv ə ˈsɪl.ɪn.dər/",
+      "image": "/term-images/grade-9/g9-ch10-02-circular-base-of-a-cylinder.png"
+    },
+    {
+      "id": "g9-100",
+      "grade": 9,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 31: Cylinders and cones",
+      "vietnamese": "Chiều cao hình trụ",
+      "english": "Height of a cylinder",
+      "example": "The perpendicular distance between the two circular bases of a cylinder.",
+      "ipa": "/haɪt əv ə ˈsɪl.ɪn.dər/",
+      "image": "/term-images/grade-9/g9-ch10-03-height-of-a-cylinder.png"
+    },
+    {
+      "id": "g9-101",
+      "grade": 9,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 31: Cylinders and cones",
+      "vietnamese": "Diện tích xung quanh hình trụ",
+      "english": "Lateral area of a cylinder",
+      "example": "The surface area of the curved side of a cylinder, calculated as S_xq = 2πrh.",
+      "ipa": "/ˈlæt.ər.əl ˈeə.ri.ə/",
+      "image": "/term-images/grade-9/g9-ch10-04-lateral-area-of-a-cylinder.png"
+    },
+    {
+      "id": "g9-102",
+      "grade": 9,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 31: Cylinders and cones",
+      "vietnamese": "Thể tích hình trụ",
+      "english": "Volume of a cylinder",
+      "example": "The space occupied by a cylinder, calculated as V = πr²h.",
+      "ipa": "/ˈvɒl.juːm əv ə ˈsɪl.ɪn.dər/",
+      "image": "/term-images/grade-9/g9-ch10-05-volume-of-a-cylinder.png"
+    },
+    {
+      "id": "g9-103",
+      "grade": 9,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 31: Cylinders and cones",
+      "vietnamese": "Hình nón (Hình nón tròn xoay)",
+      "english": "Cone (Right circular cone)",
+      "example": "A 3D solid that tapers smoothly from a circular base to a point called the apex.",
+      "ipa": "/kəʊn/ (/raɪt ˈsɜː.kjə.lər kəʊn/)",
+      "image": "/term-images/grade-9/g9-ch10-06-cone.png"
+    },
+    {
+      "id": "g9-104",
+      "grade": 9,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 31: Cylinders and cones",
+      "vietnamese": "Đỉnh của hình nón",
+      "english": "Apex",
+      "example": "The top point of a cone opposite its circular base.",
+      "ipa": "/ˈeɪ.peks/",
+      "image": "/term-images/grade-9/g9-ch10-07-apex.png"
+    },
+    {
+      "id": "g9-105",
+      "grade": 9,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 31: Cylinders and cones",
+      "vietnamese": "Đường sinh của hình nón",
+      "english": "Slant height / Generatrix",
+      "example": "The distance from any point on the boundary of the base circle to the apex.",
+      "ipa": "/slɑːnt haɪt/ ; /ˌdʒen.əˈreɪ.trɪks/",
+      "image": "/term-images/grade-9/g9-ch10-08-slant-height.png"
+    },
+    {
+      "id": "g9-106",
+      "grade": 9,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 31: Cylinders and cones",
+      "vietnamese": "Diện tích xung quanh hình nón",
+      "english": "Lateral area of a cone",
+      "example": "The area of the curved surface of a cone, calculated as S_xq = πrl.",
+      "ipa": "/ˈlæt.ər.əl ˈeə.ri.ə əv ə kəʊn/",
+      "image": "/term-images/grade-9/g9-ch10-09-lateral-area-of-a-cone.png"
+    },
+    {
+      "id": "g9-107",
+      "grade": 9,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 31: Cylinders and cones",
+      "vietnamese": "Thể tích hình nón",
+      "english": "Volume of a cone",
+      "example": "The volume enclosed by a cone, calculated as V = (1/3)πr²h.",
+      "ipa": "/ˈvɒl.juːm əv ə kəʊn/",
+      "image": "/term-images/grade-9/g9-ch10-10-volume-of-a-cone.png"
+    },
+    {
+      "id": "g9-108",
+      "grade": 9,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 32: Spheres",
+      "vietnamese": "Hình cầu",
+      "english": "Sphere",
+      "example": "A perfectly round 3D geometric object in space where every point on its surface is equidistant from the center.",
+      "ipa": "/sfɪər/",
+      "image": "/term-images/grade-9/g9-ch10-11-sphere.png"
+    },
+    {
+      "id": "g9-109",
+      "grade": 9,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 32: Spheres",
+      "vietnamese": "Mặt cầu",
+      "english": "Spherical surface",
+      "example": "The two-dimensional curved boundary forming the outer surface of a sphere.",
+      "ipa": "/ˈsfer.ɪ.kəl ˈsɜː.fɪs/",
+      "image": "/term-images/grade-9/g9-ch10-12-spherical-surface.png"
+    },
+    {
+      "id": "g9-110",
+      "grade": 9,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 32: Spheres",
+      "vietnamese": "Bán kính mặt cầu",
+      "english": "Radius of a sphere",
+      "example": "The length from the center of a sphere to any point on its spherical surface.",
+      "ipa": "/ˈreɪ.di.əs əv ə sfɪər/",
+      "image": "/term-images/grade-9/g9-ch10-13-radius-of-a-sphere.png"
+    },
+    {
+      "id": "g9-111",
+      "grade": 9,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 32: Spheres",
+      "vietnamese": "Diện tích mặt cầu",
+      "english": "Surface area of a sphere",
+      "example": "The total area of the outer surface of a sphere, calculated as S = 4πR².",
+      "ipa": "/ˈsɜː.fɪs ˈeə.ri.ə əv ə sfɪər/",
+      "image": "/term-images/grade-9/g9-ch10-14-surface-area-of-a-sphere.png"
+    },
+    {
+      "id": "g9-112",
+      "grade": 9,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 32: Spheres",
+      "vietnamese": "Thể tích hình cầu",
+      "english": "Volume of a sphere",
+      "example": "The amount of 3D space enclosed by a sphere, calculated as V = (4/3)πR³.",
+      "ipa": "/ˈvɒl.juːm əv ə sfɪər/",
+      "image": "/term-images/grade-9/g9-ch10-15-volume-of-a-sphere.png"
+    }
+  ]
+}

@@ -10,7 +10,8 @@
 // The sheet layout (columns by position, as in the grade 7 file):
 //   A number | B "Bài 1: ...\nLesson 1: ..." | C Vietnamese | D English | E example | F IPA
 // A row whose first cell starts with "TẬP" starts a volume, one starting with
-// "CHƯƠNG" a chapter, e.g. "CHƯƠNG I: SỐ HỮU TỈ (CHAPTER I: RATIONAL NUMBERS)".
+// "CHƯƠNG" a chapter, e.g. "CHƯƠNG I: SỐ HỮU TỈ (CHAPTER I: RATIONAL NUMBERS)"
+// or, in grades 8 and 9, the English title on a second line without brackets.
 // A blank lesson cell continues the lesson above (merged cells).
 //
 // Pictures are matched by position: the n-th term of chapter c gets the file
@@ -89,7 +90,10 @@ for (const [first = "", lessonCell = "", vietnamese = "", english = "", example 
     continue;
   }
   if (/^CHƯƠNG/i.test(first)) {
-    const match = /^CHƯƠNG\s+([IVXL]+)\s*:\s*(.*?)\s*\(CHAPTER\s+[IVXL]+\s*:\s*(.*)\)\s*$/i.exec(first);
+    // "CHƯƠNG I: ... (CHAPTER I: ...)" (grade 7) or "CHƯƠNG I: ...\nCHAPTER I: ..." (grades 8, 9).
+    const match =
+      /^CHƯƠNG\s+([IVXL]+)\s*:\s*(.*?)\s*\(CHAPTER\s+[IVXL]+\s*:\s*(.*)\)\s*$/is.exec(first) ??
+      /^CHƯƠNG\s+([IVXL]+)\s*:\s*(.*?)\s*\n\s*CHAPTER\s+[IVXL]+\s*:\s*(.*?)\s*$/is.exec(first);
     if (!match) throw new Error(`Unreadable chapter row: ${first}`);
     const [, roman, titleVi, title] = match;
     if (!volume) {
