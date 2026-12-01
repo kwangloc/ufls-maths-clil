@@ -20,10 +20,13 @@ export function termImageName(term) {
   return lesson ? `lesson-${lesson}-${slug}` : slug;
 }
 
-// URL of the term's illustration, or null when there is none yet. A picture
-// named for the lesson wins; one named after the term alone is the fallback.
+// URL of the term's illustration, or null when there is none yet. Terms of
+// other grades carry their own `image` (scripts/import-grade-terms.mjs). For
+// Grade 6 a picture named for the lesson wins; one named after the term alone
+// is the fallback.
 export function getTermImage(term) {
   if (!term) return null;
+  if (term.grade && term.grade !== 6) return term.image ?? null;
   return (
     termImages[termImageName(term)] ??
     termImages[termImageSlug(term.english)] ??

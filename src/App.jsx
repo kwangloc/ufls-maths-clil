@@ -1,20 +1,22 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Facebook, Mail, BookOpen, Layers, FileText, Lightbulb, Info } from "lucide-react";
-import content from "./data/content.json";
-import volume2Terms from "./data/volume2Terms.json";
 import teachingTips from "./data/teachingTips";
 import talkMoves from "./data/talkMoves";
 import {
   CHAPTERS,
   getChapterIdForLesson,
   getChapterShortLabel,
-  CHAPTER_LESSON_RANGES,
 } from "./constants/chapterMeta";
+import { getTermSet, lessonNumberOf } from "./termSets";
 import HomePage from "./pages/HomePage";
 import TermsPage from "./pages/TermsPage";
 import LessonDetailPage from "./pages/LessonDetailPage";
 import FlashcardsPage from "./pages/FlashcardsPage";
-import WorksheetsPage, { WorksheetsChapterPage } from "./pages/WorksheetsPage";
+import WorksheetsPage, {
+  WorksheetViewPage,
+  WorksheetsChapterPage,
+} from "./pages/WorksheetsPage";
+import { getGradeWorksheet } from "./gradeWorksheets";
 import TipsPage, { TeachingTipDetailPage } from "./pages/TipsPage";
 import AboutPage from "./pages/AboutPage";
 import TalkMovesPage from "./pages/TalkMovesPage";
@@ -29,6 +31,12 @@ import {
   getNextStepsForChapter,
   getNextStepsForLesson,
   getPathSteps,
+  getGradeNextStepsForChapter,
+  getGradeNextStepsForLesson,
+  getGradePathSteps,
+  getGradePathStepsForWorksheet,
+  getGradeNextStepsForWorksheet,
+  gradeWorksheetTitle,
 } from "./learningPath";
 import {
   CHAPTER_PAGES,
@@ -36,6 +44,7 @@ import {
   PAGES,
   RESOURCE_PAGES,
   buildUrl,
+  isGradeReady,
 } from "./routing";
 import { html, t, useT } from "./i18n";
 
@@ -49,61 +58,74 @@ const SITE_GLINTS = [
   { left: 88, top: 30, size: 12, delay: -3 },
   { left: 70, top: 82, size: 12, delay: -2 },
 ];
-const terms = [...content.terms, ...volume2Terms];
+// Grade 6 lesson names, for the Grade 6 learning path (other grades use
+// getGradePathSteps and friends).
+const GRADE_6_LESSONS = getTermSet(6).lessons;
 
-function getDefaultLesson() {
-  return terms[0]?.lesson || "all";
+// Maths terms come in several grades; lesson names repeat between grades
+// ("Lesson 1: ..."), so lessons are always looked up in one grade's term set.
+function getDefaultLesson(grade = 6) {
+  return getTermSet(grade).terms[0]?.lesson || "all";
 }
 
 // The first lesson of a chapter that has terms, e.g. "Lesson 1: Set".
-function getFirstLessonOfChapter(chapterId) {
-  const range = CHAPTER_LESSON_RANGES[chapterId];
-  if (!range) return undefined;
-  for (let number = range[0]; number <= range[1]; number += 1) {
-    const lesson = terms.find((term) =>
-      term.lesson.startsWith(`Lesson ${number}:`),
-    )?.lesson;
-    if (lesson) return lesson;
-  }
-  return undefined;
+function getFirstLessonOfChapter(chapterId, grade = 6) {
+  return getTermSet(grade).firstLessonOfChapter(chapterId);
 }
 
 // "lesson-18" -> "Lesson 18: Equilateral triangle...". The old "all" view
 // no longer exists, so it opens the first lesson.
-function lessonFromSlug(slug) {
-  if (slug === "all") return getDefaultLesson();
-  const number = /^lesson-(\d+)$/.exec(slug ?? "")?.[1];
-  return number
-    ? terms.find((term) => term.lesson.startsWith(`Lesson ${number}:`))?.lesson
-    : undefined;
+function lessonFromSlug(slug, grade = 6) {
+  if (slug === "all") return getDefaultLesson(grade);
+  const number = Number(/^lesson-(\d+)$/.exec(slug ?? "")?.[1]);
+  return number ? getTermSet(grade).lessonFromNumber(number) : undefined;
 }
+
+// Sub-pages that carry a grade in the URL. A grade without content in that
+// section falls back to Grade 6.
+const GRADED_SUBPAGES = new Set([
+  PAGES.TERMS_CHAPTER,
+  PAGES.TERMS_LESSON,
+  PAGES.FLASHCARDS_CHAPTER,
+  PAGES.WORKSHEETS_CHAPTER,
+  PAGES.WORKSHEET_VIEW,
+]);
 
 // The URL is the source of truth on load and on Back/Forward. Unknown or
 // invalid values fall back to the nearest valid page instead of erroring.
 function readRoute(search) {
   const params = new URLSearchParams(search);
   const requestedPage = params.get("page");
-  const grade = Number(params.get("grade"));
+  const page = Object.values(PAGES).includes(requestedPage)
+    ? requestedPage
+    : PAGES.HOME;
+  let grade = Number(params.get("grade"));
+  if (!GRADES.includes(grade)) grade = 6;
+  if (GRADED_SUBPAGES.has(page) && !isGradeReady(page, grade)) grade = 6;
   const route = {
-    page: Object.values(PAGES).includes(requestedPage)
-      ? requestedPage
-      : PAGES.HOME,
+    page,
     chapter: DEFAULT_CHAPTER,
-    lesson: getDefaultLesson(),
+    lesson: getDefaultLesson(grade),
     tip: null,
     move: talkMoves[0].id,
-    grade: GRADES.includes(grade) ? grade : 6,
+    worksheet: null,
+    grade,
   };
 
   if (CHAPTER_PAGES[route.page]) {
     const chapter = params.get("chapter");
-    if (CHAPTERS.some((item) => item.id === chapter)) route.chapter = chapter;
+    // Chapters belong to the grade; Grade 6 worksheets use chapterMeta.js.
+    const valid =
+      route.page === PAGES.WORKSHEETS_CHAPTER && grade === 6
+        ? CHAPTERS.some((item) => item.id === chapter)
+        : getTermSet(grade).hasChapter(chapter);
+    if (valid) route.chapter = chapter;
     else route.page = CHAPTER_PAGES[route.page];
   }
 
   // A chapter of Maths terms opens straight into its first lesson.
   if (route.page === PAGES.TERMS_CHAPTER) {
-    const lesson = getFirstLessonOfChapter(route.chapter);
+    const lesson = getFirstLessonOfChapter(route.chapter, grade);
     if (lesson) {
       route.page = PAGES.TERMS_LESSON;
       route.lesson = lesson;
@@ -114,9 +136,20 @@ function readRoute(search) {
   }
 
   if (route.page === PAGES.TERMS_LESSON) {
-    const lesson = lessonFromSlug(params.get("lesson"));
+    const lesson = lessonFromSlug(params.get("lesson"), grade);
     if (lesson) route.lesson = lesson;
     else route.page = PAGES.TERMS;
+  }
+
+  // A PDF worksheet of a grade other than 6; its chapter comes with it.
+  if (route.page === PAGES.WORKSHEET_VIEW) {
+    const worksheet = getGradeWorksheet(grade, params.get("worksheet"));
+    if (worksheet) {
+      route.worksheet = worksheet.id;
+      route.chapter = worksheet.chapterId;
+    } else {
+      route.page = PAGES.WORKSHEETS;
+    }
   }
 
   if (route.page === PAGES.TIPS_DETAIL) {
@@ -136,9 +169,10 @@ function readRoute(search) {
 function withRouteDefaults(route) {
   return {
     chapter: DEFAULT_CHAPTER,
-    lesson: getDefaultLesson(),
+    lesson: getDefaultLesson(route.grade ?? 6),
     tip: null,
     move: talkMoves[0].id,
+    worksheet: null,
     grade: 6,
     ...route,
   };
@@ -146,7 +180,7 @@ function withRouteDefaults(route) {
 
 // The trail of pages leading to the current one, as routes. The last entry is
 // the current page.
-function getBreadcrumbRoutes({ page, chapter, lesson, tip, move, grade }) {
+function getBreadcrumbRoutes({ page, chapter, lesson, tip, move, worksheet, grade }) {
   const home = { label: t("nav.home"), route: { page: PAGES.HOME } };
   const section = (sectionPage, label) => ({ label, route: { page: sectionPage } });
   const terms = section(PAGES.TERMS, t("section.terms"));
@@ -166,20 +200,28 @@ function getBreadcrumbRoutes({ page, chapter, lesson, tip, move, grade }) {
     case PAGES.TERMS_CHAPTER:
       return [home, terms, current(getChapterShortLabel(chapter))];
     case PAGES.TERMS_LESSON: {
-      if (lesson === "all") return [home, terms, current(t("allLessons"))];
-      const lessonChapter = getChapterIdForLesson(
-        Number(/^Lesson (\d+)/.exec(lesson)?.[1]),
-      );
+      // Home › Maths terms › [Grade 7 ›] Chapter I › Lesson 1: ...
+      const termSet = getTermSet(grade);
+      const gradeCrumb =
+        grade === 6
+          ? []
+          : [{ label: t("grade", { grade }), route: { page: PAGES.TERMS, grade } }];
+      if (lesson === "all") {
+        return [home, terms, ...gradeCrumb, current(t("allLessons"))];
+      }
+      const lessonChapter = termSet.chapterIdOfLesson(lesson);
       return [
         home,
         terms,
+        ...gradeCrumb,
         ...(lessonChapter
           ? [
               {
-                label: getChapterShortLabel(lessonChapter),
+                label: termSet.chapterShortLabel(lessonChapter),
                 route: {
                   page: PAGES.TERMS_LESSON,
-                  lesson: getFirstLessonOfChapter(lessonChapter),
+                  lesson: termSet.firstLessonOfChapter(lessonChapter),
+                  grade,
                 },
               },
             ]
@@ -188,9 +230,39 @@ function getBreadcrumbRoutes({ page, chapter, lesson, tip, move, grade }) {
       ];
     }
     case PAGES.FLASHCARDS_CHAPTER:
-      return [home, flashcards, current(getChapterShortLabel(chapter))];
+      // Home › Flashcards › [Grade 7 ›] Chapter I
+      return [
+        home,
+        flashcards,
+        ...(grade === 6
+          ? []
+          : [{ label: t("grade", { grade }), route: { page: PAGES.FLASHCARDS, grade } }]),
+        current(getTermSet(grade).chapterShortLabel(chapter)),
+      ];
     case PAGES.WORKSHEETS_CHAPTER:
-      return [home, worksheets, current(getChapterShortLabel(chapter))];
+      // Home › Worksheets › [Grade 7 ›] Chapter I
+      if (grade === 6) return [home, worksheets, current(getChapterShortLabel(chapter))];
+      return [
+        home,
+        worksheets,
+        { label: t("grade", { grade }), route: { page: PAGES.WORKSHEETS, grade } },
+        current(getTermSet(grade).chapterShortLabel(chapter)),
+      ];
+    case PAGES.WORKSHEET_VIEW: {
+      // Home › Worksheets › Grade 7 › Chapter I › Lesson 1: ...
+      const termSet = getTermSet(grade);
+      const item = getGradeWorksheet(grade, worksheet);
+      return [
+        home,
+        worksheets,
+        { label: t("grade", { grade }), route: { page: PAGES.WORKSHEETS, grade } },
+        {
+          label: termSet.chapterShortLabel(chapter),
+          route: { page: PAGES.WORKSHEETS_CHAPTER, chapter, grade },
+        },
+        current(item ? gradeWorksheetTitle(termSet, item) : ""),
+      ];
+    }
     case PAGES.TIPS:
       return [home, current(t("section.tips"))];
     case PAGES.TIPS_DETAIL:
@@ -225,6 +297,7 @@ function App() {
   );
   const [selectedGrade, setSelectedGrade] = useState(initialRoute.grade);
   const [selectedTalkMove, setSelectedTalkMove] = useState(initialRoute.move);
+  const [selectedWorksheet, setSelectedWorksheet] = useState(initialRoute.worksheet);
   // Term to select when a lesson opens from the search; not part of the URL.
   const [focusTermId, setFocusTermId] = useState(null);
 
@@ -234,6 +307,7 @@ function App() {
     lesson: selectedLesson,
     tip: selectedTeachingTip,
     move: selectedTalkMove,
+    worksheet: selectedWorksheet,
     grade: selectedGrade,
   });
   const lastPageInHistory = useRef(null);
@@ -264,6 +338,7 @@ function App() {
     setSelectedLesson(next.lesson);
     setSelectedTeachingTip(next.tip);
     setSelectedTalkMove(next.move);
+    setSelectedWorksheet(next.worksheet);
     setSelectedGrade(next.grade);
     setSearch("");
   }
@@ -284,6 +359,7 @@ function App() {
     lesson: selectedLesson,
     tip: selectedTeachingTip,
     move: selectedTalkMove,
+    worksheet: selectedWorksheet,
     grade: selectedGrade,
   }).map(({ label, route }) =>
     route
@@ -295,9 +371,9 @@ function App() {
       : { label },
   );
 
-  const lessons = useMemo(
-    () => [...new Set(terms.map((term) => term.lesson))],
-    [],
+  // Maths terms of the selected grade (Grade 6 for a grade without terms).
+  const termSet = getTermSet(
+    isGradeReady(PAGES.TERMS, selectedGrade) ? selectedGrade : 6,
   );
 
   // Opens a learning-path link. Its route can name a lesson by number only
@@ -309,19 +385,44 @@ function App() {
 
   function getLessonName(lessonNumber) {
     return (
-      lessons.find((name) => name.startsWith(`Lesson ${lessonNumber}:`)) ??
+      GRADE_6_LESSONS.find((name) => name.startsWith(`Lesson ${lessonNumber}:`)) ??
       t("lesson", { number: lessonNumber })
     );
   }
 
-  // Learning path (learn -> practise -> apply) for a lesson's terms and a
-  // chapter's flashcards.
+  // Learning path (learn -> practise -> apply) for a lesson's terms, a
+  // chapter's flashcards and (grades other than 6) a PDF worksheet. Grade 6
+  // worksheets show theirs on worksheet.html.
   const lessonNumber =
-    page === PAGES.TERMS_LESSON
-      ? Number(/^Lesson (\d+)/.exec(selectedLesson)?.[1]) || null
+    page === PAGES.TERMS_LESSON ? lessonNumberOf(selectedLesson) : null;
+  const flashcardsTermSet =
+    page === PAGES.FLASHCARDS_CHAPTER && selectedGrade !== 6 && isGradeReady(page, selectedGrade)
+      ? getTermSet(selectedGrade)
       : null;
   let learningPath = null;
-  if (lessonNumber) {
+  if (page === PAGES.WORKSHEET_VIEW && getGradeWorksheet(selectedGrade, selectedWorksheet)) {
+    const worksheetTermSet = getTermSet(selectedGrade);
+    learningPath = {
+      current: STEPS.APPLY,
+      steps: getGradePathStepsForWorksheet(worksheetTermSet, selectedWorksheet),
+      next: getGradeNextStepsForWorksheet(worksheetTermSet, selectedWorksheet),
+    };
+  } else if (lessonNumber && termSet.grade !== 6) {
+    learningPath = {
+      current: STEPS.LEARN,
+      steps: getGradePathSteps(termSet, {
+        chapterId: termSet.chapterIdOfLesson(selectedLesson),
+        lesson: selectedLesson,
+      }),
+      next: getGradeNextStepsForLesson(termSet, selectedLesson),
+    };
+  } else if (flashcardsTermSet) {
+    learningPath = {
+      current: STEPS.PRACTISE,
+      steps: getGradePathSteps(flashcardsTermSet, { chapterId: selectedChapter }),
+      next: getGradeNextStepsForChapter(flashcardsTermSet, selectedChapter),
+    };
+  } else if (lessonNumber) {
     learningPath = {
       current: STEPS.LEARN,
       steps: getPathSteps({
@@ -330,7 +431,7 @@ function App() {
       }),
       next: getNextStepsForLesson(lessonNumber, getLessonName),
     };
-  } else if (page === PAGES.FLASHCARDS_CHAPTER) {
+  } else if (page === PAGES.FLASHCARDS_CHAPTER && selectedGrade === 6) {
     learningPath = {
       current: STEPS.PRACTISE,
       steps: getPathSteps({ chapterId: selectedChapter }),
@@ -369,7 +470,7 @@ function App() {
     resetSearch();
 
     if (nextPage === PAGES.TERMS) {
-      setSelectedLesson(getDefaultLesson());
+      setSelectedLesson(getDefaultLesson(grade));
     }
 
     if (nextPage === PAGES.WORKSHEETS) {
@@ -378,7 +479,10 @@ function App() {
   }
 
   // termId (optional) selects that term in the lesson, e.g. from the search.
-  function openLesson(lessonName, termId = null) {
+  // `grade` defaults to the current one; the term searches pass the grade of
+  // the term they found, which may be another grade.
+  function openLesson(lessonName, termId = null, grade = termSet.grade) {
+    setSelectedGrade(grade);
     setPage(PAGES.TERMS_LESSON);
     setSelectedLesson(lessonName);
     setFocusTermId(termId);
@@ -386,7 +490,7 @@ function App() {
   }
 
   function openTermsChapter(chapterId) {
-    const lesson = getFirstLessonOfChapter(chapterId);
+    const lesson = termSet.firstLessonOfChapter(chapterId);
     if (!lesson) return;
     setSelectedChapter(chapterId);
     openLesson(lesson);
@@ -395,6 +499,12 @@ function App() {
   function openFlashcardsChapter(chapterId) {
     setSelectedChapter(chapterId);
     setPage(PAGES.FLASHCARDS_CHAPTER);
+    resetSearch();
+  }
+
+  function openWorksheet(worksheetId) {
+    setSelectedWorksheet(worksheetId);
+    setPage(PAGES.WORKSHEET_VIEW);
     resetSearch();
   }
 
@@ -443,26 +553,27 @@ function App() {
         {page === "home" && (
           <HomePage navigate={navigate} />
         )}
-        {page === "terms" && selectedGrade !== 6 && (
+        {page === "terms" && !isGradeReady(PAGES.TERMS, selectedGrade) && (
           <GradeComingSoon
             grade={selectedGrade}
             resource={RESOURCE_PAGES[PAGES.TERMS]}
             onExploreGradeSix={() => selectGrade(PAGES.TERMS, 6)}
           />
         )}
-        {page === "terms" && selectedGrade === 6 && (
+        {page === "terms" && isGradeReady(PAGES.TERMS, selectedGrade) && (
           <TermsPage
-            lessons={lessons}
-            terms={terms}
+            key={termSet.grade}
+            termSet={termSet}
             onOpenChapter={openTermsChapter}
             onOpenLesson={openLesson}
           />
         )}
         {page === "terms-lesson" && (
           <LessonDetailPage
-            terms={terms}
+            key={termSet.grade}
+            termSet={termSet}
             lesson={selectedLesson}
-            lessons={lessons}
+            onOpenTerm={(term) => openLesson(term.lesson, term.id, term.grade)}
             search={search}
             setSearch={setSearch}
             initialTermId={focusTermId}
@@ -472,31 +583,54 @@ function App() {
             }}
           />
         )}
-        {page === "flashcards" && selectedGrade !== 6 && (
+        {page === "flashcards" && !isGradeReady(PAGES.FLASHCARDS, selectedGrade) && (
           <GradeComingSoon
             grade={selectedGrade}
             resource={RESOURCE_PAGES[PAGES.FLASHCARDS]}
             onExploreGradeSix={() => selectGrade(PAGES.FLASHCARDS, 6)}
           />
         )}
-        {page === "flashcards" && selectedGrade === 6 && (
-          <FlashcardsPage onSelectChapter={openFlashcardsChapter} />
+        {page === "flashcards" && isGradeReady(PAGES.FLASHCARDS, selectedGrade) && (
+          <FlashcardsPage
+            key={selectedGrade}
+            grade={selectedGrade}
+            onSelectChapter={openFlashcardsChapter}
+          />
         )}
         {page === PAGES.FLASHCARDS_CHAPTER && (
-          <FlashcardsPage key={selectedChapter} chapterId={selectedChapter} />
+          <FlashcardsPage
+            key={`${selectedGrade}-${selectedChapter}`}
+            grade={selectedGrade}
+            chapterId={selectedChapter}
+          />
         )}
-        {page === "worksheets" && selectedGrade !== 6 && (
+        {page === "worksheets" && !isGradeReady(PAGES.WORKSHEETS, selectedGrade) && (
           <GradeComingSoon
             grade={selectedGrade}
             resource={RESOURCE_PAGES[PAGES.WORKSHEETS]}
             onExploreGradeSix={() => selectGrade(PAGES.WORKSHEETS, 6)}
           />
         )}
-        {page === "worksheets" && selectedGrade === 6 && (
-          <WorksheetsPage onOpenChapter={openWorksheetChapter} />
+        {page === "worksheets" && isGradeReady(PAGES.WORKSHEETS, selectedGrade) && (
+          <WorksheetsPage
+            key={selectedGrade}
+            grade={selectedGrade}
+            onOpenChapter={openWorksheetChapter}
+          />
         )}
         {page === "worksheets-chapter" && (
-          <WorksheetsChapterPage chapterId={selectedChapter} />
+          <WorksheetsChapterPage
+            grade={selectedGrade}
+            chapterId={selectedChapter}
+            onOpenWorksheet={openWorksheet}
+          />
+        )}
+        {page === PAGES.WORKSHEET_VIEW && (
+          <WorksheetViewPage
+            key={`${selectedGrade}-${selectedWorksheet}`}
+            grade={selectedGrade}
+            worksheetId={selectedWorksheet}
+          />
         )}
         {page === PAGES.TIPS && (
           <TipsPage onOpenTip={openTeachingTip} onOpenTalkMove={openTalkMove} />

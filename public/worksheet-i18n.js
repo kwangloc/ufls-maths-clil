@@ -26,6 +26,8 @@
     "PRACTISE & APPLY": "LUYỆN TẬP & VẬN DỤNG",
     "Write or draw your answers below. Your work is saved in this browser. Print opens the original worksheet PDF.":
       "Viết hoặc vẽ câu trả lời bên dưới. Bài làm được lưu trong trình duyệt này. Nút In sẽ mở bản PDF gốc của bài tập.",
+    "These online exercises are selected practice for this topic. Print opens the complete original worksheet PDF.":
+      "Các bài tập trực tuyến này là phần luyện tập chọn lọc theo chủ đề. Nút In sẽ mở bản PDF gốc đầy đủ của bài tập.",
     "Worksheet progress": "Tiến độ làm bài",
     "{completed} of {total} questions completed": "Đã hoàn thành {completed}/{total} câu",
     "Print / Save as PDF": "In / Lưu PDF",

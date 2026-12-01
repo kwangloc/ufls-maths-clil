@@ -4467,3 +4467,41 @@ select:focus-visible {
     font-size: 0.95rem;
   }
 }
+
+/* ── PDF worksheet (grades other than 6, ?page=worksheet-view) ── */
+.worksheet-view-title {
+  font-size: clamp(28px, 3.4vw, 44px);
+}
+
+.worksheet-view-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 18px;
+}
+
+.worksheet-view-actions a {
+  text-decoration: none;
+}
+
+.worksheet-pdf-frame {
+  display: block;
+  width: 100%;
+  height: min(85vh, 1100px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+}
+
+.worksheet-pdf-fallback {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .worksheet-pdf-frame {
+    height: 75vh;
+    border-radius: 12px;
+  }
+}

@@ -343,7 +343,7 @@
       "lesson": "Lesson 6: Powers with natural-number exponents",
       "vietnamese": "Lũy thừa",
       "english": "Power",
-      "example": "23 is a power.",
+      "example": "2³ is a power.",
       "ipa": "/ˈpaʊər/"
     },
     {
@@ -351,7 +351,7 @@
       "lesson": "Lesson 6: Powers with natural-number exponents",
       "vietnamese": "Cơ số",
       "english": "Base",
-      "example": "In 23, the base is 2.",
+      "example": "In 2³, the base is 2.",
       "ipa": "/beɪs/"
     },
     {
@@ -359,7 +359,7 @@
       "lesson": "Lesson 6: Powers with natural-number exponents",
       "vietnamese": "Số mũ",
       "english": "Exponent",
-      "example": "In 23, the exponent is 3.",
+      "example": "In 2³, the exponent is 3.",
       "ipa": "/ˈɛkspənənt/"
     },
     {
@@ -1343,21 +1343,21 @@
       "chapterCode": "MATH6_U1_C1",
       "vietnamese": "Lũy thừa",
       "english": "Power",
-      "example": "23 is a power."
+      "example": "2³ is a power."
     },
     {
       "id": "FC_42",
       "chapterCode": "MATH6_U1_C1",
       "vietnamese": "Cơ số",
       "english": "Base",
-      "example": "In 23, the base is 2."
+      "example": "In 2³, the base is 2."
     },
     {
       "id": "FC_43",
       "chapterCode": "MATH6_U1_C1",
       "vietnamese": "Số mũ",
       "english": "Exponent",
-      "example": "In 23, the exponent is 3."
+      "example": "In 2³, the exponent is 3."
     },
     {
       "id": "FC_44",

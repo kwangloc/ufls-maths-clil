@@ -9,6 +9,7 @@ import { useT } from "../i18n";
 
 // Chapter cards show a topic-coloured dot and an arrow, on Maths terms,
 // Flashcards and Worksheets. Dot colours come from `topic` in chapterMeta.js.
+// `volumes` defaults to Grade 6; Maths terms passes the selected grade's.
 export default function VolumeChapterPage({
   eyebrow,
   title,
@@ -16,6 +17,7 @@ export default function VolumeChapterPage({
   onOpenChapter,
   chapterContent,
   headingAside,
+  volumes = VOLUMES,
 }) {
   useT();
   return (
@@ -30,7 +32,7 @@ export default function VolumeChapterPage({
       </div>
 
       <div className="volume-chapters-grid topic-cards">
-        {VOLUMES.map((volume) => {
+        {volumes.map((volume) => {
           const chapters = chapterContent ?? volume.chapters;
 
           return (

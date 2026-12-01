@@ -324,11 +324,12 @@
   // A mistake in one entry (a wrong worksheet id or question number) is
   // reported and skipped; it must not stop the other entries from loading.
   const sets = window.WORKSHEET_SETS || {};
+  const grade7Sets = window.WORKSHEET_SETS_GRADE_7 || {};
   const problems = [];
-  const findQuestion = (setId, number, source) => {
-    const worksheet = sets[setId];
+  const findQuestion = (setId, number, source, grade = 6) => {
+    const worksheet = (grade === 7 ? grade7Sets : sets)[setId];
     if (!worksheet) {
-      problems.push(`${source}: there is no worksheet "${setId}"`);
+      problems.push(`${source}: there is no Grade ${grade} worksheet "${setId}"`);
       return null;
     }
     const question = worksheet.questions.find((q) => q.number === String(number));
@@ -337,10 +338,12 @@
   };
 
   // 1. Pictures dropped into public/worksheet-figures/<worksheet id>/<number>.png
-  //    (listed in worksheet-figures/manifest.js by scripts/build-figure-manifest.mjs).
-  for (const [setId, files] of Object.entries(window.WORKSHEET_FIGURES || {})) {
+  //    Grade 7 folders use "grade-7-<worksheet id>" to avoid Grade 6 collisions.
+  for (const [figureSetId, files] of Object.entries(window.WORKSHEET_FIGURES || {})) {
+    const grade = figureSetId.startsWith("grade-7-") ? 7 : 6;
+    const setId = grade === 7 ? figureSetId.slice("grade-7-".length) : figureSetId;
     for (const [number, src] of Object.entries(files)) {
-      const question = findQuestion(setId, number, `picture ${src}`);
+      const question = findQuestion(setId, number, `picture ${src}`, grade);
       if (question) question.figure = { src, alt: `Figure for question ${number}` };
     }
   }

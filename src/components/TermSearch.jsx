@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Search, Volume2 } from "lucide-react";
 import { useT } from "../i18n";
 
-const MAX_RESULTS = 8;
+const MAX_RESULTS = 10;
 
 // Lowercase, drop Vietnamese tone marks and đ, so "phan so" finds "Phân số".
 function fold(text) {
@@ -29,9 +29,11 @@ function shortLesson(lesson) {
   return /^Lesson\s+\d+/i.exec(lesson)?.[0] ?? lesson;
 }
 
-// Small search pill on the Maths terms page. It searches the same term list as the
-// Maths term pages (passed in from App), so new terms appear here too.
-export default function TermSearch({ terms, onOpenLesson }) {
+// Small search pill on the Maths terms page. It searches the terms of every
+// grade (ALL_TERMS in termSets.js, passed in), listing the page's own grade
+// first among equally good matches; each result names its grade and lesson.
+// onOpenLesson(lessonName, termId, grade) opens the term in its own grade.
+export default function TermSearch({ terms, grade, onOpenLesson }) {
   const t = useT();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -55,13 +57,15 @@ export default function TermSearch({ terms, onOpenLesson }) {
         let rank = -1;
         if (item.english.startsWith(q) || item.vietnamese.startsWith(q)) rank = 0;
         else if (item.english.includes(q) || item.vietnamese.includes(q)) rank = 1;
+        // Same quality of match: this page's grade first.
+        if (rank >= 0 && item.term.grade !== grade) rank += 0.5;
         return { term: item.term, rank };
       })
       .filter((item) => item.rank >= 0)
       .sort((a, b) => a.rank - b.rank)
       .slice(0, MAX_RESULTS)
       .map((item) => item.term);
-  }, [index, query]);
+  }, [index, query, grade]);
 
   // Close the dropdown when clicking anywhere else.
   useEffect(() => {
@@ -88,7 +92,7 @@ export default function TermSearch({ terms, onOpenLesson }) {
           onFocus={() => setOpen(true)}
           onKeyDown={(e) => {
             if (e.key === "Escape") setOpen(false);
-            if (e.key === "Enter" && results[0]) onOpenLesson(results[0].lesson, results[0].id);
+            if (e.key === "Enter" && results[0]) onOpenLesson(results[0].lesson, results[0].id, results[0].grade);
           }}
           placeholder={t("termSearch.placeholder")}
           aria-label={t("termSearch.label")}
@@ -109,12 +113,12 @@ export default function TermSearch({ terms, onOpenLesson }) {
                   <button
                     type="button"
                     className="term-search-open"
-                    onClick={() => onOpenLesson(term.lesson, term.id)}
+                    onClick={() => onOpenLesson(term.lesson, term.id, term.grade)}
                     title={term.lesson}
                   >
                     <span className="term-search-english">{term.english}</span>
                     <span className="term-search-vietnamese">{term.vietnamese}</span>
-                    <span className="term-search-lesson">{shortLesson(term.lesson)}</span>
+                    <span className="term-search-lesson">{t("termSearch.where", { grade: term.grade, lesson: shortLesson(term.lesson) })}</span>
                   </button>
                   <button
                     type="button"

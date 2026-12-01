@@ -5,14 +5,24 @@ import { createRoot } from "react-dom/client";
 import { NextSteps, PathSteps } from "./components/LearningPath.jsx";
 import {
   STEPS,
+  getGradeNextStepsForWorksheet,
+  getGradePathStepsForWorksheet,
   getNextStepsForWorksheet,
   getPathStepsForWorksheet,
 } from "./learningPath";
+import { getTermSet } from "./termSets";
 import "./learning-path.css";
 
-const worksheetId = new URLSearchParams(window.location.search).get("lesson");
-const steps = getPathStepsForWorksheet(worksheetId);
-const next = getNextStepsForWorksheet(worksheetId);
+const params = new URLSearchParams(window.location.search);
+const worksheetId = params.get("lesson");
+const grade = Number(params.get("grade")) === 7 ? 7 : 6;
+const termSet = grade === 7 ? getTermSet(grade) : null;
+const steps = termSet
+  ? getGradePathStepsForWorksheet(termSet, worksheetId)
+  : getPathStepsForWorksheet(worksheetId);
+const next = termSet
+  ? getGradeNextStepsForWorksheet(termSet, worksheetId)
+  : getNextStepsForWorksheet(worksheetId);
 
 const pathMount = document.getElementById("learning-path");
 if (pathMount && steps) {

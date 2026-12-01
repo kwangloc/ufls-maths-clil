@@ -1,12 +1,8 @@
 import React, { useMemo, useRef, useState } from "react";
 import { ChevronDown, ImageOff, Search, Volume2 } from "lucide-react";
 import EmptyState from "../components/EmptyState";
-import {
-  CHAPTER_LESSON_RANGES,
-  getChapterIdForLesson,
-  getChapterShortLabel,
-} from "../constants/chapterMeta";
 import { getTermImage } from "../termImages";
+import { ALL_TERMS, lessonNumberOf } from "../termSets";
 import { html, useT } from "../i18n";
 
 const REAL_LIFE_RESOURCES = {
@@ -47,10 +43,6 @@ const LESSON_DOT_COLORS = [
   "var(--topic-data)",
 ];
 
-function lessonNumberOf(lesson) {
-  return Number(/^Lesson\s+(\d+)/.exec(lesson ?? "")?.[1]) || null;
-}
-
 function speak(text) {
   if ("speechSynthesis" in window && text) {
     window.speechSynthesis.cancel();
@@ -62,30 +54,29 @@ function speak(text) {
 
 // Maths terms for one lesson, in three columns: the chapter's lessons (left),
 // the lesson's terms (middle) and the selected term with its picture (right).
-// Typing in the search box lists matching terms from every lesson instead.
+// Typing in the search box lists matching terms from every lesson of every
+// grade instead; choosing one from another grade calls onOpenTerm(term).
+// `termSet` (termSets.js) is the selected grade's terms, lessons and chapters.
 export default function LessonDetailPage({
-  terms,
+  termSet,
   lesson,
-  lessons,
   search,
   setSearch,
   onLessonChange,
+  onOpenTerm,
   initialTermId = null,
 }) {
   const t = useT();
   const [selectedTermId, setSelectedTermId] = useState(initialTermId);
   const detailRef = useRef(null);
 
+  const { terms, lessons } = termSet;
   const lessonNumber = lessonNumberOf(lesson);
-  const chapterId = getChapterIdForLesson(lessonNumber);
+  const chapterId = termSet.chapterIdOfLesson(lesson);
   const chapterLessons = useMemo(() => {
-    const range = CHAPTER_LESSON_RANGES[chapterId];
-    if (!range) return [lesson];
-    return lessons.filter((item) => {
-      const number = lessonNumberOf(item);
-      return number >= range[0] && number <= range[1];
-    });
-  }, [chapterId, lesson, lessons]);
+    const list = chapterId ? termSet.lessonsOfChapter(chapterId) : [];
+    return list.length ? list : [lesson];
+  }, [termSet, chapterId, lesson]);
 
   const lessonTerms = useMemo(
     () => terms.filter((t) => t.lesson === lesson),
@@ -95,20 +86,31 @@ export default function LessonDetailPage({
   const query = search.trim().toLowerCase();
   const searchResults = useMemo(() => {
     if (!query) return [];
-    return terms.filter((t) =>
+    const matches = ALL_TERMS.filter((t) =>
       `${t.english} ${t.vietnamese} ${t.example} ${t.ipa}`
         .toLowerCase()
         .includes(query),
     );
-  }, [terms, query]);
+    // This page's grade first, then the others.
+    return [
+      ...matches.filter((t) => t.grade === termSet.grade),
+      ...matches.filter((t) => t.grade !== termSet.grade),
+    ];
+  }, [termSet, query]);
 
   const listedTerms = query ? searchResults : lessonTerms;
   const selectedTerm =
     lessonTerms.find((t) => t.id === selectedTermId) ?? lessonTerms[0] ?? null;
   const selectedImage = getTermImage(selectedTerm);
-  const realLifeResource = REAL_LIFE_RESOURCES[lessonNumber];
+  // The real-life pictures belong to Grade 6 lessons.
+  const realLifeResource =
+    termSet.grade === 6 ? REAL_LIFE_RESOURCES[lessonNumber] : undefined;
 
   function selectTerm(term) {
+    if (term.grade !== termSet.grade) {
+      onOpenTerm(term);
+      return;
+    }
     setSelectedTermId(term.id);
     if (term.lesson !== lesson) onLessonChange(term.lesson);
     // On narrow screens the picture sits above the list, so bring it into view.
@@ -154,7 +156,7 @@ export default function LessonDetailPage({
 
       <div className="terms-explorer">
         <nav className="terms-lessons" aria-label={t("explorer.lessonsLabel")}>
-          <h2>{chapterId ? getChapterShortLabel(chapterId) : t("explorer.lessons")}</h2>
+          <h2>{termSet.chapterShortLabel(chapterId) || t("explorer.lessons")}</h2>
           <ul>
             {chapterLessons.map((item, index) => (
               <li key={item}>
@@ -201,7 +203,13 @@ export default function LessonDetailPage({
                   >
                     <strong>{term.english || "—"}</strong>
                     <em>{term.vietnamese || "—"}</em>
-                    {query && <span className="terms-list-lesson">{term.lesson}</span>}
+                    {query && (
+                      <span className="terms-list-lesson">
+                        {term.grade === termSet.grade
+                          ? term.lesson
+                          : t("explorer.otherGrade", { grade: term.grade, lesson: term.lesson })}
+                      </span>
+                    )}
                   </button>
                 </li>
               ))}

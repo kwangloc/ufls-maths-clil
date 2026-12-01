@@ -1,0 +1,1601 @@
+{
+  "grade": 7,
+  "source": "grade 7\\Maths terms grade 7.xlsx",
+  "volumes": [
+    {
+      "id": "volume-1",
+      "label": "Volume 1",
+      "chapters": [
+        {
+          "id": "chapter-1",
+          "topic": "number",
+          "label": "Chapter I:",
+          "title": "RATIONAL NUMBERS",
+          "titleVi": "SỐ HỮU TỈ"
+        },
+        {
+          "id": "chapter-2",
+          "topic": "number",
+          "label": "Chapter II:",
+          "title": "REAL NUMBERS",
+          "titleVi": "SỐ THỰC"
+        },
+        {
+          "id": "chapter-3",
+          "topic": "geometry",
+          "label": "Chapter III:",
+          "title": "ANGLES AND PARALLEL LINES",
+          "titleVi": "GÓC VÀ ĐƯỜNG THẲNG SONG SONG"
+        },
+        {
+          "id": "chapter-4",
+          "topic": "geometry",
+          "label": "Chapter IV:",
+          "title": "CONGRUENT TRIANGLES",
+          "titleVi": "TAM GIÁC BẰNG NHAU"
+        },
+        {
+          "id": "chapter-5",
+          "topic": "data",
+          "label": "Chapter V:",
+          "title": "DATA COLLECTION AND REPRESENTATION",
+          "titleVi": "THU THẬP VÀ BIỂU DIỄN DỮ LIỆU"
+        }
+      ]
+    },
+    {
+      "id": "volume-2",
+      "label": "Volume 2",
+      "chapters": [
+        {
+          "id": "chapter-6",
+          "topic": "number",
+          "label": "Chapter VI:",
+          "title": "PROPORTIONS AND PROPORTIONAL QUANTITIES",
+          "titleVi": "TỈ LỆ THỨC VÀ ĐẠI LƯỢNG TỈ LỆ"
+        },
+        {
+          "id": "chapter-7",
+          "topic": "number",
+          "label": "Chapter VII:",
+          "title": "ALGEBRAIC EXPRESSIONS AND ONE-VARIABLE POLYNOMIALS",
+          "titleVi": "BIỂU THỨC ĐẠI SỐ VÀ ĐA THỨC MỘT BIẾN"
+        },
+        {
+          "id": "chapter-8",
+          "topic": "data",
+          "label": "Chapter VIII:",
+          "title": "INTRODUCTION TO EVENTS AND EVENT PROBABILITIES",
+          "titleVi": "LÀM QUEN VỚI BIẾN CỐ VÀ XÁC SUẤT CỦA BIẾN CỐ"
+        },
+        {
+          "id": "chapter-9",
+          "topic": "geometry",
+          "label": "Chapter IX:",
+          "title": "RELATIONSHIPS BETWEEN ELEMENTS IN A TRIANGLE",
+          "titleVi": "QUAN HỆ GIỮA CÁC YẾU TỐ TRONG MỘT TAM GIÁC"
+        },
+        {
+          "id": "chapter-10",
+          "topic": "geometry",
+          "label": "Chapter X:",
+          "title": "SOME GEOMETRIC SOLIDS IN PRACTICAL LIFE",
+          "titleVi": "MỘT SỐ HÌNH KHỐI TRONG THỰC TIỄN"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "number": 1,
+      "name": "Lesson 1: Set of rational numbers",
+      "nameVi": "Bài 1: Tập hợp các số hữu tỉ",
+      "chapter": "chapter-1"
+    },
+    {
+      "number": 2,
+      "name": "Lesson 2: Addition, subtraction, multiplication, and division of rational numbers",
+      "nameVi": "Bài 2: Cộng, trừ, nhân, chia số hữu tỉ",
+      "chapter": "chapter-1"
+    },
+    {
+      "number": 3,
+      "name": "Lesson 3: Powers with natural exponents of a rational number",
+      "nameVi": "Bài 3: Luỹ thừa với số mũ tự nhiên của một số hữu tỉ",
+      "chapter": "chapter-1"
+    },
+    {
+      "number": 4,
+      "name": "Lesson 4: Order of operations. Transposition rule",
+      "nameVi": "Bài 4: Thứ tự thực hiện các phép tính. Quy tắc chuyển vế",
+      "chapter": "chapter-1"
+    },
+    {
+      "number": 5,
+      "name": "Lesson 5: Introduction to repeating infinite decimals",
+      "nameVi": "Bài 5: Làm quen với số thập phân vô hạn tuần hoàn",
+      "chapter": "chapter-2"
+    },
+    {
+      "number": 6,
+      "name": "Lesson 6: Irrational numbers. Arithmetic square roots",
+      "nameVi": "Bài 6: Số vô tỉ. Căn bậc hai số học",
+      "chapter": "chapter-2"
+    },
+    {
+      "number": 7,
+      "name": "Lesson 7: Set of real numbers",
+      "nameVi": "Bài 7: Tập hợp các số thực",
+      "chapter": "chapter-2"
+    },
+    {
+      "number": 8,
+      "name": "Lesson 8: Special positions of angles. Angle bisectors",
+      "nameVi": "Bài 8: Góc ở vị trí đặc biệt. Tia phân giác của một góc",
+      "chapter": "chapter-3"
+    },
+    {
+      "number": 9,
+      "name": "Lesson 9: Parallel lines and their recognition signs",
+      "nameVi": "Bài 9: Hai đường thẳng song song và dấu hiệu nhận biết",
+      "chapter": "chapter-3"
+    },
+    {
+      "number": 10,
+      "name": "Lesson 10: Euclid's axiom. Properties of parallel lines",
+      "nameVi": "Bài 10: Tiên đề Euclid. Tính chất của hai đường thẳng song song",
+      "chapter": "chapter-3"
+    },
+    {
+      "number": 11,
+      "name": "Lesson 11: Theorems and proofs of theorems",
+      "nameVi": "Bài 11: Định lí và chứng minh định lí",
+      "chapter": "chapter-3"
+    },
+    {
+      "number": 12,
+      "name": "Lesson 12: Sum of angles in a triangle",
+      "nameVi": "Bài 12: Tổng các góc trong một tam giác",
+      "chapter": "chapter-4"
+    },
+    {
+      "number": 13,
+      "name": "Lesson 13: Congruent triangles. First case of triangle congruence",
+      "nameVi": "Bài 13: Hai tam giác bằng nhau (c-c-c). Trường hợp bằng nhau thứ nhất của tam giác",
+      "chapter": "chapter-4"
+    },
+    {
+      "number": 14,
+      "name": "Lesson 14: Second and third cases of triangle congruence",
+      "nameVi": "Bài 14: Trường hợp bằng nhau thứ hai và thứ ba của tam giác",
+      "chapter": "chapter-4"
+    },
+    {
+      "number": 15,
+      "name": "Lesson 15: Cases of congruence for right triangles",
+      "nameVi": "Bài 15: Các trường hợp bằng nhau của tam giác vuông",
+      "chapter": "chapter-4"
+    },
+    {
+      "number": 16,
+      "name": "Lesson 16: Isosceles triangles. Perpendicular bisectors of line segments",
+      "nameVi": "Bài 16: Tam giác cân. Đường trung trực của đoạn thẳng",
+      "chapter": "chapter-4"
+    },
+    {
+      "number": 17,
+      "name": "Lesson 17: Data collection and classification",
+      "nameVi": "Bài 17: Thu thập và phân loại dữ liệu",
+      "chapter": "chapter-5"
+    },
+    {
+      "number": 18,
+      "name": "Lesson 18: Pie charts",
+      "nameVi": "Bài 18: Biểu đồ hình quạt tròn",
+      "chapter": "chapter-5"
+    },
+    {
+      "number": 19,
+      "name": "Lesson 19: Line graphs",
+      "nameVi": "Bài 19: Biểu đồ đoạn thẳng",
+      "chapter": "chapter-5"
+    },
+    {
+      "number": 20,
+      "name": "Lesson 20: Proportions",
+      "nameVi": "Bài 20: Tỉ lệ thức",
+      "chapter": "chapter-6"
+    },
+    {
+      "number": 21,
+      "name": "Lesson 21: Properties of a series of equal ratios",
+      "nameVi": "Bài 21: Tính chất của dãy tỉ số bằng nhau",
+      "chapter": "chapter-6"
+    },
+    {
+      "number": 22,
+      "name": "Lesson 22: Directly proportional quantities",
+      "nameVi": "Bài 22: Đại lượng tỉ lệ thuận",
+      "chapter": "chapter-6"
+    },
+    {
+      "number": 23,
+      "name": "Lesson 23: Inversely proportional quantities",
+      "nameVi": "Bài 23: Đại lượng tỉ lệ nghịch",
+      "chapter": "chapter-6"
+    },
+    {
+      "number": 24,
+      "name": "Lesson 24: Algebraic expressions",
+      "nameVi": "Bài 24: Biểu thức đại số",
+      "chapter": "chapter-7"
+    },
+    {
+      "number": 25,
+      "name": "Lesson 25: One-variable polynomials",
+      "nameVi": "Bài 25: Đa thức một biến",
+      "chapter": "chapter-7"
+    },
+    {
+      "number": 26,
+      "name": "Lesson 26: Addition and subtraction of one-variable polynomials",
+      "nameVi": "Bài 26: Phép cộng và phép trừ đa thức một biến",
+      "chapter": "chapter-7"
+    },
+    {
+      "number": 27,
+      "name": "Lesson 27: Multiplication of one-variable polynomials",
+      "nameVi": "Bài 27: Phép nhân đa thức một biến",
+      "chapter": "chapter-7"
+    },
+    {
+      "number": 28,
+      "name": "Lesson 28: Division of one-variable polynomials",
+      "nameVi": "Bài 28: Phép chia đa thức một biến",
+      "chapter": "chapter-7"
+    },
+    {
+      "number": 29,
+      "name": "Lesson 29: Introduction to events",
+      "nameVi": "Bài 29: Làm quen với biến cố",
+      "chapter": "chapter-8"
+    },
+    {
+      "number": 30,
+      "name": "Lesson 30: Introduction to event probabilities",
+      "nameVi": "Bài 30: Làm quen với xác suất của biến cố",
+      "chapter": "chapter-8"
+    },
+    {
+      "number": 31,
+      "name": "Lesson 31: Relationship between angles and opposite sides in a triangle",
+      "nameVi": "Bài 31: Quan hệ giữa góc và cạnh đối diện trong một tam giác",
+      "chapter": "chapter-9"
+    },
+    {
+      "number": 32,
+      "name": "Lesson 32: Relationship between perpendicular lines and oblique lines",
+      "nameVi": "Bài 32: Quan hệ giữa đường vuông góc và đường xiên",
+      "chapter": "chapter-9"
+    },
+    {
+      "number": 33,
+      "name": "Lesson 33: Relationship between the three sides of a triangle",
+      "nameVi": "Bài 33: Quan hệ giữa ba cạnh của một tam giác",
+      "chapter": "chapter-9"
+    },
+    {
+      "number": 34,
+      "name": "Lesson 34: Concurrency of the three medians and three angle bisectors in a triangle",
+      "nameVi": "Bài 34: Sự đồng quy của ba đường trung tuyến, ba đường phân giác trong một tam giác",
+      "chapter": "chapter-9"
+    },
+    {
+      "number": 35,
+      "name": "Lesson 35: Concurrency of the three perpendicular bisectors and three altitudes in a triangle",
+      "nameVi": "Bài 35: Sự đồng quy của ba đường trung trực, ba đường cao trong một tam giác",
+      "chapter": "chapter-9"
+    },
+    {
+      "number": 36,
+      "name": "Lesson 36: Cuboid and Cube",
+      "nameVi": "Bài 36: Hình hộp chữ nhật và hình lập phương",
+      "chapter": "chapter-10"
+    },
+    {
+      "number": 37,
+      "name": "Lesson 37: Right triangular prisms and right quadrangular prisms",
+      "nameVi": "Bài 37: Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác",
+      "chapter": "chapter-10"
+    }
+  ],
+  "terms": [
+    {
+      "id": "g7-1",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 1: Set of rational numbers",
+      "vietnamese": "Số hữu tỉ",
+      "english": "Rational number",
+      "example": "A rational number is a number that can be expressed as a quotient or fraction a/b of two integers.",
+      "ipa": "/ˈræʃnəl ˈnʌmbər/",
+      "image": "/term-images/grade-7/g7-ch1-01-rational-number.png"
+    },
+    {
+      "id": "g7-2",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 1: Set of rational numbers",
+      "vietnamese": "Số đối",
+      "english": "Opposite number (Additive inverse)",
+      "example": "The opposite of 3/4 is -3/4, as their sum equals zero.",
+      "ipa": "/ˈɒpəzɪt ˈnʌmbər/",
+      "image": "/term-images/grade-7/g7-ch1-02-opposite-number.png"
+    },
+    {
+      "id": "g7-3",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 1: Set of rational numbers",
+      "vietnamese": "Bằng nhau (hai số hữu tỉ)",
+      "english": "Equal rational numbers",
+      "example": "Two rational numbers a/b and c/d are equal if a·d = b·c.",
+      "ipa": "/ˈiːkwəl ˈræʃnəl ˈnʌmbərz/",
+      "image": "/term-images/grade-7/g7-ch1-03-equal-rational-numbers.png"
+    },
+    {
+      "id": "g7-4",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 1: Set of rational numbers",
+      "vietnamese": "Trục số",
+      "english": "Number line",
+      "example": "Rational numbers can be represented as points on a horizontal number line.",
+      "ipa": "/ˈnʌmbər laɪn/",
+      "image": "/term-images/grade-7/g7-ch1-04-number-line.png"
+    },
+    {
+      "id": "g7-5",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 2: Addition, subtraction, multiplication, and division of rational numbers",
+      "vietnamese": "Cộng số hữu tỉ",
+      "english": "Addition of rational numbers",
+      "example": "Add two rational numbers with the same denominator: a/m + b/m = (a+b)/m.",
+      "ipa": "/əˈdɪʃn əv ˈræʃnəl ˈnʌmbərz/",
+      "image": "/term-images/grade-7/g7-ch1-05-addition-of-rational-numbers.png"
+    },
+    {
+      "id": "g7-6",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 2: Addition, subtraction, multiplication, and division of rational numbers",
+      "vietnamese": "Trừ số hữu tỉ",
+      "english": "Subtraction of rational numbers",
+      "example": "Subtracting a rational number is equivalent to adding its opposite.",
+      "ipa": "/səbˈtrækʃn əv ˈræʃnəl ˈnʌmbərz/",
+      "image": "/term-images/grade-7/g7-ch1-06-subtraction-of-rational-numbers.png"
+    },
+    {
+      "id": "g7-7",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 2: Addition, subtraction, multiplication, and division of rational numbers",
+      "vietnamese": "Nhân số hữu tỉ",
+      "english": "Multiplication of rational numbers",
+      "example": "Multiply numerators together and denominators together: (a/b) · (c/d) = (a·c)/(b·d).",
+      "ipa": "/ˌmʌltɪplɪˈkeɪʃn əv ˈræʃnəl ˈnʌmbərz/",
+      "image": "/term-images/grade-7/g7-ch1-07-multiplication-of-rational-numbers.png"
+    },
+    {
+      "id": "g7-8",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 2: Addition, subtraction, multiplication, and division of rational numbers",
+      "vietnamese": "Chia số hữu tỉ",
+      "english": "Division of rational numbers",
+      "example": "To divide by a rational number, multiply by its reciprocal: (a/b) : (c/d) = (a/b) · (d/c).",
+      "ipa": "/dɪˈvɪʒn əv ˈræʃnəl ˈnʌmbərz/",
+      "image": "/term-images/grade-7/g7-ch1-08-division-of-rational-numbers.png"
+    },
+    {
+      "id": "g7-9",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 2: Addition, subtraction, multiplication, and division of rational numbers",
+      "vietnamese": "Số nghịch đảo",
+      "english": "Reciprocal (Multiplicative inverse)",
+      "example": "The reciprocal of 2/3 is 3/2 because (2/3) · (3/2) = 1.",
+      "ipa": "/rɪˈsɪprəkəl/",
+      "image": "/term-images/grade-7/g7-ch1-09-reciprocal.png"
+    },
+    {
+      "id": "g7-10",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 3: Powers with natural exponents of a rational number",
+      "vietnamese": "Lũy thừa",
+      "english": "Power (Exponentiation)",
+      "example": "The power x^n represents the product of n factors of x.",
+      "ipa": "/ˈpaʊər/",
+      "image": "/term-images/grade-7/g7-ch1-10-power.png"
+    },
+    {
+      "id": "g7-11",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 3: Powers with natural exponents of a rational number",
+      "vietnamese": "Cơ số",
+      "english": "Base",
+      "example": "In x^n, x is called the base.",
+      "ipa": "/beɪs/",
+      "image": "/term-images/grade-7/g7-ch1-11-base.png"
+    },
+    {
+      "id": "g7-12",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 3: Powers with natural exponents of a rational number",
+      "vietnamese": "Số mũ",
+      "english": "Exponent (Index)",
+      "example": "In x^n, n is a natural number called the exponent.",
+      "ipa": "/ɪkˈspoʊnənt/",
+      "image": "/term-images/grade-7/g7-ch1-12-exponent.png"
+    },
+    {
+      "id": "g7-13",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 3: Powers with natural exponents of a rational number",
+      "vietnamese": "Tích các lũy thừa cùng cơ số",
+      "english": "Product of powers with the same base",
+      "example": "x^m · x^n = x^(m+n).",
+      "ipa": "/ˈprɒdʌkt əv ˈpaʊərz/",
+      "image": "/term-images/grade-7/g7-ch1-13-product-of-powers-with-the-same-base.png"
+    },
+    {
+      "id": "g7-14",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 3: Powers with natural exponents of a rational number",
+      "vietnamese": "Thương các lũy thừa cùng cơ số",
+      "english": "Quotient of powers with the same base",
+      "example": "x^m : x^n = x^(m-n) for x ≠ 0 and m ≥ n.",
+      "ipa": "/ˈkwoʊʃnt əv ˈpaʊərz/",
+      "image": "/term-images/grade-7/g7-ch1-14-quotient-of-powers-with-the-same-base.png"
+    },
+    {
+      "id": "g7-15",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 3: Powers with natural exponents of a rational number",
+      "vietnamese": "Lũy thừa của lũy thừa",
+      "english": "Power of a power",
+      "example": "(x^m)^n = x^(m·n).",
+      "ipa": "/ˈpaʊər əv ə ˈpaʊər/",
+      "image": "/term-images/grade-7/g7-ch1-15-power-of-a-power.png"
+    },
+    {
+      "id": "g7-16",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 4: Order of operations. Transposition rule",
+      "vietnamese": "Quy tắc chuyển vế",
+      "english": "Transposition rule",
+      "example": "When moving a term from one side of an equation to the other, change its sign: x + a = b ⇒ x = b - a.",
+      "ipa": "/ˌtrænspəˈzɪʃn ruːl/",
+      "image": "/term-images/grade-7/g7-ch1-16-transposition-rule.png"
+    },
+    {
+      "id": "g7-17",
+      "grade": 7,
+      "chapter": "chapter-1",
+      "lesson": "Lesson 4: Order of operations. Transposition rule",
+      "vietnamese": "Dấu ngoặc",
+      "english": "Brackets (Parentheses)",
+      "example": "Evaluate expressions inside parentheses (), then square brackets [], then curly braces {}.",
+      "ipa": "/ˈbrækɪts/",
+      "image": "/term-images/grade-7/g7-ch1-17-brackets.png"
+    },
+    {
+      "id": "g7-18",
+      "grade": 7,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 5: Introduction to repeating infinite decimals",
+      "vietnamese": "Số thập phân hữu hạn",
+      "english": "Terminating decimal",
+      "example": "A fraction 1/4 equals 0.25, which is a terminating decimal.",
+      "ipa": "/ˈtɜːrmɪneɪtɪŋ ˈdesɪml/",
+      "image": "/term-images/grade-7/g7-ch2-01-terminating-decimal.png"
+    },
+    {
+      "id": "g7-19",
+      "grade": 7,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 5: Introduction to repeating infinite decimals",
+      "vietnamese": "Số thập phân vô hạn tuần hoàn",
+      "english": "Repeating decimal (Recurring decimal)",
+      "example": "The fraction 1/3 equals 0.333..., written as 0.(3).",
+      "ipa": "/rɪˈpiːtɪŋ ˈdesɪml/",
+      "image": "/term-images/grade-7/g7-ch2-02-repeating-decimal.png"
+    },
+    {
+      "id": "g7-20",
+      "grade": 7,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 5: Introduction to repeating infinite decimals",
+      "vietnamese": "Chu kỳ",
+      "english": "Period",
+      "example": "In 0.1212..., the repeating group of digits '12' is called the period.",
+      "ipa": "/ˈpɪəriəd/",
+      "image": "/term-images/grade-7/g7-ch2-03-period.png"
+    },
+    {
+      "id": "g7-21",
+      "grade": 7,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 6: Irrational numbers. Arithmetic square roots",
+      "vietnamese": "Số vô tỉ",
+      "english": "Irrational number",
+      "example": "An irrational number cannot be written as a simple fraction, such as pi or √2.",
+      "ipa": "/ɪˈræʃnəl ˈnʌmbər/",
+      "image": "/term-images/grade-7/g7-ch2-04-irrational-number.png"
+    },
+    {
+      "id": "g7-22",
+      "grade": 7,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 6: Irrational numbers. Arithmetic square roots",
+      "vietnamese": "Căn bậc hai số học",
+      "english": "Arithmetic square root",
+      "example": "The arithmetic square root of a non-negative number a is the non-negative number x such that x^2 = a, written as √a.",
+      "ipa": "/əˈrɪθmətɪk skweər ruːt/",
+      "image": "/term-images/grade-7/g7-ch2-05-arithmetic-square-root.png"
+    },
+    {
+      "id": "g7-23",
+      "grade": 7,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 6: Irrational numbers. Arithmetic square roots",
+      "vietnamese": "Dấu căn",
+      "english": "Radical sign (Square root symbol)",
+      "example": "The symbol √ is used to denote the arithmetic square root.",
+      "ipa": "/ˈrædɪkl saɪn/",
+      "image": "/term-images/grade-7/g7-ch2-06-radical-sign.png"
+    },
+    {
+      "id": "g7-24",
+      "grade": 7,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 7: Set of real numbers",
+      "vietnamese": "Số thực",
+      "english": "Real number",
+      "example": "Real numbers include all rational numbers and irrational numbers, denoted by R.",
+      "ipa": "/ˈriːəl ˈnʌmbər/",
+      "image": "/term-images/grade-7/g7-ch2-07-real-number.png"
+    },
+    {
+      "id": "g7-25",
+      "grade": 7,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 7: Set of real numbers",
+      "vietnamese": "Giá trị tuyệt đối",
+      "english": "Absolute value",
+      "example": "The absolute value |x| represents the distance from x to 0 on the number line.",
+      "ipa": "/ˈæbsəluːt ˈvæljuː/",
+      "image": "/term-images/grade-7/g7-ch2-08-absolute-value.png"
+    },
+    {
+      "id": "g7-26",
+      "grade": 7,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 7: Set of real numbers",
+      "vietnamese": "Làm tròn số",
+      "english": "Rounding numbers",
+      "example": "Rounding 3.1415 to two decimal places gives 3.14.",
+      "ipa": "/ˈraʊndɪŋ ˈnʌmbərz/",
+      "image": "/term-images/grade-7/g7-ch2-09-rounding-numbers.png"
+    },
+    {
+      "id": "g7-27",
+      "grade": 7,
+      "chapter": "chapter-2",
+      "lesson": "Lesson 7: Set of real numbers",
+      "vietnamese": "Độ chính xác",
+      "english": "Precision",
+      "example": "Rounding a number with accuracy d = 0.005 means rounding to two decimal places.",
+      "ipa": "/prɪˈsɪʒ.ən/",
+      "image": "/term-images/grade-7/g7-ch2-10-precision.png"
+    },
+    {
+      "id": "g7-28",
+      "grade": 7,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 8: Special positions of angles. Angle bisectors",
+      "vietnamese": "Hai góc kề bù",
+      "english": "Supplementary adjacent angles",
+      "example": "Two adjacent angles whose sum equals 180 degrees are supplementary adjacent angles.",
+      "ipa": "/ˌsʌplɪˈmentri əˈdʒeɪsnt ˈæŋɡlz/",
+      "image": "/term-images/grade-7/g7-ch3-01-supplementary-adjacent-angles.png"
+    },
+    {
+      "id": "g7-29",
+      "grade": 7,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 8: Special positions of angles. Angle bisectors",
+      "vietnamese": "Hai góc đối đỉnh",
+      "english": "Vertically opposite angles",
+      "example": "Vertically opposite angles are equal to each other.",
+      "ipa": "/ˈvɜːrtɪkli ˈɒpəzɪt ˈæŋɡlz/",
+      "image": "/term-images/grade-7/g7-ch3-02-vertically-opposite-angles.png"
+    },
+    {
+      "id": "g7-30",
+      "grade": 7,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 8: Special positions of angles. Angle bisectors",
+      "vietnamese": "Tia phân giác của một góc",
+      "english": "Angle bisector",
+      "example": "An angle bisector divides an angle into two equal angles.",
+      "ipa": "/ˈæŋɡl baɪˈsektər/",
+      "image": "/term-images/grade-7/g7-ch3-03-angle-bisector.png"
+    },
+    {
+      "id": "g7-31",
+      "grade": 7,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 9: Parallel lines and their recognition signs",
+      "vietnamese": "Góc so le trong",
+      "english": "Alternate interior angles",
+      "example": "If two parallel lines are cut by a transversal, alternate interior angles are equal.",
+      "ipa": "/ˈɔːltərnət ɪnˈtɪəriər ˈæŋɡlz/",
+      "image": "/term-images/grade-7/g7-ch3-04-alternate-interior-angles.png"
+    },
+    {
+      "id": "g7-32",
+      "grade": 7,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 9: Parallel lines and their recognition signs",
+      "vietnamese": "Góc đồng vị",
+      "english": "Corresponding angles",
+      "example": "Corresponding angles occupy the same relative position at each intersection.",
+      "ipa": "/ˌkɒrəˈspɒndɪŋ ˈæŋɡlz/",
+      "image": "/term-images/grade-7/g7-ch3-05-corresponding-angles.png"
+    },
+    {
+      "id": "g7-33",
+      "grade": 7,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 9: Parallel lines and their recognition signs",
+      "vietnamese": "Góc trong cùng phía",
+      "english": "Consecutive interior angles",
+      "example": "Consecutive interior angles created by parallel lines add up to 180 degrees.",
+      "ipa": "/kənˈsekjətɪv ɪnˈtɪəriər ˈæŋɡlz/",
+      "image": "/term-images/grade-7/g7-ch3-06-consecutive-interior-angles.png"
+    },
+    {
+      "id": "g7-34",
+      "grade": 7,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 9: Parallel lines and their recognition signs",
+      "vietnamese": "Đường thẳng song song",
+      "english": "Parallel lines",
+      "example": "Parallel lines lie in the same plane and never intersect.",
+      "ipa": "/ˈpærəlel laɪnz/",
+      "image": "/term-images/grade-7/g7-ch3-07-parallel-lines.png"
+    },
+    {
+      "id": "g7-35",
+      "grade": 7,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 10: Euclid's axiom. Properties of parallel lines",
+      "vietnamese": "Tiên đề Euclid",
+      "english": "Parallel postulate (Euclid's axiom)",
+      "example": "Through a point outside a line, there is exactly one line parallel to the given line.",
+      "ipa": "/ˈpærəlel ˈpɒstjʊlət/",
+      "image": "/term-images/grade-7/g7-ch3-08-parallel-postulate.png"
+    },
+    {
+      "id": "g7-36",
+      "grade": 7,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 11: Theorems and proofs of theorems",
+      "vietnamese": "Định lý",
+      "english": "Theorem",
+      "example": "A theorem is a mathematical statement that has been proven to be true.",
+      "ipa": "/ˈθɪərəm/",
+      "image": "/term-images/grade-7/g7-ch3-09-theorem.png"
+    },
+    {
+      "id": "g7-37",
+      "grade": 7,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 11: Theorems and proofs of theorems",
+      "vietnamese": "Giả thiết",
+      "english": "Hypothesis (Given condition)",
+      "example": "The hypothesis is the starting condition or given information of a theorem.",
+      "ipa": "/haɪˈpɒθəsɪs/",
+      "image": "/term-images/grade-7/g7-ch3-10-hypothesis.png"
+    },
+    {
+      "id": "g7-38",
+      "grade": 7,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 11: Theorems and proofs of theorems",
+      "vietnamese": "Kết luận",
+      "english": "Conclusion",
+      "example": "The conclusion is the statement to be proven in a theorem.",
+      "ipa": "/kənˈkluːʒn/",
+      "image": "/term-images/grade-7/g7-ch3-11-conclusion.png"
+    },
+    {
+      "id": "g7-39",
+      "grade": 7,
+      "chapter": "chapter-3",
+      "lesson": "Lesson 11: Theorems and proofs of theorems",
+      "vietnamese": "Chứng minh định lý",
+      "english": "Proof of a theorem",
+      "example": "A proof uses logical reasoning to show that the conclusion follows from the hypothesis.",
+      "ipa": "/pruːf əv ə ˈθɪərəm/",
+      "image": "/term-images/grade-7/g7-ch3-12-proof-of-a-theorem.png"
+    },
+    {
+      "id": "g7-40",
+      "grade": 7,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 12: Sum of angles in a triangle",
+      "vietnamese": "Tam giác",
+      "english": "Triangle",
+      "example": "A triangle is a polygon with three edges and three vertices.",
+      "ipa": "/ˈtraɪæŋɡl/",
+      "image": "/term-images/grade-7/g7-ch4-01-triangle.png"
+    },
+    {
+      "id": "g7-41",
+      "grade": 7,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 12: Sum of angles in a triangle",
+      "vietnamese": "Tổng các góc trong tam giác",
+      "english": "Sum of angles in a triangle",
+      "example": "The sum of the three interior angles of any triangle is always 180 degrees.",
+      "ipa": "/sʌm əv ˈæŋɡlz/",
+      "image": "/term-images/grade-7/g7-ch4-02-sum-of-angles-in-a-triangle.png"
+    },
+    {
+      "id": "g7-42",
+      "grade": 7,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 12: Sum of angles in a triangle",
+      "vietnamese": "Tam giác vuông",
+      "english": "Right-angled triangle",
+      "example": "A right-angled triangle has one angle equal to 90 degrees.",
+      "ipa": "/raɪt ˈæŋɡld ˈtraɪæŋɡl/",
+      "image": "/term-images/grade-7/g7-ch4-03-right-angled-triangle.png"
+    },
+    {
+      "id": "g7-43",
+      "grade": 7,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 12: Sum of angles in a triangle",
+      "vietnamese": "Góc ngoài của tam giác",
+      "english": "Exterior angle of a triangle",
+      "example": "An exterior angle of a triangle equals the sum of its two remote interior angles.",
+      "ipa": "/ɪkˈstɪəriər ˈæŋɡl/",
+      "image": "/term-images/grade-7/g7-ch4-04-exterior-angle-of-a-triangle.png"
+    },
+    {
+      "id": "g7-44",
+      "grade": 7,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 13: Congruent triangles. First case of triangle congruence",
+      "vietnamese": "Tam giác bằng nhau",
+      "english": "Congruent triangles",
+      "example": "Two triangles are congruent if their corresponding sides and angles are equal.",
+      "ipa": "/kənˈɡruːənt ˈtraɪæŋɡlz/",
+      "image": "/term-images/grade-7/g7-ch4-05-congruent-triangles.png"
+    },
+    {
+      "id": "g7-45",
+      "grade": 7,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 13: Congruent triangles. First case of triangle congruence",
+      "vietnamese": "Trường hợp cạnh - cạnh - cạnh (c-c-c)",
+      "english": "Side-Side-Side (SSS) congruence",
+      "example": "If three sides of one triangle equal three sides of another, the triangles are congruent.",
+      "ipa": "/saɪd saɪd saɪd kənˈɡruːəns/",
+      "image": "/term-images/grade-7/g7-ch4-06-side-side-side-congruence.png"
+    },
+    {
+      "id": "g7-46",
+      "grade": 7,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 14: Second and third cases of triangle congruence",
+      "vietnamese": "Trường hợp cạnh - góc - cạnh (c-g-c)",
+      "english": "Side-Angle-Side (SAS) congruence",
+      "example": "Two triangles are congruent if two sides and the included angle match.",
+      "ipa": "/saɪd ˈæŋɡl saɪd kənˈɡruːəns/",
+      "image": "/term-images/grade-7/g7-ch4-07-side-angle-side-congruence.png"
+    },
+    {
+      "id": "g7-47",
+      "grade": 7,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 14: Second and third cases of triangle congruence",
+      "vietnamese": "Trường hợp góc - cạnh - góc (g-c-g)",
+      "english": "Angle-Side-Angle (ASA) congruence",
+      "example": "Two triangles are congruent if two angles and the included side match.",
+      "ipa": "/ˈæŋɡl saɪd ˈæŋɡl kənˈɡruːəns/",
+      "image": "/term-images/grade-7/g7-ch4-08-angle-side-angle-congruence.png"
+    },
+    {
+      "id": "g7-48",
+      "grade": 7,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 15: Cases of congruence for right triangles",
+      "vietnamese": "Cạnh huyền",
+      "english": "Hypotenuse",
+      "example": "The hypotenuse is the longest side of a right-angled triangle, opposite the right angle.",
+      "ipa": "/haɪˈpɒtənjuːz/",
+      "image": "/term-images/grade-7/g7-ch4-09-hypotenuse.png"
+    },
+    {
+      "id": "g7-49",
+      "grade": 7,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 15: Cases of congruence for right triangles",
+      "vietnamese": "Cạnh góc vuông",
+      "english": "Leg (Cathetus)",
+      "example": "The two shorter sides forming the right angle are called legs.",
+      "ipa": "/leɡ/",
+      "image": "/term-images/grade-7/g7-ch4-10-leg.png"
+    },
+    {
+      "id": "g7-50",
+      "grade": 7,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 15: Cases of congruence for right triangles",
+      "vietnamese": "Cạnh huyền - cạnh góc vuông",
+      "english": "Hypotenuse-Leg (HL) theorem",
+      "example": "Right triangles are congruent if their hypotenuses and one pair of legs are equal.",
+      "ipa": "/haɪˈpɒtənjuːz leɡ ˈθɪərəm/",
+      "image": "/term-images/grade-7/g7-ch4-11-hypotenuse-leg-theorem.png"
+    },
+    {
+      "id": "g7-51",
+      "grade": 7,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 16: Isosceles triangles. Perpendicular bisectors of line segments",
+      "vietnamese": "Tam giác cân",
+      "english": "Isosceles triangle",
+      "example": "An isosceles triangle has two sides of equal length.",
+      "ipa": "/aɪˈsɒsəliːz ˈtraɪæŋɡl/",
+      "image": "/term-images/grade-7/g7-ch4-12-isosceles-triangle.png"
+    },
+    {
+      "id": "g7-52",
+      "grade": 7,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 16: Isosceles triangles. Perpendicular bisectors of line segments",
+      "vietnamese": "Tam giác đều",
+      "english": "Equilateral triangle",
+      "example": "An equilateral triangle has all three sides equal and three 60-degree angles.",
+      "ipa": "/ˌiːkwɪˈlætərəl ˈtraɪæŋɡl/",
+      "image": "/term-images/grade-7/g7-ch4-13-equilateral-triangle.png"
+    },
+    {
+      "id": "g7-53",
+      "grade": 7,
+      "chapter": "chapter-4",
+      "lesson": "Lesson 16: Isosceles triangles. Perpendicular bisectors of line segments",
+      "vietnamese": "Đường trung trực của đoạn thẳng",
+      "english": "Perpendicular bisector",
+      "example": "A line perpendicular to a segment at its midpoint is its perpendicular bisector.",
+      "ipa": "/ˌpɜːrpənˈdɪkjələr baɪˈsektər/",
+      "image": "/term-images/grade-7/g7-ch4-14-perpendicular-bisector.png"
+    },
+    {
+      "id": "g7-54",
+      "grade": 7,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 17: Data collection and classification",
+      "vietnamese": "Dữ liệu",
+      "english": "Data",
+      "example": "Information gathered through observation, measurement, or survey is called data.",
+      "ipa": "/ˈdeɪtə/",
+      "image": "/term-images/grade-7/g7-ch5-01-data.png"
+    },
+    {
+      "id": "g7-55",
+      "grade": 7,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 17: Data collection and classification",
+      "vietnamese": "Dữ liệu định tính",
+      "english": "Qualitative data (Categorical data)",
+      "example": "Non-numerical data representing qualities or classifications, such as colors or names.",
+      "ipa": "/ˈkwɒlɪtətɪv ˈdeɪtə/",
+      "image": "/term-images/grade-7/g7-ch5-02-qualitative-data.png"
+    },
+    {
+      "id": "g7-56",
+      "grade": 7,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 17: Data collection and classification",
+      "vietnamese": "Dữ liệu định lượng",
+      "english": "Quantitative data (Numerical data)",
+      "example": "Data represented by numbers, such as heights, scores, or ages.",
+      "ipa": "/ˈkwɒntɪtətɪv ˈdeɪtə/",
+      "image": "/term-images/grade-7/g7-ch5-03-quantitative-data.png"
+    },
+    {
+      "id": "g7-57",
+      "grade": 7,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 18: Pie charts",
+      "vietnamese": "Biểu đồ hình quạt tròn",
+      "english": "Pie chart (Circle graph)",
+      "example": "A pie chart represents proportional data divided into circular sectors.",
+      "ipa": "/paɪ tʃɑːrt/",
+      "image": "/term-images/grade-7/g7-ch5-04-pie-chart.png"
+    },
+    {
+      "id": "g7-58",
+      "grade": 7,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 18: Pie charts",
+      "vietnamese": "Hình quạt tròn",
+      "english": "Circular sector",
+      "example": "Each sector in a pie chart represents a category as a fraction of the total.",
+      "ipa": "/ˈsɜːrkjələr ˈsektər/",
+      "image": "/term-images/grade-7/g7-ch5-05-circular-sector.png"
+    },
+    {
+      "id": "g7-59",
+      "grade": 7,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 19: Line graphs",
+      "vietnamese": "Biểu đồ đoạn thẳng",
+      "english": "Line graph",
+      "example": "A line graph displays data points connected by line segments to show trends over time.",
+      "ipa": "/laɪn ɡræf/",
+      "image": "/term-images/grade-7/g7-ch5-06-line-graph.png"
+    },
+    {
+      "id": "g7-60",
+      "grade": 7,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 19: Line graphs",
+      "vietnamese": "Trục nằm ngang",
+      "english": "Horizontal axis (x-axis)",
+      "example": "Time or ordered categories are usually plotted along the horizontal axis.",
+      "ipa": "/ˌhɒrɪˈzɒntl ˈæksɪs/",
+      "image": "/term-images/grade-7/g7-ch5-07-horizontal-axis.png"
+    },
+    {
+      "id": "g7-61",
+      "grade": 7,
+      "chapter": "chapter-5",
+      "lesson": "Lesson 19: Line graphs",
+      "vietnamese": "Trục thẳng đứng",
+      "english": "Vertical axis (y-axis)",
+      "example": "Numerical measurements or frequencies are plotted along the vertical axis.",
+      "ipa": "/ˈvɜːrtɪkl ˈæksɪs/",
+      "image": "/term-images/grade-7/g7-ch5-08-vertical-axis.png"
+    },
+    {
+      "id": "g7-62",
+      "grade": 7,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 20: Proportions",
+      "vietnamese": "Tỉ lệ thức",
+      "english": "Proportion",
+      "example": "A proportion is an equality between two ratios, written as a/b = c/d.",
+      "ipa": "/prəˈpɔːrʃn/",
+      "image": "/term-images/grade-7/g7-ch6-01-proportion.png"
+    },
+    {
+      "id": "g7-63",
+      "grade": 7,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 20: Proportions",
+      "vietnamese": "Ngoại tỉ",
+      "english": "Extremes",
+      "example": "In the proportion a/b = c/d, terms a and d are called the extremes.",
+      "ipa": "/ɪkˈstriːmz/",
+      "image": "/term-images/grade-7/g7-ch6-02-extremes.png"
+    },
+    {
+      "id": "g7-64",
+      "grade": 7,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 20: Proportions",
+      "vietnamese": "Trung tỉ",
+      "english": "Means",
+      "example": "In the proportion a/b = c/d, terms b and c are called the means.",
+      "ipa": "/miːnz/",
+      "image": "/term-images/grade-7/g7-ch6-03-means.png"
+    },
+    {
+      "id": "g7-65",
+      "grade": 7,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 21: Properties of a series of equal ratios",
+      "vietnamese": "Dãy tỉ số bằng nhau",
+      "english": "Chain of equal ratios",
+      "example": "From a/b = c/d = e/f, we have (a+c+e)/(b+d+f) = a/b.",
+      "ipa": "/tʃeɪn əv ˈiːkwəl ˈreɪʃiəʊz/",
+      "image": "/term-images/grade-7/g7-ch6-04-chain-of-equal-ratios.png"
+    },
+    {
+      "id": "g7-66",
+      "grade": 7,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 22: Directly proportional quantities",
+      "vietnamese": "Đại lượng tỉ lệ thuận",
+      "english": "Directly proportional quantities",
+      "example": "Two variables y and x are directly proportional if y = kx for a non-zero constant k.",
+      "ipa": "/dəˈrektli prəˈpɔːrʃənl ˈkwɒntətiz/",
+      "image": "/term-images/grade-7/g7-ch6-05-directly-proportional-quantities.png"
+    },
+    {
+      "id": "g7-67",
+      "grade": 7,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 22: Directly proportional quantities",
+      "vietnamese": "Hệ số tỉ lệ",
+      "english": "Constant of proportionality",
+      "example": "In y = kx, k is called the constant of proportionality.",
+      "ipa": "/ˈkɒnstənt əv prəˌpɔːrʃəˈnæləti/",
+      "image": "/term-images/grade-7/g7-ch6-06-constant-of-proportionality.png"
+    },
+    {
+      "id": "g7-68",
+      "grade": 7,
+      "chapter": "chapter-6",
+      "lesson": "Lesson 23: Inversely proportional quantities",
+      "vietnamese": "Đại lượng tỉ lệ nghịch",
+      "english": "Inversely proportional quantities",
+      "example": "Two variables y and x are inversely proportional if y = a/x or x·y = a.",
+      "ipa": "/ˌɪnˈvɜːrsli prəˈpɔːrʃənl ˈkwɒntətiz/",
+      "image": "/term-images/grade-7/g7-ch6-07-inversely-proportional-quantities.png"
+    },
+    {
+      "id": "g7-69",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 24: Algebraic expressions",
+      "vietnamese": "Biểu thức đại số",
+      "english": "Algebraic expression",
+      "example": "An expression composed of numbers, variables, and operational signs.",
+      "ipa": "/ˌældʒɪˈbreɪɪk ɪkˈspreʃn/",
+      "image": "/term-images/grade-7/g7-ch7-01-algebraic-expression.png"
+    },
+    {
+      "id": "g7-70",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 24: Algebraic expressions",
+      "vietnamese": "Biến số (Biến)",
+      "english": "Variable",
+      "example": "A symbol, usually a letter like x or y, used to represent an unknown number.",
+      "ipa": "/ˈveəriəbl/",
+      "image": "/term-images/grade-7/g7-ch7-02-variable.png"
+    },
+    {
+      "id": "g7-71",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 24: Algebraic expressions",
+      "vietnamese": "Hằng số",
+      "english": "Constant",
+      "example": "A fixed numerical value that does not change.",
+      "ipa": "/ˈkɒnstənt/",
+      "image": "/term-images/grade-7/g7-ch7-03-constant.png"
+    },
+    {
+      "id": "g7-72",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 24: Algebraic expressions",
+      "vietnamese": "Giá trị của biểu thức đại số",
+      "english": "Value of an algebraic expression",
+      "example": "Substitute specific values for variables to calculate the result.",
+      "ipa": "/ˈvæljuː əv ən ˌældʒɪˈbreɪɪk ɪkˈspreʃn/",
+      "image": "/term-images/grade-7/g7-ch7-04-value-of-an-algebraic-expression.png"
+    },
+    {
+      "id": "g7-73",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 25: One-variable polynomials",
+      "vietnamese": "Đơn thức một biến",
+      "english": "Monomial in one variable",
+      "example": "An algebraic expression consisting of a product of a number and a power of one variable, like 3x^2.",
+      "ipa": "/məˈnəʊmiəl ɪn wʌn ˈveəriəbl/",
+      "image": "/term-images/grade-7/g7-ch7-05-monomial-in-one-variable.png"
+    },
+    {
+      "id": "g7-74",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 25: One-variable polynomials",
+      "vietnamese": "Đa thức một biến",
+      "english": "Polynomial in one variable",
+      "example": "A sum of monomials in the same variable, written as P(x).",
+      "ipa": "/ˌpɒlɪˈnəʊmiəl ɪn wʌn ˈveəriəbl/",
+      "image": "/term-images/grade-7/g7-ch7-06-polynomial-in-one-variable.png"
+    },
+    {
+      "id": "g7-75",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 25: One-variable polynomials",
+      "vietnamese": "Bậc của đa thức một biến",
+      "english": "Degree of a polynomial",
+      "example": "The highest exponent of the variable in a non-zero polynomial.",
+      "ipa": "/dɪˈɡriː əv ə ˌpɒlɪˈnəʊmiəl/",
+      "image": "/term-images/grade-7/g7-ch7-07-degree-of-a-polynomial.png"
+    },
+    {
+      "id": "g7-76",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 25: One-variable polynomials",
+      "vietnamese": "Hệ số cao nhất",
+      "english": "Leading coefficient",
+      "example": "The coefficient of the term with the highest degree in a polynomial.",
+      "ipa": "/ˈliːdɪŋ ˌkəʊɪˈfɪʃnt/",
+      "image": "/term-images/grade-7/g7-ch7-08-leading-coefficient.png"
+    },
+    {
+      "id": "g7-77",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 25: One-variable polynomials",
+      "vietnamese": "Hệ số tự do",
+      "english": "Constant term",
+      "example": "The term in a polynomial that contains no variable.",
+      "ipa": "/ˈkɒnstənt tɜːrm/",
+      "image": "/term-images/grade-7/g7-ch7-09-constant-term.png"
+    },
+    {
+      "id": "g7-78",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 25: One-variable polynomials",
+      "vietnamese": "Nghiệm của đa thức một biến",
+      "english": "Root (Zero) of a polynomial",
+      "example": "A number x = a is a root of P(x) if P(a) = 0.",
+      "ipa": "/ruːt əv ə ˌpɒlɪˈnəʊmiəl/",
+      "image": "/term-images/grade-7/g7-ch7-10-root-of-a-polynomial.png"
+    },
+    {
+      "id": "g7-79",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 26: Addition and subtraction of one-variable polynomials",
+      "vietnamese": "Phép cộng đa thức",
+      "english": "Addition of polynomials",
+      "example": "Combine like terms from two polynomials to find their sum.",
+      "ipa": "/əˈdɪʃn əv ˌpɒlɪˈnəʊmiəlz/",
+      "image": "/term-images/grade-7/g7-ch7-11-addition-of-polynomials.png"
+    },
+    {
+      "id": "g7-80",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 26: Addition and subtraction of one-variable polynomials",
+      "vietnamese": "Phép trừ đa thức",
+      "english": "Subtraction of polynomials",
+      "example": "Add the opposite polynomial to compute the difference.",
+      "ipa": "/səbˈtrækʃn əv ˌpɒlɪˈnəʊmiəlz/",
+      "image": "/term-images/grade-7/g7-ch7-12-subtraction-of-polynomials.png"
+    },
+    {
+      "id": "g7-81",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 26: Addition and subtraction of one-variable polynomials",
+      "vietnamese": "Hạng tử đồng dạng",
+      "english": "Like terms",
+      "example": "Terms that have the exact same variable with the same exponent.",
+      "ipa": "/laɪk tɜːrmz/",
+      "image": "/term-images/grade-7/g7-ch7-13-like-terms.png"
+    },
+    {
+      "id": "g7-82",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 27: Multiplication of one-variable polynomials",
+      "vietnamese": "Nhân đơn thức với đa thức",
+      "english": "Multiplying a monomial by a polynomial",
+      "example": "Multiply the monomial by each term of the polynomial using the distributive property.",
+      "ipa": "/ˈmʌltɪplaɪɪŋ ə məˈnəʊmiəl baɪ ə ˌpɒlɪˈnəʊmiəl/",
+      "image": "/term-images/grade-7/g7-ch7-14-multiplying-a-monomial-by-a-polynomial.png"
+    },
+    {
+      "id": "g7-83",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 27: Multiplication of one-variable polynomials",
+      "vietnamese": "Nhân đa thức với đa thức",
+      "english": "Multiplying two polynomials",
+      "example": "Multiply every term of the first polynomial by every term of the second polynomial.",
+      "ipa": "/ˈmʌltɪplaɪɪŋ tuː ˌpɒlɪˈnəʊmiəlz/",
+      "image": "/term-images/grade-7/g7-ch7-15-multiplying-two-polynomials.png"
+    },
+    {
+      "id": "g7-84",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 28: Division of one-variable polynomials",
+      "vietnamese": "Phép chia hết",
+      "english": "Exact division (Division without remainder)",
+      "example": "A polynomial A is divisible by B if there exists a polynomial Q such that A = B · Q.",
+      "ipa": "/ɪɡˈzækt dɪˈvɪʒn/",
+      "image": "/term-images/grade-7/g7-ch7-16-exact-division.png"
+    },
+    {
+      "id": "g7-85",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 28: Division of one-variable polynomials",
+      "vietnamese": "Phép chia có dư",
+      "english": "Division with remainder",
+      "example": "For polynomials A and B (B ≠ 0), A = B · Q + R where degree of R < degree of B.",
+      "ipa": "/dɪˈvɪʒn wɪð rɪˈmeɪndər/",
+      "image": "/term-images/grade-7/g7-ch7-17-division-with-remainder.png"
+    },
+    {
+      "id": "g7-86",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 28: Division of one-variable polynomials",
+      "vietnamese": "Đa thức bị chia",
+      "english": "Dividend",
+      "example": "The polynomial being divided in a division problem.",
+      "ipa": "/ˈdɪvɪdend/",
+      "image": "/term-images/grade-7/g7-ch7-18-dividend.png"
+    },
+    {
+      "id": "g7-87",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 28: Division of one-variable polynomials",
+      "vietnamese": "Đa thức chia",
+      "english": "Divisor",
+      "example": "The polynomial by which another polynomial is divided.",
+      "ipa": "/dɪˈvaɪzər/",
+      "image": "/term-images/grade-7/g7-ch7-19-divisor.png"
+    },
+    {
+      "id": "g7-88",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 28: Division of one-variable polynomials",
+      "vietnamese": "Thương",
+      "english": "Quotient",
+      "example": "The result obtained from dividing one polynomial by another.",
+      "ipa": "/ˈkwoʊʃnt/",
+      "image": "/term-images/grade-7/g7-ch7-20-quotient.png"
+    },
+    {
+      "id": "g7-89",
+      "grade": 7,
+      "chapter": "chapter-7",
+      "lesson": "Lesson 28: Division of one-variable polynomials",
+      "vietnamese": "Dư",
+      "english": "Remainder",
+      "example": "The amount left over after performing polynomial division.",
+      "ipa": "/rɪˈmeɪndər/",
+      "image": "/term-images/grade-7/g7-ch7-21-remainder.png"
+    },
+    {
+      "id": "g7-90",
+      "grade": 7,
+      "chapter": "chapter-8",
+      "lesson": "Lesson 29: Introduction to events",
+      "vietnamese": "Biến cố",
+      "english": "Event",
+      "example": "A possible outcome or a set of outcomes in a random experiment.",
+      "ipa": "/ɪˈvent/",
+      "image": "/term-images/grade-7/g7-ch8-01-event.png"
+    },
+    {
+      "id": "g7-91",
+      "grade": 7,
+      "chapter": "chapter-8",
+      "lesson": "Lesson 29: Introduction to events",
+      "vietnamese": "Biến cố chắc chắn",
+      "english": "Certain event",
+      "example": "An event that is guaranteed to happen in every trial.",
+      "ipa": "/ˈsɜːrtn ɪˈvent/",
+      "image": "/term-images/grade-7/g7-ch8-02-certain-event.png"
+    },
+    {
+      "id": "g7-92",
+      "grade": 7,
+      "chapter": "chapter-8",
+      "lesson": "Lesson 29: Introduction to events",
+      "vietnamese": "Biến cố không thể",
+      "english": "Impossible event",
+      "example": "An event that cannot possibly happen in any trial.",
+      "ipa": "/ɪmˈpɒsəbl ɪˈvent/",
+      "image": "/term-images/grade-7/g7-ch8-03-impossible-event.png"
+    },
+    {
+      "id": "g7-93",
+      "grade": 7,
+      "chapter": "chapter-8",
+      "lesson": "Lesson 29: Introduction to events",
+      "vietnamese": "Biến cố ngẫu nhiên",
+      "english": "Random event",
+      "example": "An event whose occurrence cannot be determined with certainty beforehand.",
+      "ipa": "/ˈrændəm ɪˈvent/",
+      "image": "/term-images/grade-7/g7-ch8-04-random-event.png"
+    },
+    {
+      "id": "g7-94",
+      "grade": 7,
+      "chapter": "chapter-8",
+      "lesson": "Lesson 30: Introduction to event probabilities",
+      "vietnamese": "Xác suất",
+      "english": "Probability",
+      "example": "A numerical measure between 0 and 1 representing the likelihood of an event.",
+      "ipa": "/ˌprɒbəˈbɪləti/",
+      "image": "/term-images/grade-7/g7-ch8-05-probability.png"
+    },
+    {
+      "id": "g7-95",
+      "grade": 7,
+      "chapter": "chapter-8",
+      "lesson": "Lesson 30: Introduction to event probabilities",
+      "vietnamese": "Biến cố đồng khả năng",
+      "english": "Equally likely events",
+      "example": "Events that have the exact same chance of occurring in an experiment.",
+      "ipa": "/ˈiːkwəli ˈlaɪkli ɪˈvents/",
+      "image": "/term-images/grade-7/g7-ch8-06-equally-likely-events.png"
+    },
+    {
+      "id": "g7-96",
+      "grade": 7,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 31: Relationship between angles and opposite sides in a triangle",
+      "vietnamese": "Cạnh đối diện",
+      "english": "Opposite side",
+      "example": "In a triangle, the side directly facing a given vertex or angle.",
+      "ipa": "/ˈɒpəzɪt saɪd/",
+      "image": "/term-images/grade-7/g7-ch9-01-opposite-side.png"
+    },
+    {
+      "id": "g7-97",
+      "grade": 7,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 31: Relationship between angles and opposite sides in a triangle",
+      "vietnamese": "Góc đối diện",
+      "english": "Opposite angle",
+      "example": "The angle directly facing a given side in a triangle.",
+      "ipa": "/ˈɒpəzɪt ˈæŋɡl/",
+      "image": "/term-images/grade-7/g7-ch9-02-opposite-angle.png"
+    },
+    {
+      "id": "g7-98",
+      "grade": 7,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 32: Relationship between perpendicular lines and oblique lines",
+      "vietnamese": "Đường vuông góc",
+      "english": "Perpendicular segment",
+      "example": "A line segment drawn from a point perpendicular to a given line.",
+      "ipa": "/ˌpɜːrpənˈdɪkjələr ˈseɡ.mənt/",
+      "image": "/term-images/grade-7/g7-ch9-03-perpendicular-segment.png"
+    },
+    {
+      "id": "g7-99",
+      "grade": 7,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 32: Relationship between perpendicular lines and oblique lines",
+      "vietnamese": "Đường xiên",
+      "english": "Oblique segment",
+      "example": "A non-perpendicular line segment connecting an external point to a given line.",
+      "ipa": "/əˈbliːk ˈseɡ.mənt/",
+      "image": "/term-images/grade-7/g7-ch9-04-oblique-segment.png"
+    },
+    {
+      "id": "g7-100",
+      "grade": 7,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 32: Relationship between perpendicular lines and oblique lines",
+      "vietnamese": "Hình chiếu",
+      "english": "Projection",
+      "example": "The point or segment on a line formed by dropping a perpendicular from a point.",
+      "ipa": "/prəˈdʒekʃn/",
+      "image": "/term-images/grade-7/g7-ch9-05-projection.png"
+    },
+    {
+      "id": "g7-101",
+      "grade": 7,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 33: Relationship between the three sides of a triangle",
+      "vietnamese": "Bất đẳng thức tam giác",
+      "english": "Triangle inequality",
+      "example": "The sum of the lengths of any two sides of a triangle is strictly greater than the third side.",
+      "ipa": "/ˈtraɪæŋɡl ˌɪnɪˈkwɒləti/",
+      "image": "/term-images/grade-7/g7-ch9-06-triangle-inequality.png"
+    },
+    {
+      "id": "g7-102",
+      "grade": 7,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 34: Concurrency of the three medians and three angle bisectors in a triangle",
+      "vietnamese": "Đồng quy",
+      "english": "Concurrent",
+      "example": "Meeting or intersecting at the same single point.",
+      "ipa": "/kənˈkʌrənt/",
+      "image": "/term-images/grade-7/g7-ch9-07-concurrent.png"
+    },
+    {
+      "id": "g7-103",
+      "grade": 7,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 34: Concurrency of the three medians and three angle bisectors in a triangle",
+      "vietnamese": "Đường trung tuyến",
+      "english": "Median of a triangle",
+      "example": "A line segment joining a vertex of a triangle to the midpoint of the opposite side.",
+      "ipa": "/ˈmiːdiən əv ə ˈtraɪæŋɡl/",
+      "image": "/term-images/grade-7/g7-ch9-08-median-of-a-triangle.png"
+    },
+    {
+      "id": "g7-104",
+      "grade": 7,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 34: Concurrency of the three medians and three angle bisectors in a triangle",
+      "vietnamese": "Trọng tâm",
+      "english": "Centroid",
+      "example": "The single point where the three medians of a triangle intersect.",
+      "ipa": "/ˈsentrɔɪd/",
+      "image": "/term-images/grade-7/g7-ch9-09-centroid.png"
+    },
+    {
+      "id": "g7-105",
+      "grade": 7,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 34: Concurrency of the three medians and three angle bisectors in a triangle",
+      "vietnamese": "Tâm đường tròn nội tiếp",
+      "english": "Incenter",
+      "example": "The intersection point of the three angle bisectors, which is the center of the inscribed circle.",
+      "ipa": "/ˈɪnsentər/",
+      "image": "/term-images/grade-7/g7-ch9-10-incenter.png"
+    },
+    {
+      "id": "g7-106",
+      "grade": 7,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 35: Concurrency of the three perpendicular bisectors and three altitudes in a triangle",
+      "vietnamese": "Đường trung trực",
+      "english": "Perpendicular bisector",
+      "example": "A line that is perpendicular to a segment at its midpoint.",
+      "ipa": "/ˌpɜːpənˈdɪkjʊlə ˈbaɪsektə/",
+      "image": "/term-images/grade-7/g7-ch9-11-perpendicular-bisector.png"
+    },
+    {
+      "id": "g7-107",
+      "grade": 7,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 35: Concurrency of the three perpendicular bisectors and three altitudes in a triangle",
+      "vietnamese": "Đường cao",
+      "english": "Altitude (Height)",
+      "example": "A perpendicular line segment drawn from a vertex to the line containing the opposite side.",
+      "ipa": "/ˈæltɪtjuːd/",
+      "image": "/term-images/grade-7/g7-ch9-12-altitude.png"
+    },
+    {
+      "id": "g7-108",
+      "grade": 7,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 35: Concurrency of the three perpendicular bisectors and three altitudes in a triangle",
+      "vietnamese": "Trực tâm",
+      "english": "Orthocenter",
+      "example": "The common intersection point of the three altitudes of a triangle.",
+      "ipa": "/ˈɔːrθəʊsentər/",
+      "image": "/term-images/grade-7/g7-ch9-13-orthocenter.png"
+    },
+    {
+      "id": "g7-109",
+      "grade": 7,
+      "chapter": "chapter-9",
+      "lesson": "Lesson 35: Concurrency of the three perpendicular bisectors and three altitudes in a triangle",
+      "vietnamese": "Tâm đường tròn ngoại tiếp",
+      "english": "Circumcenter",
+      "example": "The point of intersection of the three perpendicular bisectors, which is the center of the circumscribed circle.",
+      "ipa": "/ˈsɜːrkəmsentər/",
+      "image": "/term-images/grade-7/g7-ch9-14-circumcenter.png"
+    },
+    {
+      "id": "g7-110",
+      "grade": 7,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 36: Cuboid and Cube",
+      "vietnamese": "Hình hộp chữ nhật",
+      "english": "Cuboid",
+      "example": "A 3D solid figure bounded by six rectangular faces.",
+      "ipa": "/ˈkjuː.bɔɪd/",
+      "image": "/term-images/grade-7/g7-ch10-01-cuboid.png"
+    },
+    {
+      "id": "g7-111",
+      "grade": 7,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 36: Cuboid and Cube",
+      "vietnamese": "Hình lập phương",
+      "english": "Cube",
+      "example": "A 3D solid object bounded by six square faces of equal size.",
+      "ipa": "/kjuːb/",
+      "image": "/term-images/grade-7/g7-ch10-02-cube.png"
+    },
+    {
+      "id": "g7-112",
+      "grade": 7,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 36: Cuboid and Cube",
+      "vietnamese": "Diện tích xung quanh",
+      "english": "Lateral area",
+      "example": "The total area of all the side faces of a 3D solid figure.",
+      "ipa": "/ˈlætərəl ˈeəriə/",
+      "image": "/term-images/grade-7/g7-ch10-03-lateral-area.png"
+    },
+    {
+      "id": "g7-113",
+      "grade": 7,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 36: Cuboid and Cube",
+      "vietnamese": "Thể tích",
+      "english": "Volume",
+      "example": "The measure of the amount of three-dimensional space enclosed by a solid shape.",
+      "ipa": "/ˈvɒljuːm/",
+      "image": "/term-images/grade-7/g7-ch10-04-volume.png"
+    },
+    {
+      "id": "g7-114",
+      "grade": 7,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 37: Right triangular prisms and right quadrangular prisms",
+      "vietnamese": "Hình lăng trụ đứng tam giác",
+      "english": "Right triangular prism",
+      "example": "A 3D figure with two congruent triangular bases and three rectangular side faces.",
+      "ipa": "/raɪt traɪˈæŋɡjʊlər ˈprɪzəm/",
+      "image": "/term-images/grade-7/g7-ch10-05-right-triangular-prism.png"
+    },
+    {
+      "id": "g7-115",
+      "grade": 7,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 37: Right triangular prisms and right quadrangular prisms",
+      "vietnamese": "Hình lăng trụ đứng tứ giác",
+      "english": "Right quadrilateral prism",
+      "example": "A 3D figure with two congruent quadrilateral bases and four rectangular side faces.",
+      "ipa": "/raɪt ˌkwɒdrɪˈlætərəl ˈprɪzəm/",
+      "image": "/term-images/grade-7/g7-ch10-06-right-quadrilateral-prism.png"
+    },
+    {
+      "id": "g7-116",
+      "grade": 7,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 37: Right triangular prisms and right quadrangular prisms",
+      "vietnamese": "Mặt đáy",
+      "english": "Base",
+      "example": "One of the congruent parallel faces of a prism.",
+      "ipa": "/beɪs/",
+      "image": "/term-images/grade-7/g7-ch10-07-base.png"
+    },
+    {
+      "id": "g7-117",
+      "grade": 7,
+      "chapter": "chapter-10",
+      "lesson": "Lesson 37: Right triangular prisms and right quadrangular prisms",
+      "vietnamese": "Mặt bên",
+      "english": "Lateral face",
+      "example": "A face that connects the two bases of a 3D solid figure.",
+      "ipa": "/ˈlætərəl feɪs/",
+      "image": "/term-images/grade-7/g7-ch10-08-lateral-face.png"
+    }
+  ]
+}

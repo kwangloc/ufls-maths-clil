@@ -1,0 +1,657 @@
+[
+  {
+    "lessonNumber": 1,
+    "chapterId": "chapter-1",
+    "title": "Lesson 1: Set of rational numbers",
+    "wordBank": [
+      "Rational number",
+      "Number line",
+      "Equal rational numbers",
+      "Opposite number"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________ is a number that can be written in the form of a fraction a/b, where a and b are integers and b ≠ 0.",
+        "answers": [
+          "Rational number"
+        ]
+      },
+      {
+        "text": "Every rational number can be represented by a point on a _____________.",
+        "answers": [
+          "Number line"
+        ]
+      },
+      {
+        "text": "On the _____________, if a < b, then point a lies to the left of (before) point b.",
+        "answers": [
+          "Number line"
+        ]
+      },
+      {
+        "text": "Two rational numbers a and b can always be compared by writing them as fractions; if they represent the exact same value, they are _____________.",
+        "answers": [
+          "Equal rational numbers"
+        ]
+      },
+      {
+        "text": "A positive rational number is greater than 0, while its _____________ (such as -a for a > 0) is a negative rational number less than 0.",
+        "answers": [
+          "Opposite number"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 2,
+    "chapterId": "chapter-1",
+    "title": "Lesson 2: Addition, subtraction, multiplication, and division of rational numbers",
+    "wordBank": [
+      "Addition of rational numbers",
+      "Subtraction of rational numbers",
+      "Multiplication of rational numbers",
+      "Division of rational numbers",
+      "Reciprocal"
+    ],
+    "exercises": [
+      {
+        "text": "To perform the _____________ or _____________, we write them as fractions and apply the rules for adding or subtracting fractions.",
+        "answers": [
+          "Addition of rational numbers",
+          "Subtraction of rational numbers"
+        ]
+      },
+      {
+        "text": "When performing _____________, we write the two rational numbers as fractions and multiply their numerators and denominators.",
+        "answers": [
+          "Multiplication of rational numbers"
+        ]
+      },
+      {
+        "text": "To carry out _____________ by a non-zero rational number, we multiply the first fraction by the _____________ of the divisor.",
+        "answers": [
+          "Division of rational numbers",
+          "Reciprocal"
+        ]
+      },
+      {
+        "text": "If two rational numbers are given as decimals, we can directly apply the decimal rules for _____________ and multiplication.",
+        "answers": [
+          "Addition of rational numbers"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 3,
+    "chapterId": "chapter-1",
+    "title": "Lesson 3: Powers with natural exponents of a rational number",
+    "wordBank": [
+      "Power",
+      "Base",
+      "Exponent",
+      "Product of powers with the same base",
+      "Quotient of powers with the same base",
+      "Power of a power"
+    ],
+    "exercises": [
+      {
+        "text": "The nth _____________ of a rational number x, denoted as x^n, is the product of n factors of x (where n is a natural number greater than 1).",
+        "answers": [
+          "Power"
+        ]
+      },
+      {
+        "text": "In the expression x^n, x is called the _____________ and n is called the _____________.",
+        "answers": [
+          "Base",
+          "Exponent"
+        ]
+      },
+      {
+        "text": "To find the _____________, we keep the common base and add the two exponents: x^m · x^n = x^(m+n).",
+        "answers": [
+          "Product of powers with the same base"
+        ]
+      },
+      {
+        "text": "To find the _____________ (with a non-zero base), we keep the base and subtract the exponent of the divisor from the dividend: x^m : x^n = x^(m-n).",
+        "answers": [
+          "Quotient of powers with the same base"
+        ]
+      },
+      {
+        "text": "When calculating the _____________, we keep the base and multiply the two exponents together: (x^m)^n = x^(m·n).",
+        "answers": [
+          "Power of a power"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 4,
+    "chapterId": "chapter-1",
+    "title": "Lesson 4: Order of operations. Transposition rule",
+    "wordBank": [
+      "Brackets",
+      "Transposition rule"
+    ],
+    "exercises": [
+      {
+        "text": "For expressions without _____________, we follow the order of operations: Powers first, then Multiplication and Division, and finally Addition and Subtraction.",
+        "answers": [
+          "Brackets"
+        ]
+      },
+      {
+        "text": "For expressions containing _____________, we evaluate the operations inside them first before performing operations outside.",
+        "answers": [
+          "Brackets"
+        ]
+      },
+      {
+        "text": "According to the _____________, when moving a term from one side of an equation to the other, we must change its sign (+ becomes - and - becomes +).",
+        "answers": [
+          "Transposition rule"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 5,
+    "chapterId": "chapter-2",
+    "title": "Lesson 5: Introduction to repeating infinite decimals",
+    "wordBank": [
+      "Terminating decimal",
+      "Repeating decimal",
+      "Period"
+    ],
+    "exercises": [
+      {
+        "text": "Every rational number can be written either as a _____________ or as a _____________.",
+        "answers": [
+          "Terminating decimal",
+          "Repeating decimal"
+        ]
+      },
+      {
+        "text": "An irreducible fraction with a positive denominator whose prime factors are only 2 and 5 can be written as a _____________.",
+        "answers": [
+          "Terminating decimal"
+        ]
+      },
+      {
+        "text": "An irreducible fraction with a positive denominator that has prime factors other than 2 and 5 is written as a _____________, where the repeating block of digits is called the _____________.",
+        "answers": [
+          "Repeating decimal",
+          "Period"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 6,
+    "chapterId": "chapter-2",
+    "title": "Lesson 6: Irrational numbers. Arithmetic square roots",
+    "wordBank": [
+      "Irrational number",
+      "Arithmetic square root",
+      "Radical sign"
+    ],
+    "exercises": [
+      {
+        "text": "An _____________ is a non-terminating, non-repeating infinite decimal.",
+        "answers": [
+          "Irrational number"
+        ]
+      },
+      {
+        "text": "The _____________ of a non-negative number a, denoted by √a using the _____________, is the non-negative number x satisfying x² = a.",
+        "answers": [
+          "Arithmetic square root",
+          "Radical sign"
+        ]
+      },
+      {
+        "text": "If a square has an area equal to a, then the length of its side is equal to the _____________ of a (√a).",
+        "answers": [
+          "Arithmetic square root"
+        ]
+      },
+      {
+        "text": "If a is a non-square natural number, then √a is an _____________.",
+        "answers": [
+          "Irrational number"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 7,
+    "chapterId": "chapter-2",
+    "title": "Lesson 7: Set of real numbers",
+    "wordBank": [
+      "Real number",
+      "Absolute value",
+      "Rounding numbers",
+      "Precision"
+    ],
+    "exercises": [
+      {
+        "text": "Rational numbers and irrational numbers are collectively called _____________, and the set of these numbers is denoted by ℝ.",
+        "answers": [
+          "Real number"
+        ]
+      },
+      {
+        "text": "For every _____________, we can calculate its _____________ |a|, which equals the distance from point a to the origin 0 on the number line.",
+        "answers": [
+          "Real number",
+          "Absolute value"
+        ]
+      },
+      {
+        "text": "When _____________, the result has a _____________ equal to half of the unit of the place value being rounded to (for example, 0.005 when rounding to the hundredths place).",
+        "answers": [
+          "Rounding numbers",
+          "Precision"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 8,
+    "chapterId": "chapter-3",
+    "title": "Lesson 8: Special positions of angles. Angle bisectors",
+    "wordBank": [
+      "Supplementary adjacent angles",
+      "Vertically opposite angles",
+      "Angle bisector"
+    ],
+    "exercises": [
+      {
+        "text": "Two angles that share a common side and whose other two sides are opposite rays are called _____________, and the sum of their measures is 180°.",
+        "answers": [
+          "Supplementary adjacent angles"
+        ]
+      },
+      {
+        "text": "_____________ are two angles where each side of one angle is the opposite ray of a side of the other angle, and they are always equal.",
+        "answers": [
+          "Vertically opposite angles"
+        ]
+      },
+      {
+        "text": "A ray that lies between the two sides of an angle and forms two equal angles with those sides is called the _____________.",
+        "answers": [
+          "Angle bisector"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 9,
+    "chapterId": "chapter-3",
+    "title": "Lesson 9: Parallel lines and their recognition signs",
+    "wordBank": [
+      "Alternate interior angles",
+      "Corresponding angles",
+      "Consecutive interior angles",
+      "Parallel lines"
+    ],
+    "exercises": [
+      {
+        "text": "If a line c intersects two distinct lines a and b and forms a pair of equal _____________ or a pair of equal _____________, then a and b are _____________.",
+        "answers": [
+          "Alternate interior angles",
+          "Corresponding angles",
+          "Parallel lines"
+        ]
+      },
+      {
+        "text": "Two distinct lines that are both perpendicular to a third line are _____________ to each other.",
+        "answers": [
+          "Parallel lines"
+        ]
+      },
+      {
+        "text": "When a transversal intersects two _____________, a pair of _____________ on the same side of the transversal adds up to 180°.",
+        "answers": [
+          "Parallel lines",
+          "Consecutive interior angles"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 10,
+    "chapterId": "chapter-3",
+    "title": "Lesson 10: Euclid's axiom. Properties of parallel lines",
+    "wordBank": [
+      "Parallel postulate",
+      "Alternate interior angles",
+      "Corresponding angles",
+      "Parallel lines"
+    ],
+    "exercises": [
+      {
+        "text": "According to the _____________ (Euclid's axiom), through a point outside a line, there is only one line parallel to that line.",
+        "answers": [
+          "Parallel postulate"
+        ]
+      },
+      {
+        "text": "If a transversal intersects two _____________, then two _____________ are equal and two _____________ are equal.",
+        "answers": [
+          "Parallel lines",
+          "Alternate interior angles",
+          "Corresponding angles"
+        ]
+      },
+      {
+        "text": "Two distinct lines that are both parallel to a third line are _____________ to each other.",
+        "answers": [
+          "Parallel lines"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 11,
+    "chapterId": "chapter-3",
+    "title": "Lesson 11: Theorems and proofs of theorems",
+    "wordBank": [
+      "Theorem",
+      "Hypothesis",
+      "Conclusion",
+      "Proof of a theorem"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________ is a mathematical statement deduced from previously known true statements.",
+        "answers": [
+          "Theorem"
+        ]
+      },
+      {
+        "text": "When a _____________ is stated in the form 'If..., then...', the part between 'If' and 'then' is the _____________, and the part after 'then' is the _____________.",
+        "answers": [
+          "Theorem",
+          "Hypothesis",
+          "Conclusion"
+        ]
+      },
+      {
+        "text": "The _____________ involves using logical reasoning to deduce the _____________ from the _____________ and known true statements.",
+        "answers": [
+          "Proof of a theorem",
+          "Conclusion",
+          "Hypothesis"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 12,
+    "chapterId": "chapter-4",
+    "title": "Lesson 12: Sum of angles in a triangle",
+    "wordBank": [
+      "Triangle",
+      "Sum of angles in a triangle",
+      "Right-angled triangle",
+      "Exterior angle of a triangle"
+    ],
+    "exercises": [
+      {
+        "text": "Theorem: The _____________ is always equal to 180°.",
+        "answers": [
+          "Sum of angles in a triangle"
+        ]
+      },
+      {
+        "text": "A _____________ with all three angles acute is called an acute triangle, while one with an obtuse angle is called an obtuse triangle.",
+        "answers": [
+          "Triangle"
+        ]
+      },
+      {
+        "text": "A _____________ is a triangle that has one right angle (90°), where the side opposite the right angle is the hypotenuse.",
+        "answers": [
+          "Right-angled triangle"
+        ]
+      },
+      {
+        "text": "An _____________ is supplementary adjacent to its interior angle and equals the sum of the two non-adjacent interior angles.",
+        "answers": [
+          "Exterior angle of a triangle"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 13,
+    "chapterId": "chapter-4",
+    "title": "Lesson 13: Congruent triangles. First case of triangle congruence",
+    "wordBank": [
+      "Congruent triangles",
+      "Side-Side-Side (SSS) congruence"
+    ],
+    "exercises": [
+      {
+        "text": "Two triangles ABC and A'B'C' are _____________ if they have equal corresponding sides and equal corresponding angles, written as ΔABC = ΔA'B'C'.",
+        "answers": [
+          "Congruent triangles"
+        ]
+      },
+      {
+        "text": "According to the _____________ theorem, if three sides of one triangle are equal to three sides of another triangle, then the two triangles are congruent.",
+        "answers": [
+          "Side-Side-Side (SSS) congruence"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 14,
+    "chapterId": "chapter-4",
+    "title": "Lesson 14: Second and third cases of triangle congruence",
+    "wordBank": [
+      "Side-Angle-Side (SAS) congruence",
+      "Angle-Side-Angle (ASA) congruence"
+    ],
+    "exercises": [
+      {
+        "text": "According to the _____________ theorem, if two sides and the included angle of one triangle are equal to two sides and the included angle of another triangle, then the two triangles are congruent.",
+        "answers": [
+          "Side-Angle-Side (SAS) congruence"
+        ]
+      },
+      {
+        "text": "According to the _____________ theorem, if one side and two adjacent angles of one triangle are equal to one side and two adjacent angles of another triangle, then the two triangles are congruent.",
+        "answers": [
+          "Angle-Side-Angle (ASA) congruence"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 15,
+    "chapterId": "chapter-4",
+    "title": "Lesson 15: Cases of congruence for right triangles",
+    "wordBank": [
+      "Hypotenuse",
+      "Leg",
+      "Hypotenuse-Leg (HL) theorem"
+    ],
+    "exercises": [
+      {
+        "text": "If two _____________ of one right triangle are respectively equal to two _____________ of another right triangle, then the two right triangles are congruent.",
+        "answers": [
+          "Leg",
+          "Leg"
+        ]
+      },
+      {
+        "text": "If one _____________ and its adjacent acute angle of one right triangle are equal to one _____________ and its adjacent acute angle of another right triangle, then the triangles are congruent.",
+        "answers": [
+          "Leg",
+          "Leg"
+        ]
+      },
+      {
+        "text": "If the _____________ and one acute angle of one right triangle are equal to the _____________ and one acute angle of another right triangle, then the two triangles are congruent.",
+        "answers": [
+          "Hypotenuse",
+          "Hypotenuse"
+        ]
+      },
+      {
+        "text": "According to the _____________, if the _____________ and one _____________ of one right triangle are equal to those of another right triangle, then the two right triangles are congruent.",
+        "answers": [
+          "Hypotenuse-Leg (HL) theorem",
+          "Hypotenuse",
+          "Leg"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 16,
+    "chapterId": "chapter-4",
+    "title": "Lesson 16: Isosceles triangles. Perpendicular bisectors of line segments",
+    "wordBank": [
+      "Isosceles triangle",
+      "Equilateral triangle",
+      "Perpendicular bisector"
+    ],
+    "exercises": [
+      {
+        "text": "An _____________ is a triangle with two equal sides, and its two base angles are equal to each other.",
+        "answers": [
+          "Isosceles triangle"
+        ]
+      },
+      {
+        "text": "An _____________ is a triangle that has all three sides equal.",
+        "answers": [
+          "Equilateral triangle"
+        ]
+      },
+      {
+        "text": "A line that is perpendicular to a line segment at its midpoint is called the _____________ of that segment.",
+        "answers": [
+          "Perpendicular bisector"
+        ]
+      },
+      {
+        "text": "The _____________ of a line segment is the set of all points equidistant from the two endpoints of that segment.",
+        "answers": [
+          "Perpendicular bisector"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 17,
+    "chapterId": "chapter-5",
+    "title": "Lesson 17: Data collection and classification",
+    "wordBank": [
+      "Data",
+      "Qualitative data",
+      "Quantitative data"
+    ],
+    "exercises": [
+      {
+        "text": "In addition to observation, experiments, and questionnaires, we can also collect _____________ through direct interviews.",
+        "answers": [
+          "Data"
+        ]
+      },
+      {
+        "text": "Numerical _____________ collected is also known as _____________.",
+        "answers": [
+          "Data",
+          "Quantitative data"
+        ]
+      },
+      {
+        "text": "Non-numerical _____________ is called _____________, which is divided into two types: non-orderable and orderable.",
+        "answers": [
+          "Data",
+          "Qualitative data"
+        ]
+      },
+      {
+        "text": "To draw valid conclusions, the collected _____________ must be representative of the entire population of interest.",
+        "answers": [
+          "Data"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 18,
+    "chapterId": "chapter-5",
+    "title": "Lesson 18: Pie charts",
+    "wordBank": [
+      "Pie chart",
+      "Circular sector"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________ is used to compare parts within a whole dataset, consisting of a title, a data circle, and a legend.",
+        "answers": [
+          "Pie chart"
+        ]
+      },
+      {
+        "text": "In a _____________, the circle is divided into multiple _____________, where each sector represents the percentage of a part relative to the whole.",
+        "answers": [
+          "Pie chart",
+          "Circular sector"
+        ]
+      },
+      {
+        "text": "Two equal _____________ represent the same percentage, while a larger _____________ represents a larger percentage.",
+        "answers": [
+          "Circular sector",
+          "Circular sector"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 19,
+    "chapterId": "chapter-5",
+    "title": "Lesson 19: Line graphs",
+    "wordBank": [
+      "Line graph",
+      "Horizontal axis",
+      "Vertical axis"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________ is commonly used to represent the change of a quantity over time.",
+        "answers": [
+          "Line graph"
+        ]
+      },
+      {
+        "text": "In a _____________, the _____________ represents time, while the _____________ represents the quantity of interest.",
+        "answers": [
+          "Line graph",
+          "Horizontal axis",
+          "Vertical axis"
+        ]
+      },
+      {
+        "text": "To draw a _____________, we first draw the _____________ and _____________, mark time and units, plot data points, and connect consecutive points with line segments.",
+        "answers": [
+          "Line graph",
+          "Horizontal axis",
+          "Vertical axis"
+        ]
+      }
+    ]
+  }
+]

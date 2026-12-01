@@ -2,9 +2,11 @@ import React from "react";
 import { Calculator } from "lucide-react";
 import VolumeChapterPage from "../components/VolumeChapterPage";
 import TermSearch from "../components/TermSearch";
+import { ALL_TERMS } from "../termSets";
 import { useT } from "../i18n";
 
-export default function TermsPage({ lessons, terms, onOpenChapter, onOpenLesson }) {
+// The chapters of one grade's Maths terms; `termSet` comes from termSets.js.
+export default function TermsPage({ termSet, onOpenChapter, onOpenLesson }) {
   const t = useT();
   return (
     <VolumeChapterPage
@@ -15,9 +17,11 @@ export default function TermsPage({ lessons, terms, onOpenChapter, onOpenLesson 
       }
       title={t("terms.title")}
       description={t("terms.description")}
-      volumeId="volume-1"
+      volumes={termSet.volumes}
       onOpenChapter={onOpenChapter}
-      headingAside={<TermSearch terms={terms} onOpenLesson={onOpenLesson} />}
+      headingAside={
+        <TermSearch terms={ALL_TERMS} grade={termSet.grade} onOpenLesson={onOpenLesson} />
+      }
     />
   );
 }

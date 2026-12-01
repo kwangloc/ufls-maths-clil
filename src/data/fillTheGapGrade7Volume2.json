@@ -1,0 +1,658 @@
+[
+  {
+    "lessonNumber": 20,
+    "chapterId": "chapter-6",
+    "title": "Lesson 20: Proportions",
+    "wordBank": [
+      "Proportion",
+      "Extremes",
+      "Means"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________ is an equality between two ratios, written as a/b = c/d or a : b = c : d.",
+        "answers": [
+          "Proportion"
+        ]
+      },
+      {
+        "text": "In the _____________ a/b = c/d, the terms a and d are called the _____________, while the terms b and c are called the _____________.",
+        "answers": [
+          "Proportion",
+          "Extremes",
+          "Means"
+        ]
+      },
+      {
+        "text": "According to the fundamental property of a _____________, if a/b = c/d, then the product of the _____________ equals the product of the _____________ (a · d = b · c).",
+        "answers": [
+          "Proportion",
+          "Extremes",
+          "Means"
+        ]
+      },
+      {
+        "text": "If a · d = b · c with non-zero numbers a, b, c, and d, we can form four different _____________ (such as a/b = c/d and a/c = b/d).",
+        "answers": [
+          "Proportion"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 21,
+    "chapterId": "chapter-6",
+    "title": "Lesson 21: Properties of a series of equal ratios",
+    "wordBank": [
+      "Chain of equal ratios",
+      "Proportion"
+    ],
+    "exercises": [
+      {
+        "text": "From the _____________ a/b = c/d, we can deduce that a/b = c/d = (a + c)/(b + d) = (a - c)/(b - d), assuming all denominators are non-zero.",
+        "answers": [
+          "Proportion"
+        ]
+      },
+      {
+        "text": "Given a _____________ a/b = c/d = e/f, we have a/b = c/d = e/f = (a + c + e)/(b + d + f) = (a - c + e)/(b - d + f).",
+        "answers": [
+          "Chain of equal ratios"
+        ]
+      },
+      {
+        "text": "When we have the _____________ a/b = c/d = e/f, we say that the numbers a, c, e are proportional to b, d, f, which can also be written as a : c : e = b : d : f.",
+        "answers": [
+          "Chain of equal ratios"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 22,
+    "chapterId": "chapter-6",
+    "title": "Lesson 22: Directly proportional quantities",
+    "wordBank": [
+      "Directly proportional quantities",
+      "Constant of proportionality"
+    ],
+    "exercises": [
+      {
+        "text": "If a quantity y is related to a quantity x by the formula y = a · x (where a is a non-zero constant), then y and x are _____________ and a is the _____________.",
+        "answers": [
+          "Directly proportional quantities",
+          "Constant of proportionality"
+        ]
+      },
+      {
+        "text": "If y is directly proportional to x with a _____________ equal to a, then x is directly proportional to y with a _____________ equal to 1/a.",
+        "answers": [
+          "Constant of proportionality",
+          "Constant of proportionality"
+        ]
+      },
+      {
+        "text": "For two _____________, the ratio of any two corresponding values is always constant and equal to the _____________: y₁/x₁ = y₂/x₂ = y₃/x₃ = ... = a.",
+        "answers": [
+          "Directly proportional quantities",
+          "Constant of proportionality"
+        ]
+      },
+      {
+        "text": "For two _____________, the ratio of any two values of one quantity equals the ratio of the two corresponding values of the other quantity: y₁/y₂ = x₁/x₂.",
+        "answers": [
+          "Directly proportional quantities"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 23,
+    "chapterId": "chapter-6",
+    "title": "Lesson 23: Inversely proportional quantities",
+    "wordBank": [
+      "Inversely proportional quantities",
+      "Constant of proportionality"
+    ],
+    "exercises": [
+      {
+        "text": "If a quantity y is related to a quantity x by the formula y = a/x (where a is a non-zero constant), then y and x are _____________ with a _____________ equal to a.",
+        "answers": [
+          "Inversely proportional quantities",
+          "Constant of proportionality"
+        ]
+      },
+      {
+        "text": "If y is inversely proportional to x with a _____________ equal to a, then x is also inversely proportional to y with the exact same _____________ a.",
+        "answers": [
+          "Constant of proportionality",
+          "Constant of proportionality"
+        ]
+      },
+      {
+        "text": "For two _____________, the product of any two corresponding values is always constant and equal to the _____________: x₁ · y₁ = x₂ · y₂ = x₃ · y₃ = ... = a.",
+        "answers": [
+          "Inversely proportional quantities",
+          "Constant of proportionality"
+        ]
+      },
+      {
+        "text": "For two _____________, the ratio of any two values of one quantity equals the reciprocal of the ratio of the two corresponding values of the other quantity: y₁/y₂ = x₂/x₁.",
+        "answers": [
+          "Inversely proportional quantities"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 24,
+    "chapterId": "chapter-7",
+    "title": "Lesson 24: Algebraic expressions",
+    "wordBank": [
+      "Algebraic expression",
+      "Variable",
+      "Constant",
+      "Value of an algebraic expression"
+    ],
+    "exercises": [
+      {
+        "text": "An expression containing only numbers, only letters, or both numbers and letters connected by operational signs is called an _____________.",
+        "answers": [
+          "Algebraic expression"
+        ]
+      },
+      {
+        "text": "In an _____________, letters used to represent arbitrary numbers are called _____________, whereas fixed numbers are called _____________.",
+        "answers": [
+          "Algebraic expression",
+          "Variable",
+          "Constant"
+        ]
+      },
+      {
+        "text": "To find the _____________ at given values of the _____________, we substitute the given value for each letter into the expression and perform the operations.",
+        "answers": [
+          "Value of an algebraic expression",
+          "Variable"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 25,
+    "chapterId": "chapter-7",
+    "title": "Lesson 25: One-variable polynomials",
+    "wordBank": [
+      "Monomial in one variable",
+      "Polynomial in one variable",
+      "Degree of a polynomial",
+      "Leading coefficient",
+      "Constant term",
+      "Root (Zero) of a polynomial"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________ is an algebraic expression that is the product of a real number (coefficient) and a power of a variable (exponent).",
+        "answers": [
+          "Monomial in one variable"
+        ]
+      },
+      {
+        "text": "A _____________ is a sum of monomials of the exact same variable, where each monomial in the sum is called a term of that polynomial.",
+        "answers": [
+          "Polynomial in one variable"
+        ]
+      },
+      {
+        "text": "In the simplified form of a non-zero _____________, the highest exponent among its terms is called the _____________, and the coefficient of that highest-degree term is the _____________.",
+        "answers": [
+          "Polynomial in one variable",
+          "Degree of a polynomial",
+          "Leading coefficient"
+        ]
+      },
+      {
+        "text": "In a simplified _____________, the coefficient of the degree-0 term (the term without a variable) is called the _____________.",
+        "answers": [
+          "Polynomial in one variable",
+          "Constant term"
+        ]
+      },
+      {
+        "text": "If the value of a _____________ P(x) equals 0 at x = a (meaning P(a) = 0), then a is called a _____________.",
+        "answers": [
+          "Polynomial in one variable",
+          "Root (Zero) of a polynomial"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 26,
+    "chapterId": "chapter-7",
+    "title": "Lesson 26: Addition and subtraction of one-variable polynomials",
+    "wordBank": [
+      "Addition of polynomials",
+      "Subtraction of polynomials",
+      "Like terms"
+    ],
+    "exercises": [
+      {
+        "text": "To perform _____________ or _____________, we can write the polynomials in parentheses, remove the parentheses, and then group and combine _____________.",
+        "answers": [
+          "Addition of polynomials",
+          "Subtraction of polynomials",
+          "Like terms"
+        ]
+      },
+      {
+        "text": "When using the vertical column method for _____________ or _____________, we align _____________ vertically by their exponents before adding or subtracting each column.",
+        "answers": [
+          "Addition of polynomials",
+          "Subtraction of polynomials",
+          "Like terms"
+        ]
+      },
+      {
+        "text": "Similar to numbers, _____________ satisfies both the commutative property (A + B = B + A) and the associative property ((A + B) + C = A + (B + C)).",
+        "answers": [
+          "Addition of polynomials"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 27,
+    "chapterId": "chapter-7",
+    "title": "Lesson 27: Multiplication of one-variable polynomials",
+    "wordBank": [
+      "Multiplying a monomial by a polynomial",
+      "Multiplying two polynomials"
+    ],
+    "exercises": [
+      {
+        "text": "When _____________, we multiply the monomial by each term of the polynomial using the distributive property and then add the resulting products together.",
+        "answers": [
+          "Multiplying a monomial by a polynomial"
+        ]
+      },
+      {
+        "text": "When _____________, we multiply every term of the first polynomial by every term of the second polynomial and then add all the products together.",
+        "answers": [
+          "Multiplying two polynomials"
+        ]
+      },
+      {
+        "text": "_____________ satisfies the commutative, associative, and distributive properties over polynomial addition.",
+        "answers": [
+          "Multiplying two polynomials"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 28,
+    "chapterId": "chapter-7",
+    "title": "Lesson 28: Division of one-variable polynomials",
+    "wordBank": [
+      "Exact division",
+      "Division with remainder",
+      "Dividend",
+      "Divisor",
+      "Quotient",
+      "Remainder"
+    ],
+    "exercises": [
+      {
+        "text": "Given two polynomials A and B (B ≠ 0), if there is a polynomial Q such that A = B · Q, we have an _____________ A : B = Q, where A is the _____________, B is the _____________, and Q is the _____________.",
+        "answers": [
+          "Exact division",
+          "Dividend",
+          "Divisor",
+          "Quotient"
+        ]
+      },
+      {
+        "text": "In _____________, when dividing _____________ A by _____________ B, we obtain a _____________ Q and a non-zero _____________ R satisfying A = B · Q + R.",
+        "answers": [
+          "Division with remainder",
+          "Dividend",
+          "Divisor",
+          "Quotient",
+          "Remainder"
+        ]
+      },
+      {
+        "text": "In polynomial division, the _____________ R either equals 0 (in _____________) or is a polynomial whose degree is strictly less than the degree of the _____________ B.",
+        "answers": [
+          "Remainder",
+          "Exact division",
+          "Divisor"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 29,
+    "chapterId": "chapter-8",
+    "title": "Lesson 29: Introduction to events",
+    "wordBank": [
+      "Event",
+      "Certain event",
+      "Impossible event",
+      "Random event"
+    ],
+    "exercises": [
+      {
+        "text": "Phenomena or outcomes occurring in nature and daily life are collectively referred to as _____________.",
+        "answers": [
+          "Event"
+        ]
+      },
+      {
+        "text": "A _____________ is an _____________ that we know in advance will always occur in every trial.",
+        "answers": [
+          "Certain event",
+          "Event"
+        ]
+      },
+      {
+        "text": "An _____________ is an _____________ that we know in advance can never occur under any circumstances.",
+        "answers": [
+          "Impossible event",
+          "Event"
+        ]
+      },
+      {
+        "text": "A _____________ is an _____________ whose occurrence or non-occurrence cannot be predicted in advance.",
+        "answers": [
+          "Random event",
+          "Event"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 30,
+    "chapterId": "chapter-8",
+    "title": "Lesson 30: Introduction to event probabilities",
+    "wordBank": [
+      "Probability",
+      "Equally likely events",
+      "Certain event",
+      "Impossible event",
+      "Random event"
+    ],
+    "exercises": [
+      {
+        "text": "The likelihood of an event occurring is measured by a number from 0 to 1, called the _____________ of that event, which can be written as a fraction, decimal, or percentage.",
+        "answers": [
+          "Probability"
+        ]
+      },
+      {
+        "text": "A _____________ has a _____________ equal to 1, whereas an _____________ has a _____________ equal to 0.",
+        "answers": [
+          "Certain event",
+          "Probability",
+          "Impossible event",
+          "Probability"
+        ]
+      },
+      {
+        "text": "A _____________ has a _____________ that is a number strictly greater than 0 and less than 1.",
+        "answers": [
+          "Random event",
+          "Probability"
+        ]
+      },
+      {
+        "text": "Events are called _____________ if each event has the exact same chance of occurring; if there are k _____________ and exactly one always occurs, the _____________ of each is 1/k.",
+        "answers": [
+          "Equally likely events",
+          "Equally likely events",
+          "Probability"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 31,
+    "chapterId": "chapter-9",
+    "title": "Lesson 31: Relationship between angles and opposite sides in a triangle",
+    "wordBank": [
+      "Opposite side",
+      "Opposite angle"
+    ],
+    "exercises": [
+      {
+        "text": "In a triangle, the _____________ to a longer side is a larger angle.",
+        "answers": [
+          "Opposite angle"
+        ]
+      },
+      {
+        "text": "In a triangle, the _____________ to a larger angle is a longer side.",
+        "answers": [
+          "Opposite side"
+        ]
+      },
+      {
+        "text": "In a right-angled triangle, the hypotenuse is the longest side because it is the _____________ to the right angle (90°), which is the largest angle in the triangle.",
+        "answers": [
+          "Opposite side"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 32,
+    "chapterId": "chapter-9",
+    "title": "Lesson 32: Relationship between perpendicular lines and oblique lines",
+    "wordBank": [
+      "Perpendicular segment",
+      "Oblique segment",
+      "Projection"
+    ],
+    "exercises": [
+      {
+        "text": "Given a point A not on a line d, if H lies on d such that AH is perpendicular to d, then AH is the _____________ from A to d, and H is the foot of the perpendicular (or the _____________ of A onto d).",
+        "answers": [
+          "Perpendicular segment",
+          "Projection"
+        ]
+      },
+      {
+        "text": "Given a point A not on a line d and an arbitrary point M on d (different from the foot H), the line segment AM is called an _____________ drawn from A to d.",
+        "answers": [
+          "Oblique segment"
+        ]
+      },
+      {
+        "text": "Among all segments drawn from a point A to a line d, the _____________ AH is always the shortest segment compared to any _____________ AM, and its length is the distance from A to d.",
+        "answers": [
+          "Perpendicular segment",
+          "Oblique segment"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 33,
+    "chapterId": "chapter-9",
+    "title": "Lesson 33: Relationship between the three sides of a triangle",
+    "wordBank": [
+      "Triangle inequality"
+    ],
+    "exercises": [
+      {
+        "text": "According to the _____________, in any triangle with side lengths a, b, and c, the length of one side is always less than the sum of the lengths of the other two sides (a < b + c).",
+        "answers": [
+          "Triangle inequality"
+        ]
+      },
+      {
+        "text": "As a consequence of the _____________, in any triangle with side lengths a, b, and c (where b ≥ c), the length of one side is greater than the difference of the other two sides (a > b - c).",
+        "answers": [
+          "Triangle inequality"
+        ]
+      },
+      {
+        "text": "Combining both parts of the _____________, for any three side lengths a, b, c of a triangle (with b ≥ c), we always have b - c < a < b + c.",
+        "answers": [
+          "Triangle inequality"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 34,
+    "chapterId": "chapter-9",
+    "title": "Lesson 34: Concurrency of the three medians and three angle bisectors in a triangle",
+    "wordBank": [
+      "Median of a triangle",
+      "Concurrent",
+      "Centroid",
+      "Incenter"
+    ],
+    "exercises": [
+      {
+        "text": "A line segment connecting a vertex of a triangle to the midpoint of the opposite side is called a _____________.",
+        "answers": [
+          "Median of a triangle"
+        ]
+      },
+      {
+        "text": "The three medians of a triangle are _____________ at a single point G called the _____________, which lies at a distance of 2/3 of the length of each median from its vertex (GA/MA = GB/NB = GC/PC = 2/3).",
+        "answers": [
+          "Concurrent",
+          "Centroid"
+        ]
+      },
+      {
+        "text": "The three angle bisectors of a triangle are _____________ at a single point I (the _____________), which is equidistant from all three sides of the triangle.",
+        "answers": [
+          "Concurrent",
+          "Incenter"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 35,
+    "chapterId": "chapter-9",
+    "title": "Lesson 35: Concurrency of the three perpendicular bisectors and three altitudes in a triangle",
+    "wordBank": [
+      "Perpendicular bisector",
+      "Concurrent",
+      "Circumcenter",
+      "Altitude (Height)",
+      "Orthocenter"
+    ],
+    "exercises": [
+      {
+        "text": "In a triangle, the _____________ of each side is a line perpendicular to that side at its midpoint; all three are _____________ at a point O (the _____________), which is equidistant from the three vertices (OA = OB = OC).",
+        "answers": [
+          "Perpendicular bisector",
+          "Concurrent",
+          "Circumcenter"
+        ]
+      },
+      {
+        "text": "A line segment drawn from a vertex perpendicular to the line containing the opposite side is called an _____________ of the triangle.",
+        "answers": [
+          "Altitude (Height)"
+        ]
+      },
+      {
+        "text": "The three altitudes of a triangle are _____________ at a single point H called the _____________ of the triangle.",
+        "answers": [
+          "Concurrent",
+          "Orthocenter"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 36,
+    "chapterId": "chapter-10",
+    "title": "Lesson 36: Cuboid and Cube",
+    "wordBank": [
+      "Cuboid",
+      "Cube",
+      "Lateral area",
+      "Volume"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________ is a 3D solid with 6 rectangular faces, 8 vertices, 12 edges, and 4 diagonals, whose lateral edges are parallel and equal.",
+        "answers": [
+          "Cuboid"
+        ]
+      },
+      {
+        "text": "A _____________ is a special _____________ whose 6 faces are all congruent squares.",
+        "answers": [
+          "Cube",
+          "Cuboid"
+        ]
+      },
+      {
+        "text": "For a _____________ with length a, width b, and height c, the _____________ is S_xq = 2(a + b)c and the _____________ is V = a · b · c.",
+        "answers": [
+          "Cuboid",
+          "Lateral area",
+          "Volume"
+        ]
+      },
+      {
+        "text": "For a _____________ with edge length a, the _____________ is S_xq = 4a² and the _____________ is V = a³.",
+        "answers": [
+          "Cube",
+          "Lateral area",
+          "Volume"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 37,
+    "chapterId": "chapter-10",
+    "title": "Lesson 37: Right triangular prisms and right quadrangular prisms",
+    "wordBank": [
+      "Right triangular prism",
+      "Right quadrilateral prism",
+      "Base",
+      "Lateral face",
+      "Lateral area",
+      "Volume"
+    ],
+    "exercises": [
+      {
+        "text": "In a _____________ or a _____________, the two _____________ are parallel and congruent, while all _____________ are rectangles.",
+        "answers": [
+          "Right triangular prism",
+          "Right quadrilateral prism",
+          "Base",
+          "Lateral face"
+        ]
+      },
+      {
+        "text": "The _____________ of a right prism equals the perimeter of one _____________ multiplied by the height of the prism (S_xq = C · h).",
+        "answers": [
+          "Lateral area",
+          "Base"
+        ]
+      },
+      {
+        "text": "The _____________ of a _____________ or a _____________ equals the area of one _____________ multiplied by the height of the prism (V = S_đáy · h).",
+        "answers": [
+          "Volume",
+          "Right triangular prism",
+          "Right quadrilateral prism",
+          "Base"
+        ]
+      }
+    ]
+  }
+]

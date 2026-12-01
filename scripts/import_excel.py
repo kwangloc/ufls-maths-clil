@@ -9,7 +9,33 @@ SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Materials for Maths
 if not SOURCE.is_absolute():
     SOURCE = (Path.cwd() / SOURCE).resolve()
 
-wb = load_workbook(SOURCE, data_only=True)
+# rich_text keeps formatting runs, so a superscript "3" in "23" can become "2³".
+wb = load_workbook(SOURCE, data_only=True, rich_text=True)
+
+SUPERSCRIPT = str.maketrans("0123456789+-=()n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ")
+SUBSCRIPT = str.maketrans("0123456789+-=()", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎")
+
+
+def text(value):
+    """A cell's text, with superscript/subscript runs as Unicode characters."""
+    if value is None:
+        return ""
+    if hasattr(value, "__iter__") and not isinstance(value, str):  # CellRichText
+        parts = []
+        for block in value:
+            if isinstance(block, str):
+                parts.append(block)
+                continue
+            align = getattr(block.font, "vertAlign", None)
+            if align == "superscript":
+                parts.append(block.text.translate(SUPERSCRIPT))
+            elif align == "subscript":
+                parts.append(block.text.translate(SUBSCRIPT))
+            else:
+                parts.append(block.text)
+        return "".join(parts).strip()
+    return str(value).strip()
+
 
 terms = []
 current_lesson = "General"
@@ -23,10 +49,10 @@ for row in wb["Maths term"].iter_rows(min_row=3, values_only=True):
     terms.append({
         "id": str(number if number is not None else len(terms) + 1),
         "lesson": current_lesson,
-        "vietnamese": str(vi).strip() if vi is not None else "",
-        "english": str(en).strip() if en is not None else "",
-        "example": str(example).strip() if example is not None else "",
-        "ipa": str(ipa).strip() if ipa is not None else ""
+        "vietnamese": text(vi),
+        "english": text(en),
+        "example": text(example),
+        "ipa": text(ipa)
     })
 
 flashcards = []
@@ -37,10 +63,10 @@ for row in wb["flashcard"].iter_rows(min_row=3, values_only=True):
         continue
     flashcards.append({
         "id": str(card_id).strip() if card_id is not None else f"FC_{len(flashcards)+1:02d}",
-        "chapterCode": str(chapter_code).strip() if chapter_code is not None else "",
-        "vietnamese": str(vietnamese).strip() if vietnamese is not None else "",
-        "english": str(english).strip() if english is not None else "",
-        "example": str(example).strip() if example is not None else ""
+        "chapterCode": text(chapter_code),
+        "vietnamese": text(vietnamese),
+        "english": text(english),
+        "example": text(example)
     })
 
 worksheets = []
@@ -54,7 +80,7 @@ for row in wb["worksheet"].iter_rows(values_only=True):
         worksheets.append({
             "chapter": current_chapter,
             "lesson": str(lesson).strip() if lesson is not None else "Resource",
-            "url": str(url).strip() if url is not None else ""
+            "url": text(url)
         })
 
 tips_url = ""

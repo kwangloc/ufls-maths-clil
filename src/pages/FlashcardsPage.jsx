@@ -15,6 +15,7 @@ import EmptyState from "../components/EmptyState";
 import VolumeChapterPage from "../components/VolumeChapterPage";
 import FillTheGap from "../components/FillTheGap";
 import { getChapterById, getChapterLabel } from "../constants/chapterMeta";
+import { getTermSet } from "../termSets";
 import { useT } from "../i18n";
 
 const REVIEW_KEY = "maths-clil-review-words";
@@ -51,7 +52,31 @@ const volume2Flashcards = volume2Terms.map((term) => {
   }
   return { ...term, chapterCode: chapter.chapterCode };
 });
-const flashcards = [...content.flashcards, ...volume2Flashcards];
+const grade6Flashcards = [...content.flashcards, ...volume2Flashcards];
+
+// The deck of a grade and the cards of one of its chapters. Grade 6 has its
+// own flashcard sheet (chapter codes); other grades use their Maths terms
+// (termSets.js), which carry a `chapter` id.
+function getDeck(grade) {
+  return grade === 6 ? grade6Flashcards : getTermSet(grade).terms;
+}
+
+function getChapterCards(grade, chapterId) {
+  return grade === 6
+    ? grade6Flashcards.filter((card) => card.chapterCode === CHAPTER_CODE_BY_ID[chapterId])
+    : getTermSet(grade).terms.filter((term) => term.chapter === chapterId);
+}
+
+function getChapterMeta(grade, chapterId) {
+  if (grade === 6) {
+    return CHAPTER_CODE_BY_ID[chapterId] ? getChapterById(chapterId) : null;
+  }
+  return (
+    getTermSet(grade)
+      .volumes.flatMap((volume) => volume.chapters)
+      .find((chapter) => chapter.id === chapterId) ?? null
+  );
+}
 
 function shuffleArray(items) {
   const copy = [...items];
@@ -64,7 +89,8 @@ function shuffleArray(items) {
 
 // chapterId comes from the URL. The app gives this component a new key when the
 // chapter changes, so card position, search and study mode start fresh.
-export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
+// `grade` picks the deck (Grade 6 by default).
+export default function FlashcardsPage({ chapterId = null, grade = 6, onSelectChapter }) {
   const t = useT();
   const selectedChapter = chapterId;
   const [search, setSearch] = useState("");
@@ -98,12 +124,10 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
     setActiveRecallStatus("idle");
   }, [cardIndex, studyMode]);
 
+  const deck = getDeck(grade);
   const chapterCards = useMemo(
-    () =>
-      flashcards.filter(
-        (card) => card.chapterCode === CHAPTER_CODE_BY_ID[selectedChapter],
-      ),
-    [selectedChapter],
+    () => getChapterCards(grade, selectedChapter),
+    [grade, selectedChapter],
   );
 
   const filteredCards = useMemo(
@@ -137,7 +161,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
     if (!activeCard) return [];
 
     const correctAnswer = activeCard.vietnamese;
-    const distractors = flashcards
+    const distractors = deck
       .filter(
         (card) =>
           String(card.id) !== String(activeCard.id) &&
@@ -155,7 +179,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
     }
 
     while (options.length < 4) {
-      const fallback = flashcards.find(
+      const fallback = deck.find(
         (card) => !options.includes(card.vietnamese),
       );
       if (!fallback) break;
@@ -163,7 +187,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
     }
 
     return shuffleArray(options).slice(0, 4);
-  }, [activeCard]);
+  }, [activeCard, deck]);
 
   function nextCard(direction) {
     if (!studyCards.length) return;
@@ -204,7 +228,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
   }
 
   const selectedChapterMeta = selectedChapter
-    ? getChapterById(selectedChapter)
+    ? getChapterMeta(grade, selectedChapter)
     : null;
 
   const frontLabel =
@@ -646,13 +670,10 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
           }
           title={t("flash.title")}
           description={t("flash.description")}
-          volumeId="volume-1"
+          volumes={getTermSet(grade).volumes}
           onOpenChapter={onSelectChapter}
         />
-      ) : Object.prototype.hasOwnProperty.call(
-          CHAPTER_CODE_BY_ID,
-          selectedChapter,
-        ) ? (
+      ) : selectedChapterMeta ? (
         <section
           className={`page-section flashcards-page-shell ${studyMode === STUDY_MODES.FLASHCARD ? "flashcard-mode" : ""}`}
         >
@@ -688,7 +709,7 @@ export default function FlashcardsPage({ chapterId = null, onSelectChapter }) {
               {activeRecallView}
             </>
           ) : studyMode === STUDY_MODES.FILL_THE_GAP ? (
-            <FillTheGap chapterId={selectedChapter} />
+            <FillTheGap chapterId={selectedChapter} grade={grade} />
           ) : (
             multipleChoiceView
           )}

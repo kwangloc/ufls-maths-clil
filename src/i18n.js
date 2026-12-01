@@ -65,6 +65,7 @@ const MESSAGES = {
     "path.doChapterReview": "Do the {chapter} review",
     "path.startLesson": "Start Lesson {number}: learn the terms",
     "path.chapterReview": "{chapter} review",
+    "path.doNamedWorksheet": "Do {name}",
     "path.whatsNext": "What's next",
     "path.previousNext": "Previous and next",
     "path.previous": "Previous",
@@ -208,6 +209,26 @@ const MESSAGES = {
     "sheets.cardLesson": "{chapter} · Lesson {number}",
     "sheets.start": "Start worksheet",
     "sheets.none": "No worksheets available yet for this chapter.",
+    "sheets.mixedPractice": "Mixed practice {number}",
+    "sheets.pdfChapterDescription":
+      "Choose a worksheet to read it here, print it or download the PDF.",
+    "sheets.pdfIntroText":
+      "Each worksheet opens on this site as a PDF. Print it or download it to write your answers.",
+    "sheets.open": "Open worksheet",
+    "sheets.pdfDescription":
+      "Read the worksheet below, then print it or download the PDF to write your answers.",
+    "sheets.grade7OnlineChapterDescription":
+      "Grade 7 worksheets can be completed online, checked, and then printed.",
+    "sheets.grade7OnlineIntro":
+      "Complete each worksheet online or try its topic-based practice set. Your work is saved in this browser; check suggested answers before opening the full original PDF to print.",
+    "sheets.grade7OnlineDescription":
+      "Complete the questions online and check the suggested answers before opening or downloading the original PDF.",
+    "sheets.doOnlineWorksheet": "Do worksheet online",
+    "sheets.openPdf": "Open in a new tab",
+    "sheets.downloadPdf": "Download PDF",
+    "sheets.pdfFrame": "Worksheet PDF: {title}",
+    "sheets.pdfFallback": "If the worksheet does not show here, open it in a new tab.",
+    "sheets.notFound": "Worksheet not found",
 
     "tips.eyebrow": "FOR TEACHERS",
     "tips.title": "Teach with <em>purpose.</em>",
@@ -231,7 +252,7 @@ const MESSAGES = {
 
     "explorer.lessons": "Lessons",
     "explorer.lessonsLabel": "Lessons in this chapter",
-    "explorer.found": "<strong>{count}</strong> terms found in all lessons",
+    "explorer.found": "<strong>{count}</strong> terms found in all lessons and grades",
     "explorer.noTerms": "No terms in this lesson yet.",
     "explorer.illustration": "Illustration of {term}",
     "explorer.illustrationSoon": "Illustration coming soon",
@@ -242,6 +263,8 @@ const MESSAGES = {
     "termSearch.label": "Search maths terms",
     "termSearch.none": "No terms match “{query}”.",
     "termSearch.listen": "Listen to {term}",
+    "termSearch.where": "Grade {grade} · {lesson}",
+    "explorer.otherGrade": "Grade {grade} · {lesson}",
 
     "footer.explore": "Explore",
     "footer.contact": "Contact",
@@ -296,6 +319,7 @@ const MESSAGES = {
     "path.doChapterReview": "Làm bài ôn tập {chapter}",
     "path.startLesson": "Bắt đầu Bài {number}: học thuật ngữ",
     "path.chapterReview": "Ôn tập {chapter}",
+    "path.doNamedWorksheet": "Làm {name}",
     "path.whatsNext": "Tiếp theo là gì",
     "path.previousNext": "Trước và sau",
     "path.previous": "Trước",
@@ -437,6 +461,26 @@ const MESSAGES = {
     "sheets.cardLesson": "{chapter} · Bài {number}",
     "sheets.start": "Bắt đầu làm bài",
     "sheets.none": "Chương này chưa có bài tập.",
+    "sheets.mixedPractice": "Luyện tập tổng hợp {number}",
+    "sheets.pdfChapterDescription":
+      "Chọn một bài tập để xem ngay tại đây, in ra hoặc tải bản PDF.",
+    "sheets.pdfIntroText":
+      "Mỗi bài tập mở trên trang này dưới dạng PDF. In ra hoặc tải về để ghi câu trả lời.",
+    "sheets.open": "Mở bài tập",
+    "sheets.pdfDescription":
+      "Đọc bài tập bên dưới, sau đó in ra hoặc tải bản PDF để ghi câu trả lời.",
+    "sheets.grade7OnlineChapterDescription":
+      "Có thể làm bài tập Toán lớp 7 trực tuyến, kiểm tra đáp án rồi in ra.",
+    "sheets.grade7OnlineIntro":
+      "Làm bài tập trực tuyến hoặc thử phần luyện tập theo chủ đề. Bài làm được lưu trong trình duyệt này; hãy kiểm tra đáp án gợi ý trước khi mở bản PDF gốc đầy đủ để in.",
+    "sheets.grade7OnlineDescription":
+      "Làm bài trực tuyến và kiểm tra đáp án gợi ý trước khi mở hoặc tải bản PDF gốc.",
+    "sheets.doOnlineWorksheet": "Làm bài trực tuyến",
+    "sheets.openPdf": "Mở trong thẻ mới",
+    "sheets.downloadPdf": "Tải PDF",
+    "sheets.pdfFrame": "Bài tập PDF: {title}",
+    "sheets.pdfFallback": "Nếu bài tập không hiện ở đây, hãy mở trong thẻ mới.",
+    "sheets.notFound": "Không tìm thấy bài tập",
 
     "tips.eyebrow": "DÀNH CHO GIÁO VIÊN",
     "tips.title": "Dạy học <em>có mục tiêu.</em>",
@@ -460,7 +504,7 @@ const MESSAGES = {
 
     "explorer.lessons": "Các bài học",
     "explorer.lessonsLabel": "Các bài học trong chương",
-    "explorer.found": "Tìm thấy <strong>{count}</strong> thuật ngữ trong tất cả các bài",
+    "explorer.found": "Tìm thấy <strong>{count}</strong> thuật ngữ trong tất cả các bài và các lớp",
     "explorer.noTerms": "Bài này chưa có thuật ngữ nào.",
     "explorer.illustration": "Hình minh hoạ cho {term}",
     "explorer.illustrationSoon": "Hình minh hoạ sắp có",
@@ -471,6 +515,8 @@ const MESSAGES = {
     "termSearch.label": "Tìm thuật ngữ Toán",
     "termSearch.none": "Không có thuật ngữ nào khớp với “{query}”.",
     "termSearch.listen": "Nghe {term}",
+    "termSearch.where": "Lớp {grade} · {lesson}",
+    "explorer.otherGrade": "Lớp {grade} · {lesson}",
 
     "footer.explore": "Khám phá",
     "footer.contact": "Liên hệ",

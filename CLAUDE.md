@@ -26,9 +26,10 @@ src/data/content.json             generated; imported directly by pages
 src/constants/chapterMeta.js      volumes and chapters (hand-written, not from the workbook)
 src/App.jsx                       page state, URL sync, breadcrumbs
 src/routing.js                    page ids, menu items, buildUrl (no data imports)
-src/worksheets.js                 every worksheet: id, chapter, lesson, title, href
+src/worksheets.js                 every Grade 6 worksheet: id, chapter, lesson, title, href
+src/gradeWorksheets.js            other grades' PDF worksheets, src/pages/worksheet/grade-<n>/Chapter_<roman>/
 src/learningPath.js               learn -> practise -> apply steps and What's next
-src/data/worksheetTitles.json     generated from public/worksheet-content*.js
+src/data/worksheetTitles.json     generated from public/worksheet-content*.js (Grade 7: worksheetTitlesGrade7.json)
 src/pages/                        one file per page
 src/components/                   SiteHeader, Breadcrumb, VolumeChapterPage, ...
 src/styles.css                    app styling; imports header.css
@@ -37,6 +38,9 @@ src/site-header.jsx               mounts SiteHeader on worksheet.html
 worksheet.html                    standalone worksheet page (Vite input, see vite.config.js)
 public/                           logos, worksheet scripts, referenced by absolute path
 public/term-images/               term pictures, lesson-<n>-<english slug>.png (npm run term-images)
+grade 7/                          Grade 7 terms workbook and pictures (source for the importer)
+scripts/import-grade-terms.mjs    grade N workbook -> src/data/gradeNTerms.json + public/term-images/grade-N/
+src/termSets.js                   each grade's terms, lessons and chapters behind one shape
 ```
 
 **Pages are React state in `App.jsx`, kept in step with the URL.** `readRoute`
@@ -52,6 +56,47 @@ term with its picture. `?page=terms-chapter` URLs redirect there in `readRoute`.
 Pictures come from `src/data/termImages.json`, generated from `public/term-images/`
 (file name = `termImageName(term)` in `src/termImages.js`, e.g.
 `lesson-1-do-not-belong-to.png`).
+
+**Maths terms, flashcards and worksheets exist for Grades 6 and 7.**
+`READY_GRADES` in `routing.js` says which grades each section has (the header's grade
+menu shows "Coming soon" for the rest). Grade 7 comes from `grade 7/Maths terms grade
+7.xlsx` via `npm run grade-terms -- 7`, which writes `src/data/grade7Terms.json` (volumes,
+chapters, lessons and terms, each term with its picture) and copies the pictures to
+`public/term-images/grade-7/`, matched by position (`g7-ch<chapter>-<nn>-...`). Lesson
+names repeat between grades, so pages look lessons up in `getTermSet(grade)`
+(`src/termSets.js`), and the grade travels in the URL
+(`?page=terms-lesson&lesson=lesson-3&grade=7`, `?page=flashcards-chapter&chapter=chapter-2&grade=7`).
+Grade 7 has no real-life section. Its learning path comes from `getGradePathSteps` and
+`getGradeNextSteps*` in `learningPath.js` (the term set is passed in, so worksheet.html does
+not load term data). Both term searches (the pill on the
+chapters page and the box on a lesson page) search every grade (`ALL_TERMS`), list the
+page's own grade first and label other grades' results; opening one switches grade.
+
+Grade 7 flashcards are its Maths terms, chapter by chapter (`FlashcardsPage` with
+`grade`); Grade 6 keeps its own `flashcard` sheet. Grade 7 fill-the-gap comes from
+`Math7_Vol1_Fill_The_Gap_Database.xlsx` and `Math7_Vol2_Fill_The_Gap_Database.xlsx` (sheet
+`Question_Database`, columns read by header name) via `npm run fill-the-gap` (Volume 1) and
+`npm run fill-the-gap -- Math7_Vol2_Fill_The_Gap_Database.xlsx`, which write
+`src/data/fillTheGapGrade7Volume1.json` (chapters I-V) and `...Volume2.json` (chapters VI-X);
+the grade and volume come from the IDs (`G7V2_...`). `FillTheGap.jsx` loads every
+`fillTheGapGrade*Volume*.json` by itself, so a new file only needs importing.
+A word may fill as many gaps as the answers use it. Both importers share `scripts/lib/xlsx.mjs`.
+
+Grade 7 worksheets are the PDFs from `worksheet grade 7/`, copied to
+`src/pages/worksheet/grade-7/Chapter_<roman>/` (`Lesson_NN_...pdf`, `Mixed_Practice_N.pdf`,
+`Chapter_<roman>_Review.pdf`; `gradeWorksheets.js` reads the place from the file name).
+Their interactive versions are `window.WORKSHEET_SETS_GRADE_7` in
+`public/worksheet-content-grade-7*.js`, opened as `worksheet.html?lesson=...&grade=7`.
+Their titles are the headings printed on the PDFs ("LESSON 13. TWO EQUAL TRIANGLES..." ->
+"Lesson 13: Two Equal Triangles. ..."); keep them in step with the PDFs, not with the
+Maths terms lesson names, which differ. `npm run worksheet-titles` copies them to
+`src/data/worksheetTitlesGrade7.json` for the cards, breadcrumbs and learning path
+(`gradeWorksheetTitle`). Other grades' PDFs show on `?page=worksheet-view`
+(`WorksheetViewPage`).
+
+The `grade 8/` and `grade 9/` folders hold term workbooks in the same layout that are not
+imported yet: run the importer, add the JSON to `IMPORTED` in `termSets.js` and the grade
+to `READY_GRADES`.
 
 **Lessons follow a learning path: 1 learn the terms -> 2 practise flashcards -> 3
 practice with worksheet.** `learningPath.js` decides where each step and "What's next"
@@ -99,7 +144,8 @@ python -m pip install openpyxl
 python scripts/import_excel.py                     # or pass a workbook path
 ```
 
-The importer reads columns by position, so reordering columns silently puts data
+Superscript and subscript runs in a cell become Unicode characters (`2³`), so powers
+keep their format. The importer reads columns by position, so reordering columns silently puts data
 in the wrong fields:
 
 | Sheet | Rows read | Columns |

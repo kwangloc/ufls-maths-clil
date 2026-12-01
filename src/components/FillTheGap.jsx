@@ -3,30 +3,51 @@ import fillTheGapVolume1 from "../data/fillTheGapVolume1.json";
 import fillTheGapVolume2 from "../data/fillTheGapVolume2.json";
 import { useT } from "../i18n";
 
-const fillTheGapLessons = [...fillTheGapVolume1, ...fillTheGapVolume2];
+// Lessons by grade. Grade 6 is in fillTheGapVolume1/2.json; other grades come
+// from scripts/import-fill-the-gap.mjs as fillTheGapGrade<grade>Volume<n>.json
+// and are picked up here without code changes. Used on flashcards and Grade 7
+// worksheet pages.
+const LESSONS_BY_GRADE = { 6: [...fillTheGapVolume1, ...fillTheGapVolume2] };
+const imported = import.meta.glob("../data/fillTheGapGrade*Volume*.json", {
+  eager: true,
+  import: "default",
+});
+for (const [file, lessons] of Object.entries(imported).sort(([a], [b]) => a.localeCompare(b))) {
+  const grade = Number(/fillTheGapGrade(\d+)Volume/.exec(file)[1]);
+  LESSONS_BY_GRADE[grade] = [...(LESSONS_BY_GRADE[grade] ?? []), ...lessons];
+}
 
 function normalizeAnswer(answer) {
   return answer.trim().toLocaleLowerCase().replace(/\s+/g, " ");
 }
 
-export default function FillTheGap({ chapterId }) {
+export function hasFillTheGapExercises(chapterId, grade) {
+  return (LESSONS_BY_GRADE[grade] ?? []).some((lesson) => lesson.chapterId === chapterId);
+}
+
+// A word can go in as many gaps as the answers need it (some lessons use
+// "Number line" twice); once it fills that many, it is greyed out.
+export default function FillTheGap({ chapterId, grade = 6, initialLessonNumber = null }) {
   const t = useT();
-  const [lessonIndex, setLessonIndex] = useState(0);
+  const lessons = useMemo(
+    () => (LESSONS_BY_GRADE[grade] ?? []).filter((item) => item.chapterId === chapterId),
+    [chapterId, grade],
+  );
+  const [lessonIndex, setLessonIndex] = useState(() => {
+    const index = lessons.findIndex((lesson) => lesson.lessonNumber === initialLessonNumber);
+    return index >= 0 ? index : 0;
+  });
   const [filledAnswers, setFilledAnswers] = useState([]);
   const [selectedWord, setSelectedWord] = useState(null);
   const [isChecked, setIsChecked] = useState(false);
 
   useEffect(() => {
-    setLessonIndex(0);
+    const index = lessons.findIndex((lesson) => lesson.lessonNumber === initialLessonNumber);
+    setLessonIndex(index >= 0 ? index : 0);
     setFilledAnswers([]);
     setSelectedWord(null);
     setIsChecked(false);
-  }, [chapterId]);
-
-  const lessons = useMemo(
-    () => fillTheGapLessons.filter((item) => item.chapterId === chapterId),
-    [chapterId],
-  );
+  }, [chapterId, grade, initialLessonNumber, lessons]);
   const lesson = lessons[lessonIndex];
 
   const gapAnswers = useMemo(
@@ -34,13 +55,25 @@ export default function FillTheGap({ chapterId }) {
     [lesson],
   );
 
+  // How many gaps each word may fill: how often it is an answer (at least 1).
+  function allowedUses(word) {
+    const key = normalizeAnswer(word);
+    return Math.max(1, gapAnswers.filter((answer) => normalizeAnswer(answer) === key).length);
+  }
+
+  function timesUsed(word, answers = filledAnswers) {
+    return answers.filter((value) => value === word).length;
+  }
+
   function placeWord(word, gapIndex) {
     if (!lesson.wordBank.includes(word)) return;
 
     setFilledAnswers((current) => {
       const next = [...current];
-      const previousIndex = next.indexOf(word);
-      if (previousIndex >= 0) next[previousIndex] = null;
+      if (next[gapIndex] !== word && timesUsed(word, next) >= allowedUses(word)) {
+        // All its uses are taken: move it from the gap it filled first.
+        next[next.indexOf(word)] = null;
+      }
       next[gapIndex] = word;
       return next;
     });
@@ -120,7 +153,7 @@ export default function FillTheGap({ chapterId }) {
         <div className="fill-gap-bank-title">{t("gap.wordBankTitle")}</div>
         <div className="fill-gap-word-list">
           {lesson.wordBank.map((word) => {
-            const isUsed = filledAnswers.includes(word);
+            const isUsed = timesUsed(word) >= allowedUses(word);
             return (
               <button
                 key={word}

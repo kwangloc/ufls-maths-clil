@@ -11,6 +11,8 @@ export const PAGES = {
   FLASHCARDS_CHAPTER: "flashcards-chapter",
   WORKSHEETS: "worksheets",
   WORKSHEETS_CHAPTER: "worksheets-chapter",
+  // One PDF worksheet of a grade other than 6 (Grade 6 uses worksheet.html).
+  WORKSHEET_VIEW: "worksheet-view",
   TIPS: "tips",
   TIPS_DETAIL: "tips-detail",
   TALK_MOVES: "talk-moves",
@@ -28,6 +30,19 @@ export const NAV_ITEMS = [
 ];
 
 export const GRADES = [6, 7, 8, 9];
+
+// Grades with content in each section; the others say "Coming soon". Grades
+// other than 6 get their Maths terms and flashcards from src/termSets.js and
+// their worksheets from src/gradeWorksheets.js.
+const READY_GRADES = {
+  [PAGES.TERMS]: [6, 7],
+  [PAGES.FLASHCARDS]: [6, 7],
+  [PAGES.WORKSHEETS]: [6, 7],
+};
+
+export function isGradeReady(page, grade) {
+  return (READY_GRADES[getNavSection(page)] ?? [6]).includes(grade);
+}
 
 // Sections that have a grade menu, with the message key of their display name.
 export const RESOURCE_PAGES = {
@@ -49,6 +64,7 @@ const NAV_SECTION = {
   [PAGES.TERMS_LESSON]: PAGES.TERMS,
   [PAGES.FLASHCARDS_CHAPTER]: PAGES.FLASHCARDS,
   [PAGES.WORKSHEETS_CHAPTER]: PAGES.WORKSHEETS,
+  [PAGES.WORKSHEET_VIEW]: PAGES.WORKSHEETS,
   [PAGES.TIPS_DETAIL]: PAGES.TIPS,
   [PAGES.TALK_MOVES]: PAGES.TIPS,
 };
@@ -63,14 +79,25 @@ export function lessonToSlug(lesson) {
   return number ? `lesson-${number}` : lesson;
 }
 
-export function buildUrl({ page, chapter, lesson, tip, move, grade = 6 }) {
+// Pages whose URL carries the grade (when it is not 6).
+const GRADE_PAGES = new Set([
+  ...Object.keys(RESOURCE_PAGES),
+  PAGES.TERMS_CHAPTER,
+  PAGES.TERMS_LESSON,
+  PAGES.FLASHCARDS_CHAPTER,
+  PAGES.WORKSHEETS_CHAPTER,
+  PAGES.WORKSHEET_VIEW,
+]);
+
+export function buildUrl({ page, chapter, lesson, tip, move, worksheet, grade = 6 }) {
   if (page === PAGES.HOME) return "/";
   const params = new URLSearchParams({ page });
-  if (RESOURCE_PAGES[page] && grade !== 6) params.set("grade", grade);
+  if (GRADE_PAGES.has(page) && grade !== 6) params.set("grade", grade);
   if (CHAPTER_PAGES[page]) params.set("chapter", chapter);
   if (page === PAGES.TERMS_LESSON) params.set("lesson", lessonToSlug(lesson));
   if (page === PAGES.TIPS_DETAIL && tip) params.set("tip", tip);
   if (page === PAGES.TALK_MOVES && move) params.set("move", move);
+  if (page === PAGES.WORKSHEET_VIEW && worksheet) params.set("worksheet", worksheet);
   return `/?${params.toString()}`;
 }
 

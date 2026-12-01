@@ -25,6 +25,153 @@ window.WORKSHEET_FIGURES = {
     "9.46": "/worksheet-figures/chapter-9-review/9.46.png",
     "9.49": "/worksheet-figures/chapter-9-review/9.49.png"
   },
+  "grade-7-chapter-10-review": {
+    "10.16": "/worksheet-figures/grade-7-chapter-10-review/10.16.png",
+    "10.20": "/worksheet-figures/grade-7-chapter-10-review/10.20.png"
+  },
+  "grade-7-chapter-3-review": {
+    "6": "/worksheet-figures/grade-7-chapter-3-review/6.png",
+    "7": "/worksheet-figures/grade-7-chapter-3-review/7.png",
+    "8": "/worksheet-figures/grade-7-chapter-3-review/8.png",
+    "9": "/worksheet-figures/grade-7-chapter-3-review/9.png",
+    "3.33": "/worksheet-figures/grade-7-chapter-3-review/3.33.png",
+    "3.34": "/worksheet-figures/grade-7-chapter-3-review/3.34.png",
+    "3.35": "/worksheet-figures/grade-7-chapter-3-review/3.35.png",
+    "3.36": "/worksheet-figures/grade-7-chapter-3-review/3.36.png",
+    "3.37": "/worksheet-figures/grade-7-chapter-3-review/3.37.png"
+  },
+  "grade-7-chapter-4-review": {
+    "4.51": "/worksheet-figures/grade-7-chapter-4-review/4.51.png",
+    "4.54": "/worksheet-figures/grade-7-chapter-4-review/4.54.png",
+    "4.55": "/worksheet-figures/grade-7-chapter-4-review/4.55.png",
+    "4.56": "/worksheet-figures/grade-7-chapter-4-review/4.56.png",
+    "4.57": "/worksheet-figures/grade-7-chapter-4-review/4.57.png",
+    "4.58": "/worksheet-figures/grade-7-chapter-4-review/4.58.png",
+    "4.59": "/worksheet-figures/grade-7-chapter-4-review/4.59.png",
+    "4.60": "/worksheet-figures/grade-7-chapter-4-review/4.60.png"
+  },
+  "grade-7-chapter-5-review": {
+    "5.25": "/worksheet-figures/grade-7-chapter-5-review/5.25.png",
+    "5.27": "/worksheet-figures/grade-7-chapter-5-review/5.27.png",
+    "5.29": "/worksheet-figures/grade-7-chapter-5-review/5.29.png",
+    "5.30": "/worksheet-figures/grade-7-chapter-5-review/5.30.png",
+    "5.31": "/worksheet-figures/grade-7-chapter-5-review/5.31.png",
+    "5.32": "/worksheet-figures/grade-7-chapter-5-review/5.32.png"
+  },
+  "grade-7-lesson-1": {
+    "1.6": "/worksheet-figures/grade-7-lesson-1/1.6.png"
+  },
+  "grade-7-lesson-10": {
+    "3.18": "/worksheet-figures/grade-7-lesson-10/3.18.png",
+    "3.19": "/worksheet-figures/grade-7-lesson-10/3.19.png",
+    "3.21": "/worksheet-figures/grade-7-lesson-10/3.21.png",
+    "3.22": "/worksheet-figures/grade-7-lesson-10/3.22.png",
+    "3.23": "/worksheet-figures/grade-7-lesson-10/3.23.png",
+    "3.24": "/worksheet-figures/grade-7-lesson-10/3.24.png",
+    "3.25": "/worksheet-figures/grade-7-lesson-10/3.25.png",
+    "3.26": "/worksheet-figures/grade-7-lesson-10/3.26.png"
+  },
+  "grade-7-lesson-12": {
+    "4.1": "/worksheet-figures/grade-7-lesson-12/4.1.png",
+    "4.2": "/worksheet-figures/grade-7-lesson-12/4.2.png",
+    "4.3": "/worksheet-figures/grade-7-lesson-12/4.3.png",
+    "4.4": "/worksheet-figures/grade-7-lesson-12/4.4.png",
+    "4.5": "/worksheet-figures/grade-7-lesson-12/4.5.png",
+    "4.8": "/worksheet-figures/grade-7-lesson-12/4.8.png"
+  },
+  "grade-7-lesson-13": {
+    "4.13": "/worksheet-figures/grade-7-lesson-13/4.13.png",
+    "4.14": "/worksheet-figures/grade-7-lesson-13/4.14.png",
+    "4.15": "/worksheet-figures/grade-7-lesson-13/4.15.png",
+    "4.16": "/worksheet-figures/grade-7-lesson-13/4.16.png",
+    "4.17": "/worksheet-figures/grade-7-lesson-13/4.17.png",
+    "4.18": "/worksheet-figures/grade-7-lesson-13/4.18.png",
+    "4.19": "/worksheet-figures/grade-7-lesson-13/4.19.png",
+    "4.20": "/worksheet-figures/grade-7-lesson-13/4.20.png"
+  },
+  "grade-7-lesson-14": {
+    "4.21": "/worksheet-figures/grade-7-lesson-14/4.21.png",
+    "4.24": "/worksheet-figures/grade-7-lesson-14/4.24.png",
+    "4.25": "/worksheet-figures/grade-7-lesson-14/4.25.png",
+    "4.26": "/worksheet-figures/grade-7-lesson-14/4.26.png",
+    "4.27": "/worksheet-figures/grade-7-lesson-14/4.27.png",
+    "4.28": "/worksheet-figures/grade-7-lesson-14/4.28.png",
+    "4.29": "/worksheet-figures/grade-7-lesson-14/4.29.png",
+    "4.30": "/worksheet-figures/grade-7-lesson-14/4.30.png"
+  },
+  "grade-7-lesson-15": {
+    "4.31": "/worksheet-figures/grade-7-lesson-15/4.31.png",
+    "4.32": "/worksheet-figures/grade-7-lesson-15/4.32.png",
+    "4.33": "/worksheet-figures/grade-7-lesson-15/4.33.png",
+    "4.34": "/worksheet-figures/grade-7-lesson-15/4.34.png",
+    "4.35": "/worksheet-figures/grade-7-lesson-15/4.35.png",
+    "4.36": "/worksheet-figures/grade-7-lesson-15/4.36.png",
+    "4.38": "/worksheet-figures/grade-7-lesson-15/4.38.png",
+    "4.39": "/worksheet-figures/grade-7-lesson-15/4.39.png",
+    "4.40": "/worksheet-figures/grade-7-lesson-15/4.40.png"
+  },
+  "grade-7-lesson-16": {
+    "4.41": "/worksheet-figures/grade-7-lesson-16/4.41.png",
+    "4.42": "/worksheet-figures/grade-7-lesson-16/4.42.png",
+    "4.43": "/worksheet-figures/grade-7-lesson-16/4.43.png",
+    "4.44": "/worksheet-figures/grade-7-lesson-16/4.44.png",
+    "4.45": "/worksheet-figures/grade-7-lesson-16/4.45.png",
+    "4.46": "/worksheet-figures/grade-7-lesson-16/4.46.png",
+    "4.47": "/worksheet-figures/grade-7-lesson-16/4.47.png",
+    "4.48": "/worksheet-figures/grade-7-lesson-16/4.48.png",
+    "4.50": "/worksheet-figures/grade-7-lesson-16/4.50.png"
+  },
+  "grade-7-lesson-18": {
+    "5.10": "/worksheet-figures/grade-7-lesson-18/5.10.png",
+    "5.11": "/worksheet-figures/grade-7-lesson-18/5.11.png",
+    "5.12": "/worksheet-figures/grade-7-lesson-18/5.12.png",
+    "5.13": "/worksheet-figures/grade-7-lesson-18/5.13.png",
+    "5.14": "/worksheet-figures/grade-7-lesson-18/5.14.png",
+    "5.15": "/worksheet-figures/grade-7-lesson-18/5.15.png",
+    "5.16": "/worksheet-figures/grade-7-lesson-18/5.16.png",
+    "5.9": "/worksheet-figures/grade-7-lesson-18/5.9.png"
+  },
+  "grade-7-lesson-19": {
+    "5.17": "/worksheet-figures/grade-7-lesson-19/5.17.png",
+    "5.18": "/worksheet-figures/grade-7-lesson-19/5.18.png",
+    "5.19": "/worksheet-figures/grade-7-lesson-19/5.19.png",
+    "5.20": "/worksheet-figures/grade-7-lesson-19/5.20.png",
+    "5.21": "/worksheet-figures/grade-7-lesson-19/5.21.png",
+    "5.23": "/worksheet-figures/grade-7-lesson-19/5.23.png",
+    "5.24": "/worksheet-figures/grade-7-lesson-19/5.24.png"
+  },
+  "grade-7-lesson-2": {
+    "1.10": "/worksheet-figures/grade-7-lesson-2/1.10.png",
+    "1.11": "/worksheet-figures/grade-7-lesson-2/1.11.png"
+  },
+  "grade-7-lesson-36": {
+    "10.1": "/worksheet-figures/grade-7-lesson-36/10.1.png",
+    "10.6": "/worksheet-figures/grade-7-lesson-36/10.6.png"
+  },
+  "grade-7-lesson-37": {
+    "10.10": "/worksheet-figures/grade-7-lesson-37/10.10.png",
+    "10.12": "/worksheet-figures/grade-7-lesson-37/10.12.png",
+    "10.13": "/worksheet-figures/grade-7-lesson-37/10.13.png",
+    "10.14": "/worksheet-figures/grade-7-lesson-37/10.14.png",
+    "10.15": "/worksheet-figures/grade-7-lesson-37/10.15.png",
+    "10.9": "/worksheet-figures/grade-7-lesson-37/10.9.png"
+  },
+  "grade-7-lesson-4": {
+    "1.31": "/worksheet-figures/grade-7-lesson-4/1.31.png"
+  },
+  "grade-7-lesson-8": {
+    "3.1": "/worksheet-figures/grade-7-lesson-8/3.1.png",
+    "3.2": "/worksheet-figures/grade-7-lesson-8/3.2.png",
+    "3.5": "/worksheet-figures/grade-7-lesson-8/3.5.png"
+  },
+  "grade-7-lesson-9": {
+    "3.12": "/worksheet-figures/grade-7-lesson-9/3.12.png",
+    "3.13": "/worksheet-figures/grade-7-lesson-9/3.13.png",
+    "3.14": "/worksheet-figures/grade-7-lesson-9/3.14.png",
+    "3.15": "/worksheet-figures/grade-7-lesson-9/3.15.png",
+    "3.17": "/worksheet-figures/grade-7-lesson-9/3.17.png",
+    "3.9": "/worksheet-figures/grade-7-lesson-9/3.9.png"
+  },
   "lesson-18": {
     "4.1": "/worksheet-figures/lesson-18/4.1.png",
     "4.4": "/worksheet-figures/lesson-18/4.4.png",

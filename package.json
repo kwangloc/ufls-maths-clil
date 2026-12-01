@@ -12,7 +12,9 @@
     "preview": "vite preview",
     "start": "serve dist -l tcp://0.0.0.0:${PORT:-3000}",
     "worksheet-titles": "node scripts/build-worksheet-titles.mjs",
-    "term-images": "node scripts/build-term-images.mjs"
+    "term-images": "node scripts/build-term-images.mjs",
+    "grade-terms": "node scripts/import-grade-terms.mjs",
+    "fill-the-gap": "node scripts/import-fill-the-gap.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

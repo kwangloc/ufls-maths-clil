@@ -7,6 +7,7 @@ import {
   RESOURCE_PAGES,
   buildUrl,
   getNavSection,
+  isGradeReady,
   isPlainLeftClick,
 } from "../routing";
 import { useT } from "../i18n";
@@ -128,7 +129,7 @@ export default function SiteHeader({ activePage, onNavigate, onSelectGrade }) {
                     }
                   >
                     <span>{t("grade", { grade })}</span>
-                    {grade !== 6 && (
+                    {!isGradeReady(item.id, grade) && (
                       <span className="grade-option-status">{t("comingSoon")}</span>
                     )}
                   </a>
