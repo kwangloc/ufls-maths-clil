@@ -37,6 +37,7 @@ src/header.css                    header styling, shared with the standalone pag
 src/site-header.jsx               mounts SiteHeader on worksheet.html
 worksheet.html                    standalone worksheet page (Vite input, see vite.config.js)
 public/                           logos, worksheet scripts, referenced by absolute path
+public/videos/user-guide.mp4      user guide video on Home (components/UserGuideVideo.jsx), above Questions & Feedback
 public/term-images/               term pictures, lesson-<n>-<english slug>.png (npm run term-images)
 grade 7/                          Grade 7 terms workbook and pictures (source for the importer)
 scripts/import-grade-terms.mjs    grade N workbook -> src/data/gradeNTerms.json + public/term-images/grade-N/

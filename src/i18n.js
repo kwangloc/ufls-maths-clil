@@ -73,6 +73,9 @@ const MESSAGES = {
 
     "empty.title": "Nothing here yet",
 
+    "guide.title": "User guide",
+    "guide.text": "Watch this short video to see how to use the site.",
+    "guide.unsupported": "Your browser cannot play this video.",
     "feedback.title": "Questions & Feedback",
     "feedback.submit": "Comment",
     "feedback.message": "Leave a message...",
@@ -327,6 +330,9 @@ const MESSAGES = {
 
     "empty.title": "Chưa có nội dung",
 
+    "guide.title": "Hướng dẫn sử dụng",
+    "guide.text": "Xem video ngắn này để biết cách sử dụng trang web.",
+    "guide.unsupported": "Trình duyệt của bạn không phát được video này.",
     "feedback.title": "Câu hỏi & Góp ý",
     "feedback.submit": "Gửi bình luận",
     "feedback.message": "Để lại lời nhắn...",

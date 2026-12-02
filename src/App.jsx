@@ -21,6 +21,7 @@ import TipsPage, { TeachingTipDetailPage } from "./pages/TipsPage";
 import AboutPage from "./pages/AboutPage";
 import TalkMovesPage from "./pages/TalkMovesPage";
 import FeedbackForm from "./components/FeedbackForm";
+import UserGuideVideo from "./components/UserGuideVideo";
 import Breadcrumb from "./components/Breadcrumb";
 import SiteHeader from "./components/SiteHeader";
 import Starfield, { makeStars } from "./components/Starfield";
@@ -649,6 +650,7 @@ function App() {
           </div>
         )}
 
+        {page === PAGES.HOME && <UserGuideVideo />}
         {page === PAGES.HOME && <FeedbackForm />}
       </main>
 
