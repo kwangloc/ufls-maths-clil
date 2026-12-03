@@ -1,0 +1,534 @@
+[
+  {
+    "lessonNumber": 18,
+    "chapterId": "chapter-6",
+    "title": "Lesson 18: The function y = ax² (a ≠ 0)",
+    "wordBank": [
+      "Vertex of a parabola",
+      "Quadratic function",
+      "Axis of symmetry",
+      "Parabola"
+    ],
+    "exercises": [
+      {
+        "text": "A function of the form y = ax² with a ≠ 0, such as y = 2x² or S = 0.16d², is a _____________.",
+        "answers": [
+          "Quadratic function"
+        ]
+      },
+      {
+        "text": "The graph of y = ax² (a ≠ 0) is a curve called a _____________, and it always passes through the origin.",
+        "answers": [
+          "Parabola"
+        ]
+      },
+      {
+        "text": "For y = 2x², the origin O is the lowest point of the graph and is called the _____________; for y = –2x², O is the highest point.",
+        "answers": [
+          "Vertex of a parabola"
+        ]
+      },
+      {
+        "text": "Since the points (x; y) and (–x; y) both lie on the graph of y = ax², the y-axis Oy is the graph's _____________.",
+        "answers": [
+          "Axis of symmetry"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 19,
+    "chapterId": "chapter-6",
+    "title": "Lesson 19: Quadratic equations with one variable",
+    "wordBank": [
+      "Reduced discriminant (Delta prime)",
+      "Double root",
+      "Quadratic equation with one variable",
+      "Discriminant (Delta)"
+    ],
+    "exercises": [
+      {
+        "text": "An equation of the form ax² + bx + c = 0, where a, b and c are given numbers and a ≠ 0, is a _____________.",
+        "answers": [
+          "Quadratic equation with one variable"
+        ]
+      },
+      {
+        "text": "For 2x² – 5x + 3 = 0, the _____________ is (–5)² – 4·2·3 = 1 > 0, so the equation has two distinct roots.",
+        "answers": [
+          "Discriminant (Delta)"
+        ]
+      },
+      {
+        "text": "When b = 2b', we may use the _____________ Δ' = b'² – ac; for x² – 6x + 5 = 0 it equals (–3)² – 5 = 4.",
+        "answers": [
+          "Reduced discriminant (Delta prime)"
+        ]
+      },
+      {
+        "text": "If Δ = 0, as for x² – 4x + 4 = 0, the equation has a _____________ x₁ = x₂ = 2.",
+        "answers": [
+          "Double root"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 20,
+    "chapterId": "chapter-6",
+    "title": "Lesson 20: Vieta's Theorem and its applications",
+    "wordBank": [
+      "Mental root calculation",
+      "Vieta's formulas"
+    ],
+    "exercises": [
+      {
+        "text": "If x₁ and x₂ are the roots of ax² + bx + c = 0, then x₁ + x₂ = –b/a and x₁x₂ = c/a; these relations are known as _____________.",
+        "answers": [
+          "Vieta's formulas"
+        ]
+      },
+      {
+        "text": "Noticing that a + b + c = 2 – 5 + 3 = 0 in 2x² – 5x + 3 = 0 gives the roots 1 and 3/2 without the formula; this quick method is _____________.",
+        "answers": [
+          "Mental root calculation"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 21,
+    "chapterId": "chapter-6",
+    "title": "Lesson 21: Solving problems by setting up equations",
+    "wordBank": [
+      "Setting up a quadratic equation",
+      "Quadratic equation with one variable",
+      "Discriminant (Delta)",
+      "Vieta's formulas",
+      "Double root"
+    ],
+    "exercises": [
+      {
+        "text": "Steps to solve a word problem by _____________: Step 1. _____________: choose the unknown and set an appropriate condition for it; express the unknown quantities in terms of the unknown and the known quantities; form an equation (such as a _____________) expressing the relationship between the quantities.",
+        "answers": [
+          "Setting up a quadratic equation",
+          "Setting up a quadratic equation",
+          "Quadratic equation with one variable"
+        ]
+      },
+      {
+        "text": "Step 2. Solve the equation (for example, by using the _____________ or _____________).",
+        "answers": [
+          "Discriminant (Delta)",
+          "Vieta's formulas"
+        ]
+      },
+      {
+        "text": "Step 3. Answer: check which root (or _____________) of the equation satisfies the condition of the unknown and the condition of the equation, which one does not, and then draw a conclusion.",
+        "answers": [
+          "Double root"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 22,
+    "chapterId": "chapter-7",
+    "title": "Lesson 22: Frequency tables and frequency charts",
+    "wordBank": [
+      "Frequency table",
+      "Frequency diagram",
+      "Frequency"
+    ],
+    "exercises": [
+      {
+        "text": "The number of times a value appears in a data sample is that value's _____________.",
+        "answers": [
+          "Frequency"
+        ]
+      },
+      {
+        "text": "A table that lists each value of a data sample next to the number of times it appears is a _____________.",
+        "answers": [
+          "Frequency table"
+        ]
+      },
+      {
+        "text": "A column chart or a line chart drawn from a frequency table is called a _____________.",
+        "answers": [
+          "Frequency diagram"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 23,
+    "chapterId": "chapter-7",
+    "title": "Lesson 23: Relative frequency tables and relative frequency charts",
+    "wordBank": [
+      "Relative frequency table",
+      "Relative frequency chart",
+      "Relative frequency"
+    ],
+    "exercises": [
+      {
+        "text": "If a value appears m times in a sample of n data, then m/n, often written as a percentage, is that value's _____________.",
+        "answers": [
+          "Relative frequency"
+        ]
+      },
+      {
+        "text": "A table showing each value together with its percentage of the whole sample is a _____________.",
+        "answers": [
+          "Relative frequency table"
+        ]
+      },
+      {
+        "text": "A pie chart or column chart drawn from a relative frequency table is a _____________.",
+        "answers": [
+          "Relative frequency chart"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 24,
+    "chapterId": "chapter-7",
+    "title": "Lesson 24: Grouped frequency tables, grouped relative frequency tables, and charts",
+    "wordBank": [
+      "Class mark (Midpoint)",
+      "Grouped frequency table",
+      "Class interval (Group)"
+    ],
+    "exercises": [
+      {
+        "text": "A frequency table whose rows are groups such as [0; 1), [1; 2) and [2; 3) hours of self-study, instead of single values, is a _____________.",
+        "answers": [
+          "Grouped frequency table"
+        ]
+      },
+      {
+        "text": "Each half-open interval [a; b), such as [1; 2) hours, into which the data are sorted is a _____________.",
+        "answers": [
+          "Class interval (Group)"
+        ]
+      },
+      {
+        "text": "To draw a relative frequency line chart for grouped data, each group [aᵢ; aᵢ₊₁) is represented by its _____________, xᵢ = (aᵢ + aᵢ₊₁)/2.",
+        "answers": [
+          "Class mark (Midpoint)"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 25,
+    "chapterId": "chapter-8",
+    "title": "Lesson 25: Random experiments and sample spaces",
+    "wordBank": [
+      "Sample space",
+      "Possible outcome",
+      "Random experiment"
+    ],
+    "exercises": [
+      {
+        "text": "Drawing two names at random from four customers is a _____________: we cannot know the result in advance, but we can list all the results that may occur.",
+        "answers": [
+          "Random experiment"
+        ]
+      },
+      {
+        "text": "The set of all possible outcomes of that draw is its _____________, written Ω.",
+        "answers": [
+          "Sample space"
+        ]
+      },
+      {
+        "text": "Each pair of customers that might be drawn, for example {A; B}, is a _____________ of the draw.",
+        "answers": [
+          "Possible outcome"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 26,
+    "chapterId": "chapter-8",
+    "title": "Lesson 26: Probability of events associated with experiments",
+    "wordBank": [
+      "Favorable outcome",
+      "Probability of an event",
+      "Event"
+    ],
+    "exercises": [
+      {
+        "text": "\"The two chosen students are of different genders\" is an _____________ related to the experiment: it may or may not happen.",
+        "answers": [
+          "Event"
+        ]
+      },
+      {
+        "text": "Each chosen pair made up of one boy and one girl makes that statement happen, so it is a _____________ for it.",
+        "answers": [
+          "Favorable outcome"
+        ]
+      },
+      {
+        "text": "When all outcomes are equally likely, the _____________ A is P(A) = n(A)/n(Ω); choosing two of 3 boys and 2 girls, the chance of one boy and one girl is 6/10 = 3/5.",
+        "answers": [
+          "Probability of an event"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 27,
+    "chapterId": "chapter-9",
+    "title": "Lesson 27: Inscribed angles",
+    "wordBank": [
+      "Intercepted arc",
+      "Inscribed angle"
+    ],
+    "exercises": [
+      {
+        "text": "An angle whose vertex lies on a circle and whose two sides contain two chords of that circle, such as angle ACB, is an _____________.",
+        "answers": [
+          "Inscribed angle"
+        ]
+      },
+      {
+        "text": "The arc lying inside angle ACB, whose vertex is on the circle, is that angle's _____________, and the angle measures half of it.",
+        "answers": [
+          "Intercepted arc"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 28,
+    "chapterId": "chapter-9",
+    "title": "Lesson 28: Circumcircles and incircles of a triangle",
+    "wordBank": [
+      "Inscribed circle (Incircle)",
+      "Inscribed triangle",
+      "Circumscribed triangle",
+      "Circumcenter",
+      "Circumscribed circle (Circumcircle)",
+      "Incenter"
+    ],
+    "exercises": [
+      {
+        "text": "The circle passing through all three vertices of triangle ABC is the triangle's _____________.",
+        "answers": [
+          "Circumscribed circle (Circumcircle)"
+        ]
+      },
+      {
+        "text": "The intersection point of the three perpendicular bisectors of a triangle is the _____________; for a right triangle it is the midpoint of the hypotenuse.",
+        "answers": [
+          "Circumcenter"
+        ]
+      },
+      {
+        "text": "If all three vertices of triangle ABC lie on circle (O), then ABC is an _____________ in (O).",
+        "answers": [
+          "Inscribed triangle"
+        ]
+      },
+      {
+        "text": "The circle that touches all three sides of a triangle is the triangle's _____________.",
+        "answers": [
+          "Inscribed circle (Incircle)"
+        ]
+      },
+      {
+        "text": "The intersection point of the three angle bisectors of a triangle is the _____________, the centre of the circle that touches all three sides.",
+        "answers": [
+          "Incenter"
+        ]
+      },
+      {
+        "text": "When circle (I) touches sides BC, CA and AB at D, E and F, we also say that ABC is a _____________ about (I).",
+        "answers": [
+          "Circumscribed triangle"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 29,
+    "chapterId": "chapter-9",
+    "title": "Lesson 29: Cyclic quadrilaterals",
+    "wordBank": [
+      "Circumcircle of a quadrilateral",
+      "Cyclic quadrilateral"
+    ],
+    "exercises": [
+      {
+        "text": "A quadrilateral whose four vertices all lie on one circle is a _____________, and its opposite angles add up to 180°.",
+        "answers": [
+          "Cyclic quadrilateral"
+        ]
+      },
+      {
+        "text": "For rectangle ABCD with AB = 3 cm and AD = 4 cm, the _____________ has its centre where the diagonals meet and a radius of 2.5 cm.",
+        "answers": [
+          "Circumcircle of a quadrilateral"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 30,
+    "chapterId": "chapter-9",
+    "title": "Lesson 30: Regular polygons",
+    "wordBank": [
+      "Rotation",
+      "Polygon",
+      "Regular polygon"
+    ],
+    "exercises": [
+      {
+        "text": "Figure ABCDE, made of five segments AB, BC, CD, DE and EA in which no two segments with a common endpoint lie on one line, is a _____________ with five vertices.",
+        "answers": [
+          "Polygon"
+        ]
+      },
+      {
+        "text": "A polygon whose sides are all equal and whose angles are all equal, such as an equilateral triangle or a square, is a _____________.",
+        "answers": [
+          "Regular polygon"
+        ]
+      },
+      {
+        "text": "A clockwise _____________ of α° about O keeps O fixed and moves every other point A to a point B on (O; OA) so that arc AB measures α°.",
+        "answers": [
+          "Rotation"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 31,
+    "chapterId": "chapter-10",
+    "title": "Lesson 31: Cylinders and cones",
+    "wordBank": [
+      "Volume of a cylinder",
+      "Height of a cylinder",
+      "Cylinder (Right circular cylinder)",
+      "Circular base of a cylinder",
+      "Apex",
+      "Volume of a cone",
+      "Cone (Right circular cone)",
+      "Lateral area of a cone",
+      "Lateral area of a cylinder",
+      "Slant height / Generatrix"
+    ],
+    "exercises": [
+      {
+        "text": "Rotating rectangle OABO' one full turn about its fixed side OO' produces a _____________.",
+        "answers": [
+          "Cylinder (Right circular cylinder)"
+        ]
+      },
+      {
+        "text": "Each of the two equal, parallel discs of a cylinder, traced out by sides OA and O'B, is a _____________.",
+        "answers": [
+          "Circular base of a cylinder"
+        ]
+      },
+      {
+        "text": "The length of segment OO', which joins the centres of the two bases, is the _____________.",
+        "answers": [
+          "Height of a cylinder"
+        ]
+      },
+      {
+        "text": "For a cylinder with base radius 3 cm and height 5 cm, the _____________ is 2π · 3 · 5 = 30π cm².",
+        "answers": [
+          "Lateral area of a cylinder"
+        ]
+      },
+      {
+        "text": "For the same cylinder, the _____________ is π · 3² · 5 = 45π cm³.",
+        "answers": [
+          "Volume of a cylinder"
+        ]
+      },
+      {
+        "text": "Rotating right triangle SOA one full turn about its fixed leg OA produces a _____________.",
+        "answers": [
+          "Cone (Right circular cone)"
+        ]
+      },
+      {
+        "text": "In a cone, the point S at the top, opposite the circular base, is the cone's _____________.",
+        "answers": [
+          "Apex"
+        ]
+      },
+      {
+        "text": "Each position of SA as it rotates, such as SB or SM, is a _____________ of the cone, and all of them have the same length l.",
+        "answers": [
+          "Slant height / Generatrix"
+        ]
+      },
+      {
+        "text": "For a cone with base radius 3 cm and slant height 5 cm, the _____________ is π · 3 · 5 = 15π cm².",
+        "answers": [
+          "Lateral area of a cone"
+        ]
+      },
+      {
+        "text": "For the same cone, whose height is 4 cm, the _____________ is ⅓ · π · 3² · 4 = 12π cm³.",
+        "answers": [
+          "Volume of a cone"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 32,
+    "chapterId": "chapter-10",
+    "title": "Lesson 32: Spheres",
+    "wordBank": [
+      "Volume of a sphere",
+      "Surface area of a sphere",
+      "Sphere",
+      "Radius of a sphere",
+      "Spherical surface"
+    ],
+    "exercises": [
+      {
+        "text": "Rotating a half-disc with centre O and radius R one full turn about its fixed diameter AB produces a _____________.",
+        "answers": [
+          "Sphere"
+        ]
+      },
+      {
+        "text": "The curved surface traced out by the semicircle when it makes that full turn is a _____________.",
+        "answers": [
+          "Spherical surface"
+        ]
+      },
+      {
+        "text": "Every point on the surface of the sphere is at the same distance R from the centre O, and R is the _____________.",
+        "answers": [
+          "Radius of a sphere"
+        ]
+      },
+      {
+        "text": "For a sphere with radius 3 cm, the _____________ is 4π · 3² = 36π cm².",
+        "answers": [
+          "Surface area of a sphere"
+        ]
+      },
+      {
+        "text": "For a sphere with radius 6 cm, the _____________ is (4/3)π · 6³ = 288π cm³.",
+        "answers": [
+          "Volume of a sphere"
+        ]
+      }
+    ]
+  }
+]

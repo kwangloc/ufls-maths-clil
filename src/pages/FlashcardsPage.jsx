@@ -12,8 +12,8 @@ import {
 import content from "../data/content.json";
 import volume2Terms from "../data/volume2Terms.json";
 import EmptyState from "../components/EmptyState";
-import VolumeChapterPage from "../components/VolumeChapterPage";
 import FillTheGap from "../components/FillTheGap";
+import VolumeChapterPage from "../components/VolumeChapterPage";
 import { getChapterById, getChapterLabel } from "../constants/chapterMeta";
 import { getTermSet } from "../termSets";
 import { useT } from "../i18n";
@@ -25,6 +25,8 @@ const STUDY_MODES = {
   ACTIVE_RECALL: "active-recall",
   FILL_THE_GAP: "fill-the-gap",
 };
+// Grades whose flashcards offer fill-the-gap (each needs fillTheGapGrade<n>Volume*.json).
+const FILL_THE_GAP_GRADES = [6, 7, 8, 9];
 const CHAPTER_CODE_BY_ID = {
   "chapter-1": "MATH6_U1_C1",
   "chapter-2": "MATH6_U1_C2",
@@ -260,11 +262,9 @@ export default function FlashcardsPage({ chapterId = null, grade = 6, onSelectCh
       label: t("flash.mode.activeRecall"),
       icon: Star,
     },
-    {
-      id: STUDY_MODES.FILL_THE_GAP,
-      label: t("flash.mode.fillTheGap"),
-      icon: ListChecks,
-    },
+    ...(FILL_THE_GAP_GRADES.includes(grade)
+      ? [{ id: STUDY_MODES.FILL_THE_GAP, label: t("flash.mode.fillTheGap"), icon: ListChecks }]
+      : []),
   ];
 
   const progressValue = filteredCards.length

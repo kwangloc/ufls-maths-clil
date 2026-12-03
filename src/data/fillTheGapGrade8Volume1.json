@@ -1,0 +1,607 @@
+[
+  {
+    "lessonNumber": 1,
+    "chapterId": "chapter-1",
+    "title": "Lesson 1: Monomials",
+    "wordBank": [
+      "Degree of a monomial",
+      "Coefficient",
+      "Simplified monomial",
+      "Monomial",
+      "Like monomials",
+      "Variable part"
+    ],
+    "exercises": [
+      {
+        "text": "The expression x + 2y is not a _____________ because it contains an addition, whereas 4x²y and 0.3xyx² are.",
+        "answers": [
+          "Monomial"
+        ]
+      },
+      {
+        "text": "A = 2xy(–3)x² has two numbers and the variable x appears twice, so it is not yet a _____________; rewritten as –6x³y, with one number and each variable appearing once with a positive integer exponent, it becomes one.",
+        "answers": [
+          "Simplified monomial"
+        ]
+      },
+      {
+        "text": "In –6x³y the number –6 is the _____________, and in xy² it equals 1 even though the 1 is not written.",
+        "answers": [
+          "Coefficient"
+        ]
+      },
+      {
+        "text": "After the number is taken away from –6x³y, the remaining factor x³y is called the _____________.",
+        "answers": [
+          "Variable part"
+        ]
+      },
+      {
+        "text": "For B = 5x²y³z, the sum of the exponents 2 + 3 + 1 = 6 is the _____________, while the number 0 is a monomial that has none.",
+        "answers": [
+          "Degree of a monomial"
+        ]
+      },
+      {
+        "text": "2x²y³ and –½x²y³ have non-zero coefficients and exactly the same letters with the same exponents, so they are _____________ and can be added by adding the numbers in front.",
+        "answers": [
+          "Like monomials"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 2,
+    "chapterId": "chapter-1",
+    "title": "Lesson 2: Polynomials",
+    "wordBank": [
+      "Degree of a polynomial",
+      "Simplified polynomial",
+      "Term",
+      "Polynomial"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________ is a sum of monomials, and every single monomial is also considered to be one.",
+        "answers": [
+          "Polynomial"
+        ]
+      },
+      {
+        "text": "Writing A = x³ – 3x²y + 3xy² as x³ + (–3x²y) + 3xy² shows that each monomial in the sum, such as –3x²y, is a _____________ of A.",
+        "answers": [
+          "Term"
+        ]
+      },
+      {
+        "text": "x³ – 3x²y + 3xy² – y³ + xy – 1 contains no two like monomials, so it is a _____________, while 2x² – 3xy + x² is not.",
+        "answers": [
+          "Simplified polynomial"
+        ]
+      },
+      {
+        "text": "In –xyz + 2x²y – 6z the monomials of highest degree have degree 3, so 3 is the _____________; the zero polynomial has none.",
+        "answers": [
+          "Degree of a polynomial"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 3,
+    "chapterId": "chapter-1",
+    "title": "Lesson 3: Addition and subtraction of polynomials",
+    "wordBank": [
+      "Subtraction of polynomials",
+      "Addition of polynomials"
+    ],
+    "exercises": [
+      {
+        "text": "Just like adding numbers, _____________ is commutative and associative, so A + B + C = (A + B) + C = A + (B + C).",
+        "answers": [
+          "Addition of polynomials"
+        ]
+      },
+      {
+        "text": "To find A – B, we join the two polynomials with a minus sign, remove the brackets so that every term of B changes its sign, and collect like terms; this operation is the _____________.",
+        "answers": [
+          "Subtraction of polynomials"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 4,
+    "chapterId": "chapter-1",
+    "title": "Lesson 4: Multiplication of polynomials",
+    "wordBank": [
+      "Multiplying a polynomial by a polynomial",
+      "Multiplying a monomial by a polynomial"
+    ],
+    "exercises": [
+      {
+        "text": "In (–4xy)·(2x² + xy – y²), the single term –4xy is multiplied by each term inside the brackets and the products are added; this is called _____________.",
+        "answers": [
+          "Multiplying a monomial by a polynomial"
+        ]
+      },
+      {
+        "text": "To expand (x + 3y + 2)(x + y), we multiply each term of the first factor by every term of the second and add the results, which is the rule for _____________.",
+        "answers": [
+          "Multiplying a polynomial by a polynomial"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 5,
+    "chapterId": "chapter-1",
+    "title": "Lesson 5: Division of a polynomial by a monomial",
+    "wordBank": [
+      "Division of a polynomial by a monomial",
+      "Exact division"
+    ],
+    "exercises": [
+      {
+        "text": "When there is a polynomial Q such that A = B·Q (B ≠ 0), we have an _____________ of A by B and write A : B = Q.",
+        "answers": [
+          "Exact division"
+        ]
+      },
+      {
+        "text": "In the _____________ (15x²y⁴ – 4x³y³ + 20x²y) : 5x²y, we divide each term by 5x²y and then add the results to get 3y³ – 0.8xy² + 4.",
+        "answers": [
+          "Division of a polynomial by a monomial"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 6,
+    "chapterId": "chapter-2",
+    "title": "Lesson 6: Difference of two squares. Square of a sum or a difference",
+    "wordBank": [
+      "Difference of two squares",
+      "Algebraic identity",
+      "Square of a sum",
+      "Square of a difference"
+    ],
+    "exercises": [
+      {
+        "text": "An equality A = B whose two sides are equal for every value of the variables, such as a(b + c) = ab + ac, is called an _____________.",
+        "answers": [
+          "Algebraic identity"
+        ]
+      },
+      {
+        "text": "We can quickly work out 101² = 100² + 2·100 + 1 = 10 201 by using the _____________, (A + B)² = A² + 2AB + B².",
+        "answers": [
+          "Square of a sum"
+        ]
+      },
+      {
+        "text": "The quick calculation 99² = 100² – 2·100 + 1 = 9 801 relies on the _____________, (A – B)² = A² – 2AB + B².",
+        "answers": [
+          "Square of a difference"
+        ]
+      },
+      {
+        "text": "Because x² – 9 is a _____________, it can be written as the product (x – 3)(x + 3).",
+        "answers": [
+          "Difference of two squares"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 7,
+    "chapterId": "chapter-2",
+    "title": "Lesson 7: Cube of a sum. Cube of a difference",
+    "wordBank": [
+      "Cube of a difference",
+      "Cube of a sum"
+    ],
+    "exercises": [
+      {
+        "text": "Expanding (x + 2)³ = x³ + 6x² + 12x + 8 applies the identity for the _____________.",
+        "answers": [
+          "Cube of a sum"
+        ]
+      },
+      {
+        "text": "27 – 27x + 9x² – x³ can be rewritten as (3 – x)³, which is the _____________ of 3 and x.",
+        "answers": [
+          "Cube of a difference"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 8,
+    "chapterId": "chapter-2",
+    "title": "Lesson 8: Sum and difference of two cubes",
+    "wordBank": [
+      "Difference of two cubes",
+      "Sum of two cubes"
+    ],
+    "exercises": [
+      {
+        "text": "Since 8x³ + y³ = (2x)³ + y³ is a _____________, it can be written as (2x + y)(4x² – 2xy + y²).",
+        "answers": [
+          "Sum of two cubes"
+        ]
+      },
+      {
+        "text": "Writing x³ – 1 as (x – 1)(x² + x + 1) uses the identity for the _____________.",
+        "answers": [
+          "Difference of two cubes"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 9,
+    "chapterId": "chapter-2",
+    "title": "Lesson 9: Factoring polynomials",
+    "wordBank": [
+      "Common factor",
+      "Grouping method",
+      "Factorization of polynomials"
+    ],
+    "exercises": [
+      {
+        "text": "_____________ means transforming a polynomial into a product of polynomials, for example x³ + x = x(x² + 1).",
+        "answers": [
+          "Factorization of polynomials"
+        ]
+      },
+      {
+        "text": "In 2(x + y) – 2y(x + y), the expression x + y appears in both parts, so we take it out as a _____________ to get 2(1 – y)(x + y).",
+        "answers": [
+          "Common factor"
+        ]
+      },
+      {
+        "text": "To factor x² – xy – 2y + 2x, Nam paired the terms as (x² – xy) + (2x – 2y); with this _____________ there can be more than one suitable way to pair the terms.",
+        "answers": [
+          "Grouping method"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 10,
+    "chapterId": "chapter-3",
+    "title": "Lesson 10: Quadrilaterals",
+    "wordBank": [
+      "Diagonal",
+      "Opposite angles",
+      "Quadrilateral",
+      "Convex quadrilateral",
+      "Opposite sides"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________ ABCD is a figure made of four segments AB, BC, CD and DA, no two of which lie on the same line.",
+        "answers": [
+          "Quadrilateral"
+        ]
+      },
+      {
+        "text": "In a _____________, the two vertices of any side always lie on the same side of the line through the other two vertices.",
+        "answers": [
+          "Convex quadrilateral"
+        ]
+      },
+      {
+        "text": "In quadrilateral ABCD, AB and CD share no vertex, so they are _____________; the same is true of BC and DA.",
+        "answers": [
+          "Opposite sides"
+        ]
+      },
+      {
+        "text": "Angles B and D of quadrilateral ABCD sit at two vertices that do not belong to the same side, so they form a pair of _____________.",
+        "answers": [
+          "Opposite angles"
+        ]
+      },
+      {
+        "text": "A segment joining two opposite vertices, such as BD, is a _____________; drawing it splits ABCD into two triangles and shows that the four angles add up to 360°.",
+        "answers": [
+          "Diagonal"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 11,
+    "chapterId": "chapter-3",
+    "title": "Lesson 11: Isosceles trapezoids",
+    "wordBank": [
+      "Isosceles trapezoid",
+      "Longer base",
+      "Shorter base",
+      "Trapezoid (US) / Trapezium (UK)",
+      "Leg / Lateral side"
+    ],
+    "exercises": [
+      {
+        "text": "A quadrilateral with two parallel opposite sides is called a _____________.",
+        "answers": [
+          "Trapezoid (US) / Trapezium (UK)"
+        ]
+      },
+      {
+        "text": "A trapezoid with two equal angles adjacent to one base is an _____________, and its two diagonals are always equal.",
+        "answers": [
+          "Isosceles trapezoid"
+        ]
+      },
+      {
+        "text": "In trapezoid ABCD with AB // CD, the two non-parallel sides AD and BC are each called a _____________, and the two angles next to one of them are supplementary.",
+        "answers": [
+          "Leg / Lateral side"
+        ]
+      },
+      {
+        "text": "In isosceles trapezoid ABCD with AB // CD and AB < CD, angles C and D lie next to the _____________ CD, while angles A and B lie next to the _____________ AB.",
+        "answers": [
+          "Longer base",
+          "Shorter base"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 12,
+    "chapterId": "chapter-3",
+    "title": "Lesson 12: Parallelograms",
+    "wordBank": [
+      "Parallelogram",
+      "Quadrilateral",
+      "Opposite sides",
+      "Opposite angles",
+      "Diagonals"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________ is a _____________ with _____________ that are parallel.",
+        "answers": [
+          "Parallelogram",
+          "Quadrilateral",
+          "Opposite sides"
+        ]
+      },
+      {
+        "text": "A _____________ has the following properties: _____________ are equal; _____________ are equal; the _____________ bisect each other (intersect at their midpoints).",
+        "answers": [
+          "Parallelogram",
+          "Opposite sides",
+          "Opposite angles",
+          "Diagonals"
+        ]
+      },
+      {
+        "text": "Besides using the definition, you can identify a _____________ using the following signs: each pair of _____________ is equal; one pair of _____________ is both parallel and equal; each pair of _____________ is equal; the _____________ bisect each other.",
+        "answers": [
+          "Parallelogram",
+          "Opposite sides",
+          "Opposite sides",
+          "Opposite angles",
+          "Diagonals"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 13,
+    "chapterId": "chapter-3",
+    "title": "Lesson 13: Rectangles",
+    "wordBank": [
+      "Rectangle",
+      "Quadrilateral",
+      "Diagonals",
+      "Parallelogram"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________ is a _____________ with four right angles.",
+        "answers": [
+          "Rectangle",
+          "Quadrilateral"
+        ]
+      },
+      {
+        "text": "In a _____________, the two _____________ are equal and bisect each other (intersect at their midpoints).",
+        "answers": [
+          "Rectangle",
+          "Diagonals"
+        ]
+      },
+      {
+        "text": "Besides using the definition, you can identify a _____________ using the following signs: a _____________ with one right angle is a _____________; a _____________ with two equal _____________ is a _____________.",
+        "answers": [
+          "Rectangle",
+          "Parallelogram",
+          "Rectangle",
+          "Parallelogram",
+          "Diagonals",
+          "Rectangle"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 14,
+    "chapterId": "chapter-3",
+    "title": "Lesson 14: Rhombuses and squares",
+    "wordBank": [
+      "Square",
+      "Rhombus"
+    ],
+    "exercises": [
+      {
+        "text": "A quadrilateral with four equal sides is a _____________; its diagonals are perpendicular, but unlike a square it need not have a right angle.",
+        "answers": [
+          "Rhombus"
+        ]
+      },
+      {
+        "text": "A rectangle with two equal adjacent sides is a _____________, and so is a rhombus with one right angle.",
+        "answers": [
+          "Square"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 15,
+    "chapterId": "chapter-4",
+    "title": "Lesson 15: Thales' theorem in a triangle",
+    "wordBank": [
+      "Converse of Thales' theorem",
+      "Proportional segments",
+      "Thales' theorem"
+    ],
+    "exercises": [
+      {
+        "text": "If AB/CD = A'B'/C'D', then AB and CD are _____________ with respect to A'B' and C'D'.",
+        "answers": [
+          "Proportional segments"
+        ]
+      },
+      {
+        "text": "In triangle DEF, MN // EF with M on DE and N on DF, so _____________ gives DM/ME = DN/NF.",
+        "answers": [
+          "Thales' theorem"
+        ]
+      },
+      {
+        "text": "If a line cuts two sides of a triangle and creates correspondingly proportional segments on them, the _____________ tells us that the line is parallel to the third side.",
+        "answers": [
+          "Converse of Thales' theorem"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 16,
+    "chapterId": "chapter-4",
+    "title": "Lesson 16: Triangle midsegments",
+    "wordBank": [
+      "Midsegment of a triangle",
+      "Proportional segments",
+      "Thales' theorem",
+      "Converse of Thales' theorem"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________ is a line segment connecting the midpoints of two sides of a triangle.",
+        "answers": [
+          "Midsegment of a triangle"
+        ]
+      },
+      {
+        "text": "A _____________ is parallel to the third side and half as long as that side.",
+        "answers": [
+          "Midsegment of a triangle"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 17,
+    "chapterId": "chapter-4",
+    "title": "Lesson 17: Angle bisector property of a triangle",
+    "wordBank": [
+      "Angle bisector theorem",
+      "Proportional segments",
+      "Thales' theorem",
+      "Converse of Thales' theorem",
+      "Midsegment of a triangle"
+    ],
+    "exercises": [
+      {
+        "text": "According to the _____________, in a triangle, the angle bisector of an angle divides the opposite side into two _____________ to the two sides adjacent to those segments.",
+        "answers": [
+          "Angle bisector theorem",
+          "Proportional segments"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 18,
+    "chapterId": "chapter-5",
+    "title": "Lesson 18: Data collection and classification",
+    "wordBank": [
+      "Qualitative data",
+      "Quantitative data"
+    ],
+    "exercises": [
+      {
+        "text": "The heights 128.1 cm, 132.9 cm and 125.7 cm are numbers, so they are _____________, which can be further divided into discrete and continuous data.",
+        "answers": [
+          "Quantitative data"
+        ]
+      },
+      {
+        "text": "The names of students' favourite sports – football, badminton, chess – are not numbers, so they are _____________.",
+        "answers": [
+          "Qualitative data"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 19,
+    "chapterId": "chapter-5",
+    "title": "Lesson 19: Representing data using tables and charts",
+    "wordBank": [
+      "Pie chart",
+      "Double bar chart"
+    ],
+    "exercises": [
+      {
+        "text": "To compare the numbers of boys and girls in class 8A for each shirt size (L, M, S), that is, to compare two data sets, we use a _____________.",
+        "answers": [
+          "Double bar chart"
+        ]
+      },
+      {
+        "text": "To show the percentages of 1 000 young people who read 0, 1–2 or more than 2 books last month as parts of one whole, the best choice is a _____________.",
+        "answers": [
+          "Pie chart"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 20,
+    "chapterId": "chapter-5",
+    "title": "Lesson 20: Analysing statistical data based on charts",
+    "wordBank": [
+      "Data analysis",
+      "Qualitative data",
+      "Quantitative data",
+      "Double bar chart",
+      "Pie chart"
+    ],
+    "exercises": [
+      {
+        "text": "When reading and interpreting charts: in a bar chart, when the origin of the vertical axis is not 0, the ratio of the heights of the bars is not equal to the ratio of the _____________ they represent.",
+        "answers": [
+          "Quantitative data"
+        ]
+      },
+      {
+        "text": "_____________ based on individual charts was introduced in Grades 6 and 7. However, in many cases, we can combine information from two or more charts (such as a _____________ or a _____________) or information from two or more data series represented on the same chart for analysis.",
+        "answers": [
+          "Data analysis",
+          "Double bar chart",
+          "Pie chart"
+        ]
+      }
+    ]
+  }
+]

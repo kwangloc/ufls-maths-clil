@@ -1,0 +1,643 @@
+[
+  {
+    "lessonNumber": 21,
+    "chapterId": "chapter-6",
+    "title": "Lesson 21: Algebraic fractions",
+    "wordBank": [
+      "Restriction on the variable",
+      "Algebraic fraction",
+      "Numerator",
+      "Denominator"
+    ],
+    "exercises": [
+      {
+        "text": "An expression of the form A/B, where A and B are polynomials and B is not the zero polynomial, is called an _____________.",
+        "answers": [
+          "Algebraic fraction"
+        ]
+      },
+      {
+        "text": "In (x – 3)/(x + 2), the polynomial x – 3 written above the bar is the _____________.",
+        "answers": [
+          "Numerator"
+        ]
+      },
+      {
+        "text": "Every polynomial, such as x³ – xy, can be seen as an algebraic fraction whose _____________ is 1.",
+        "answers": [
+          "Denominator"
+        ]
+      },
+      {
+        "text": "The value of (x² – x – 1)/(x² + 3x) can only be calculated when x² + 3x ≠ 0; this condition is the _____________ of the fraction.",
+        "answers": [
+          "Restriction on the variable"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 22,
+    "chapterId": "chapter-6",
+    "title": "Lesson 22: Basic properties of algebraic fractions",
+    "wordBank": [
+      "Finding common denominators",
+      "Common denominator",
+      "Simplifying algebraic fractions"
+    ],
+    "exercises": [
+      {
+        "text": "_____________ means changing a fraction into an equal but simpler one: factor the numerator and denominator, then divide both by their common factor.",
+        "answers": [
+          "Simplifying algebraic fractions"
+        ]
+      },
+      {
+        "text": "When we are _____________ for several fractions, we change them into new fractions that share one denominator and are each equal to the original fraction.",
+        "answers": [
+          "Finding common denominators"
+        ]
+      },
+      {
+        "text": "For 1/(2x² + 2x) and 1/(3x² – 6x), we choose 6x(x + 1)(x – 2) as the _____________ and divide it by each denominator to find the extra factor.",
+        "answers": [
+          "Common denominator"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 23,
+    "chapterId": "chapter-6",
+    "title": "Lesson 23: Addition and subtraction of algebraic fractions",
+    "wordBank": [
+      "Subtraction of algebraic fractions",
+      "Addition of algebraic fractions"
+    ],
+    "exercises": [
+      {
+        "text": "In the _____________ A/M + B/M = (A + B)/M, we add the numerators and keep the denominator; this operation is commutative and associative.",
+        "answers": [
+          "Addition of algebraic fractions"
+        ]
+      },
+      {
+        "text": "As with ordinary fractions, _____________ can be turned into an addition: A/B – C/D = A/B + (–C/D), using the opposite fraction.",
+        "answers": [
+          "Subtraction of algebraic fractions"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 24,
+    "chapterId": "chapter-6",
+    "title": "Lesson 24: Multiplication and division of algebraic fractions",
+    "wordBank": [
+      "Reciprocal of an algebraic fraction",
+      "Multiplication of algebraic fractions",
+      "Division of algebraic fractions"
+    ],
+    "exercises": [
+      {
+        "text": "In the _____________ (A/B)·(C/D) = (A·C)/(B·D), we multiply the numerators together and the denominators together.",
+        "answers": [
+          "Multiplication of algebraic fractions"
+        ]
+      },
+      {
+        "text": "To carry out the _____________ A/B : C/D with C/D ≠ 0, we multiply A/B by D/C.",
+        "answers": [
+          "Division of algebraic fractions"
+        ]
+      },
+      {
+        "text": "Since (C/D)·(D/C) = 1, the fraction D/C is called the _____________ C/D.",
+        "answers": [
+          "Reciprocal of an algebraic fraction"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 25,
+    "chapterId": "chapter-7",
+    "title": "Lesson 25: Linear equations in one variable",
+    "wordBank": [
+      "Solution set",
+      "Solution of an equation",
+      "Transposition rule",
+      "Left-hand side",
+      "Right-hand side",
+      "Linear equation in one variable"
+    ],
+    "exercises": [
+      {
+        "text": "An equation of the form ax + b = 0, where a and b are given numbers and a ≠ 0, is a _____________; it always has exactly one solution, x = –b/a.",
+        "answers": [
+          "Linear equation in one variable"
+        ]
+      },
+      {
+        "text": "In an equation A(x) = B(x), the expression A(x) is the _____________ and B(x) is the _____________.",
+        "answers": [
+          "Left-hand side",
+          "Right-hand side"
+        ]
+      },
+      {
+        "text": "x = –2 is a _____________ of 2x + 9 = 3 – x because both sides take the same value, 5, when x = –2.",
+        "answers": [
+          "Solution of an equation"
+        ]
+      },
+      {
+        "text": "The set of all solutions of an equation is its _____________, usually written S; for 3x + 11 = 0 it is S = {–11/3}.",
+        "answers": [
+          "Solution set"
+        ]
+      },
+      {
+        "text": "Moving –6 from the left of 2x – 6 = 0 to the right and changing its sign to get 2x = 6 uses the _____________.",
+        "answers": [
+          "Transposition rule"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 26,
+    "chapterId": "chapter-7",
+    "title": "Lesson 26: Solving problems by setting up equations",
+    "wordBank": [
+      "Setting up an equation",
+      "Solution of an equation",
+      "Linear equation in one variable",
+      "Left-hand side",
+      "Right-hand side",
+      "Solution set",
+      "Transposition rule"
+    ],
+    "exercises": [
+      {
+        "text": "Steps to solve a word problem by _____________: Step 1. _____________: choose the unknown and set an appropriate condition for it; express the unknown quantities in terms of the unknown and the known quantities; form an equation (such as a _____________) expressing the relationship between the quantities.",
+        "answers": [
+          "Setting up an equation",
+          "Setting up an equation",
+          "Linear equation in one variable"
+        ]
+      },
+      {
+        "text": "Step 2. Solve the equation. Step 3. Answer: check which _____________ satisfies the condition of the unknown and which does not, then draw a conclusion.",
+        "answers": [
+          "Solution of an equation"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 27,
+    "chapterId": "chapter-7",
+    "title": "Lesson 27: Concept of functions and graphs of functions",
+    "wordBank": [
+      "Graph of a function",
+      "x-axis",
+      "Coordinates of a point",
+      "Function",
+      "Coordinate plane",
+      "Origin",
+      "y-axis"
+    ],
+    "exercises": [
+      {
+        "text": "If y depends on a changing quantity x so that each value of x gives exactly one value of y, then y is a _____________ of x.",
+        "answers": [
+          "Function"
+        ]
+      },
+      {
+        "text": "A plane with the coordinate system Oxy is called the _____________, and its two axes divide it into four quadrants.",
+        "answers": [
+          "Coordinate plane"
+        ]
+      },
+      {
+        "text": "The axis Ox, usually drawn horizontally, is the _____________; every point whose y-coordinate is 0 lies on it.",
+        "answers": [
+          "x-axis"
+        ]
+      },
+      {
+        "text": "The point C(0; –2) lies on the _____________ because its x-coordinate is 0.",
+        "answers": [
+          "y-axis"
+        ]
+      },
+      {
+        "text": "The two perpendicular axes meet at the point O, called the _____________, whose coordinates are (0; 0).",
+        "answers": [
+          "Origin"
+        ]
+      },
+      {
+        "text": "The pair of numbers (x₀; y₀) that fixes the position of M, with x₀ as the x-coordinate and y₀ as the y-coordinate, gives the _____________ M.",
+        "answers": [
+          "Coordinates of a point"
+        ]
+      },
+      {
+        "text": "For y = f(x), the set of all points that represent the pairs of corresponding values (x; y) on the coordinate plane is the _____________.",
+        "answers": [
+          "Graph of a function"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 28,
+    "chapterId": "chapter-7",
+    "title": "Lesson 28: Linear functions and graphs of linear functions",
+    "wordBank": [
+      "Linear function",
+      "Function",
+      "Graph of a function",
+      "Origin",
+      "Coordinate plane",
+      "x-axis",
+      "y-axis",
+      "Coordinates of a point"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________ is a _____________ given by the formula y = ax + b, where a and b are given numbers and a ≠ 0.",
+        "answers": [
+          "Linear function",
+          "Function"
+        ]
+      },
+      {
+        "text": "The _____________ y = ax + b (a ≠ 0) is a straight line.",
+        "answers": [
+          "Graph of a function"
+        ]
+      },
+      {
+        "text": "To draw the _____________ y = ax + b (a ≠ 0) on a _____________, we only need to determine two distinct points on the graph and draw the straight line passing through those two points.",
+        "answers": [
+          "Graph of a function",
+          "Coordinate plane"
+        ]
+      },
+      {
+        "text": "If b = 0, we usually choose those two points to be the _____________ O(0; 0) and the point A(1; a).",
+        "answers": [
+          "Origin"
+        ]
+      },
+      {
+        "text": "If b ≠ 0, we usually choose those two points to be the intersections of the graph with the two coordinate axes (the _____________ and the _____________), namely the two points with the _____________ P(0; b) and Q(–b/a; 0).",
+        "answers": [
+          "y-axis",
+          "x-axis",
+          "Coordinates of a point"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 29,
+    "chapterId": "chapter-7",
+    "title": "Lesson 29: Slope of a line",
+    "wordBank": [
+      "Slope / Gradient",
+      "Linear function",
+      "Graph of a function",
+      "Function",
+      "Coordinate plane"
+    ],
+    "exercises": [
+      {
+        "text": "We call a the _____________ of the straight line y = ax + b (a ≠ 0), which is the _____________ of the _____________ y = ax + b.",
+        "answers": [
+          "Slope / Gradient",
+          "Graph of a function",
+          "Linear function"
+        ]
+      },
+      {
+        "text": "Given two straight lines (d): y = ax + b (a ≠ 0) and (d'): y = a'x + b' (a' ≠ 0) on a _____________: d intersects d' if a ≠ a' (their _____________ are different); d is parallel to d' if a = a' and b ≠ b'; d coincides with d' if a = a' and b = b'.",
+        "answers": [
+          "Coordinate plane",
+          "Slope / Gradient"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 30,
+    "chapterId": "chapter-8",
+    "title": "Lesson 30: Possible outcomes and favorable outcomes",
+    "wordBank": [
+      "Possible outcome",
+      "Favorable outcome",
+      "Random experiment"
+    ],
+    "exercises": [
+      {
+        "text": "Drawing a question card at random from a box is a _____________: we cannot know its result in advance, but we can list every result that may happen.",
+        "answers": [
+          "Random experiment"
+        ]
+      },
+      {
+        "text": "A box holds 5 blue balls numbered 1–5 and 4 red balls numbered 1–4; when one ball is taken at random, each ball that might come out, such as red ball 2, is a _____________, so there are 9 in all.",
+        "answers": [
+          "Possible outcome"
+        ]
+      },
+      {
+        "text": "If cards 1–4 are History–Geography questions and we want such a card, then drawing card 3 is a _____________ for that event.",
+        "answers": [
+          "Favorable outcome"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 31,
+    "chapterId": "chapter-8",
+    "title": "Lesson 31: Calculating event probabilities using ratios",
+    "wordBank": [
+      "Probability of an event",
+      "Random experiment",
+      "Possible outcomes",
+      "Favorable outcomes"
+    ],
+    "exercises": [
+      {
+        "text": "Suppose that the _____________ of an action or a _____________ are equally likely. Then the _____________ E, denoted by P(E), is equal to the ratio of the number of _____________ for event E to the total number of _____________.",
+        "answers": [
+          "Possible outcomes",
+          "Random experiment",
+          "Probability of an event",
+          "Favorable outcomes",
+          "Possible outcomes"
+        ]
+      },
+      {
+        "text": "P(E) = (Number of _____________ for E) / (Total number of _____________)",
+        "answers": [
+          "Favorable outcomes",
+          "Possible outcomes"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 32,
+    "chapterId": "chapter-8",
+    "title": "Lesson 32: Experimental probability and probability",
+    "wordBank": [
+      "Experiment",
+      "Experimental probability",
+      "Event"
+    ],
+    "exercises": [
+      {
+        "text": "If event E occurs k times in n trials or observations, then k/n is the _____________ of E, and it can be used to estimate P(E).",
+        "answers": [
+          "Experimental probability"
+        ]
+      },
+      {
+        "text": "\"Mr An receives more than 6 calls in a day\" is an _____________: on some days it happens and on other days it does not.",
+        "answers": [
+          "Event"
+        ]
+      },
+      {
+        "text": "We can estimate a probability by carrying out an _____________ many times, or by observing a phenomenon many times, and counting how often the event occurs.",
+        "answers": [
+          "Experiment"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 33,
+    "chapterId": "chapter-9",
+    "title": "Lesson 33: Similar triangles",
+    "wordBank": [
+      "Similarity ratio",
+      "Similar triangles"
+    ],
+    "exercises": [
+      {
+        "text": "Triangles A'B'C' and ABC are called _____________ when their corresponding sides are proportional and their corresponding angles are equal.",
+        "answers": [
+          "Similar triangles"
+        ]
+      },
+      {
+        "text": "If ΔA'B'C' ∽ ΔABC and A'B'/AB = B'C'/BC = A'C'/AC = k, then k is the _____________; two congruent triangles have k = 1.",
+        "answers": [
+          "Similarity ratio"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 34,
+    "chapterId": "chapter-9",
+    "title": "Lesson 34: Three cases of triangle similarity",
+    "wordBank": [
+      "Angle-Angle similarity (AA)",
+      "Side-Angle-Side similarity (SAS)",
+      "Similarity criterion",
+      "Side-Side-Side similarity (SSS)"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________ is a short set of conditions on sides or angles that is enough to prove two triangles similar; this lesson presents three of them.",
+        "answers": [
+          "Similarity criterion"
+        ]
+      },
+      {
+        "text": "Triangle ABC with AB = 4 cm, AC = 8 cm, BC = 12 cm and triangle MNP with MN = 2 cm, MP = 4 cm, NP = 6 cm are similar by _____________, since all three pairs of sides have the ratio 2.",
+        "answers": [
+          "Side-Side-Side similarity (SSS)"
+        ]
+      },
+      {
+        "text": "ΔABC with AB = 4 cm, AC = 8 cm, ∠BAC = 60° and ΔMNP with MN = 2 cm, MP = 4 cm, ∠NMP = 60° are similar by _____________: two pairs of sides are proportional and the angles between them are equal.",
+        "answers": [
+          "Side-Angle-Side similarity (SAS)"
+        ]
+      },
+      {
+        "text": "When two angles of one triangle are equal to two angles of another, the triangles are similar by _____________, and no side lengths are needed.",
+        "answers": [
+          "Angle-Angle similarity (AA)"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 35,
+    "chapterId": "chapter-9",
+    "title": "Lesson 35: Pythagorean theorem and its applications",
+    "wordBank": [
+      "Converse of Pythagorean theorem",
+      "Pythagorean theorem"
+    ],
+    "exercises": [
+      {
+        "text": "In triangle ABC with a right angle at A, AB = 3 cm and AC = 4 cm, the _____________ gives BC² = 9 + 16 = 25, so the hypotenuse BC = 5 cm.",
+        "answers": [
+          "Pythagorean theorem"
+        ]
+      },
+      {
+        "text": "For triangle ABC with AB = 2 cm, BC = 4 cm and AC = 2√5 cm, we have AB² + BC² = 20 = AC², so the _____________ tells us the triangle has a right angle at B.",
+        "answers": [
+          "Converse of Pythagorean theorem"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 36,
+    "chapterId": "chapter-9",
+    "title": "Lesson 36: Cases of similarity for right triangles",
+    "wordBank": [
+      "Special similarity criterion",
+      "Similarity of right triangles"
+    ],
+    "exercises": [
+      {
+        "text": "Two right triangles are similar as soon as one acute angle of the first equals one acute angle of the second; this is one case of _____________.",
+        "answers": [
+          "Similarity of right triangles"
+        ]
+      },
+      {
+        "text": "If the hypotenuse and one leg of a right triangle are proportional to the hypotenuse and one leg of another right triangle, the two triangles are similar by the _____________.",
+        "answers": [
+          "Special similarity criterion"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 37,
+    "chapterId": "chapter-9",
+    "title": "Lesson 37: Similar figures",
+    "wordBank": [
+      "Corresponding point",
+      "Line joining corresponding points",
+      "Similar figures"
+    ],
+    "exercises": [
+      {
+        "text": "A figure is similar to figure H if it is congruent to H or to an enlargement or reduction of H; for example, any two squares, any two circles and any two equilateral triangles are _____________.",
+        "answers": [
+          "Similar figures"
+        ]
+      },
+      {
+        "text": "To draw the image of segment MN with centre O and ratio 3, we take M' on ray OM so that OM' = 3·OM; the point M' is the _____________ of M.",
+        "answers": [
+          "Corresponding point"
+        ]
+      },
+      {
+        "text": "In an enlargement with centre O, each _____________, such as the line MM', passes through the centre O.",
+        "answers": [
+          "Line joining corresponding points"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 38,
+    "chapterId": "chapter-10",
+    "title": "Lesson 38: Regular triangular pyramids",
+    "wordBank": [
+      "Lateral edge",
+      "Height / Altitude",
+      "Base face",
+      "Regular triangular pyramid",
+      "Lateral face",
+      "Pyramid apex / vertex"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________ has an equilateral triangle as its base and three equal isosceles triangles as its sides, all meeting at one common point.",
+        "answers": [
+          "Regular triangular pyramid"
+        ]
+      },
+      {
+        "text": "In pyramid S.ABC, the point S, shared by all the side triangles, is the _____________.",
+        "answers": [
+          "Pyramid apex / vertex"
+        ]
+      },
+      {
+        "text": "Triangles SMN, SMP and SNP of pyramid S.MNP are equal isosceles triangles, and each one is a _____________.",
+        "answers": [
+          "Lateral face"
+        ]
+      },
+      {
+        "text": "SM, SN and SP, the segments joining S to the three vertices of the base, are each called a _____________.",
+        "answers": [
+          "Lateral edge"
+        ]
+      },
+      {
+        "text": "Triangle MNP, the equilateral triangle on which pyramid S.MNP stands, is its _____________.",
+        "answers": [
+          "Base face"
+        ]
+      },
+      {
+        "text": "In V = ⅓·S·h, the letter h stands for the _____________ of the pyramid, the length of the segment from S to the centroid of the base.",
+        "answers": [
+          "Height / Altitude"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 39,
+    "chapterId": "chapter-10",
+    "title": "Lesson 39: Regular quadrangular pyramids",
+    "wordBank": [
+      "Volume of a pyramid",
+      "Regular quadrangular pyramid",
+      "Lateral area"
+    ],
+    "exercises": [
+      {
+        "text": "A _____________, such as S.ABCD, has a square base and four equal isosceles side faces sharing one vertex.",
+        "answers": [
+          "Regular quadrangular pyramid"
+        ]
+      },
+      {
+        "text": "For pyramid S.DEFG with base edge 18 cm and slant height 15 cm, the _____________ is p·d = 36 · 15 = 540 cm², where p is half the perimeter of the base.",
+        "answers": [
+          "Lateral area"
+        ]
+      },
+      {
+        "text": "For the same pyramid, whose height is 12 cm, the _____________ is ⅓ · 18² · 12 = 1 296 cm³.",
+        "answers": [
+          "Volume of a pyramid"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,561 @@
+[
+  {
+    "lessonNumber": 1,
+    "chapterId": "chapter-1",
+    "title": "Lesson 1: Concept of linear equations and systems of two linear equations with two variables",
+    "wordBank": [
+      "Solution set",
+      "Linear equation in two variables",
+      "Solution of a linear equation in two variables"
+    ],
+    "exercises": [
+      {
+        "text": "The relation 4x + 3y = 5 is a _____________ because it has the form ax + by = c with a ≠ 0 or b ≠ 0, whereas 0x + 0y = 3 is not.",
+        "answers": [
+          "Linear equation in two variables"
+        ]
+      },
+      {
+        "text": "The pair (2; –1) is a _____________: substituting it into 4x + 3y = 5 gives the true statement 4·2 + 3·(–1) = 5.",
+        "answers": [
+          "Solution of a linear equation in two variables"
+        ]
+      },
+      {
+        "text": "Every linear equation in two variables has infinitely many solutions, and when we plot all of them in the coordinate plane, its _____________ forms a straight line.",
+        "answers": [
+          "Solution set"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 2,
+    "chapterId": "chapter-1",
+    "title": "Lesson 2: Solving systems of two linear equations with two variables",
+    "wordBank": [
+      "Substitution method",
+      "Elimination method (Addition method)",
+      "System of two linear equations in two variables"
+    ],
+    "exercises": [
+      {
+        "text": "Considering x + y = 17 and 10x + 3y = 100 together, as a pair whose common solutions we need, gives a _____________.",
+        "answers": [
+          "System of two linear equations in two variables"
+        ]
+      },
+      {
+        "text": "In the _____________, we use one equation to express one unknown in terms of the other and then put that expression into the remaining equation.",
+        "answers": [
+          "Substitution method"
+        ]
+      },
+      {
+        "text": "To solve 2x + 3y = 4 and 5x – 3y = 1, we add the two equations side by side so that y disappears and 7x = 5; this is the _____________.",
+        "answers": [
+          "Elimination method (Addition method)"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 3,
+    "chapterId": "chapter-1",
+    "title": "Lesson 3: Solving problems by setting up systems of equations",
+    "wordBank": [
+      "Unknown",
+      "Variable",
+      "Setting up a system of equations"
+    ],
+    "exercises": [
+      {
+        "text": "Step 1 of solving a word problem with two unknown quantities is _____________: choose the unknowns, express the other quantities in terms of them and write two equations linking them.",
+        "answers": [
+          "Setting up a system of equations"
+        ]
+      },
+      {
+        "text": "A quantity that we do not know yet and must find, such as the number of grams of copper in an alloy, is represented by an _____________, usually x or y, with a suitable condition.",
+        "answers": [
+          "Unknown"
+        ]
+      },
+      {
+        "text": "In the general solution (x; –0.5x + 1.5) of x + 2y = 3, x can take any real value and y changes with it, so x acts as a free _____________.",
+        "answers": [
+          "Variable"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 4,
+    "chapterId": "chapter-2",
+    "title": "Lesson 4: Equations reducible to linear equations with one variable",
+    "wordBank": [
+      "Numerator",
+      "Denominator",
+      "Equation with a variable in the denominator",
+      "Find a common denominator",
+      "Product equation",
+      "Factor"
+    ],
+    "exercises": [
+      {
+        "text": "To solve x² – x = –2x + 2, we rewrite it as (x + 2)(x – 1) = 0 and set each _____________, x + 2 and x – 1, equal to 0.",
+        "answers": [
+          "Factor"
+        ]
+      },
+      {
+        "text": "2/(x + 1) + 1/(x – 2) = 3/((x + 1)(x – 2)) is an _____________, so before solving it we state the condition x ≠ –1 and x ≠ 2.",
+        "answers": [
+          "Equation with a variable in the denominator"
+        ]
+      },
+      {
+        "text": "When the denominators of 2/(x + 1) + 1/(x – 2) = 3/((x + 1)(x – 2)) are cleared, each _____________ is multiplied by the missing factor: 2 becomes 2(x – 2) and 1 becomes x + 1.",
+        "answers": [
+          "Numerator"
+        ]
+      },
+      {
+        "text": "The condition of an equation (ĐKXĐ) requires every _____________ that contains the unknown to be different from 0.",
+        "answers": [
+          "Denominator"
+        ]
+      },
+      {
+        "text": "In Step 2 of solving such an equation, we _____________ for both sides and then remove the denominators.",
+        "answers": [
+          "Find a common denominator"
+        ]
+      },
+      {
+        "text": "(2x + 1)(3x – 1) = 0 is a _____________, so we solve 2x + 1 = 0 and 3x – 1 = 0 and take all of their solutions.",
+        "answers": [
+          "Product equation"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 5,
+    "chapterId": "chapter-2",
+    "title": "Lesson 5: Inequality and its properties",
+    "wordBank": [
+      "Non-strict inequality",
+      "Inequality",
+      "Strict inequality"
+    ],
+    "exercises": [
+      {
+        "text": "A relation of the form a > b (or a < b, a ≥ b, a ≤ b) is called an _____________, with a as its left-hand side and b as its right-hand side.",
+        "answers": [
+          "Inequality"
+        ]
+      },
+      {
+        "text": "–2 > –7 uses the sign >, which does not allow the two sides to be equal, so it is a _____________.",
+        "answers": [
+          "Strict inequality"
+        ]
+      },
+      {
+        "text": "a ≥ 60, meaning a > 60 or a = 60, describes the minimum speed on traffic sign R.306; because it allows equality, it is a _____________.",
+        "answers": [
+          "Non-strict inequality"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 6,
+    "chapterId": "chapter-2",
+    "title": "Lesson 6: Linear inequalities with one variable",
+    "wordBank": [
+      "Solving an inequality",
+      "Linear inequality in one variable",
+      "Solution of an inequality"
+    ],
+    "exercises": [
+      {
+        "text": "–3x + 7 < 0 is a _____________, because it has the form ax + b < 0 with a and b given numbers and a ≠ 0, while x² > 0 is not.",
+        "answers": [
+          "Linear inequality in one variable"
+        ]
+      },
+      {
+        "text": "Substituting x = 3 into 3x + 8 < 20 gives the true statement 17 < 20, so 3 is a _____________; x = 5 gives 23 < 20, which is false.",
+        "answers": [
+          "Solution of an inequality"
+        ]
+      },
+      {
+        "text": "_____________ means finding all the solutions of the given inequality; for 5x + 3 < 0 this gives x < –3/5.",
+        "answers": [
+          "Solving an inequality"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 7,
+    "chapterId": "chapter-3",
+    "title": "Lesson 7: Square roots and quadratic radicals",
+    "wordBank": [
+      "Radicand",
+      "Principal square root",
+      "Quadratic radical"
+    ],
+    "exercises": [
+      {
+        "text": "81 has two square roots, 9 and –9; the non-negative one, written √81 = 9, is its _____________.",
+        "answers": [
+          "Principal square root"
+        ]
+      },
+      {
+        "text": "An expression of the form √A, where A is an algebraic expression, such as √(2x – 1), is called a _____________.",
+        "answers": [
+          "Quadratic radical"
+        ]
+      },
+      {
+        "text": "In √(2x – 1), the expression 2x – 1 written under the root sign is the _____________, and √(2x – 1) is defined only when it is non-negative.",
+        "answers": [
+          "Radicand"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 8,
+    "chapterId": "chapter-3",
+    "title": "Lesson 8: Extracting square roots involving multiplication and division",
+    "wordBank": [
+      "Square root of a quotient",
+      "Square root of a product"
+    ],
+    "exercises": [
+      {
+        "text": "By the rule for the _____________, √(A·B) = √A·√B for non-negative A and B, so √(2²·3²·5²) = 2·3·5 = 30.",
+        "answers": [
+          "Square root of a product"
+        ]
+      },
+      {
+        "text": "By the rule for the _____________, √(A/B) = √A/√B when A ≥ 0 and B > 0, so √8 : √2 = √(8 : 2) = 2.",
+        "answers": [
+          "Square root of a quotient"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 9,
+    "chapterId": "chapter-3",
+    "title": "Lesson 9: Simple transformations and simplification of expressions containing quadratic radicals",
+    "wordBank": [
+      "Rationalizing the denominator",
+      "Clearing the denominator of a radical expression",
+      "Moving a factor inside the square root",
+      "Taking a factor out of the square root"
+    ],
+    "exercises": [
+      {
+        "text": "Since √(a²·b) = |a|·√b for b ≥ 0, rewriting √50 = √(5²·2) as 5√2 is called _____________.",
+        "answers": [
+          "Taking a factor out of the square root"
+        ]
+      },
+      {
+        "text": "Writing 3√2 as √18 and 2√3 as √12, so that the two numbers can be compared without a calculator, is called _____________.",
+        "answers": [
+          "Moving a factor inside the square root"
+        ]
+      },
+      {
+        "text": "Changing √(2/7) into √14/7, so that no denominator remains under the root sign, is called _____________.",
+        "answers": [
+          "Clearing the denominator of a radical expression"
+        ]
+      },
+      {
+        "text": "Multiplying both the numerator and the denominator of 2/(3√5) by √5 to get 2√5/15 is an example of _____________.",
+        "answers": [
+          "Rationalizing the denominator"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 10,
+    "chapterId": "chapter-3",
+    "title": "Lesson 10: Cube roots and cubic radicals",
+    "wordBank": [
+      "Cubic radical",
+      "Cube root"
+    ],
+    "exercises": [
+      {
+        "text": "Since 4³ = 64, the _____________ of 64 is 4, and since (–3)³ = –27, that of –27 is –3; every real number has exactly one.",
+        "answers": [
+          "Cube root"
+        ]
+      },
+      {
+        "text": "An expression of the form ∛A, where A is an algebraic expression, such as ∛(2x + 1), is called a _____________.",
+        "answers": [
+          "Cubic radical"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 11,
+    "chapterId": "chapter-4",
+    "title": "Lesson 11: Trigonometric ratios of acute angles",
+    "wordBank": [
+      "Tangent (tan)",
+      "Cosine (cos)",
+      "Cotangent (cot)",
+      "Trigonometric ratios",
+      "Sine (sin)"
+    ],
+    "exercises": [
+      {
+        "text": "sin α, cos α, tan α and cot α are together called the _____________ of the acute angle α.",
+        "answers": [
+          "Trigonometric ratios"
+        ]
+      },
+      {
+        "text": "In triangle ABC with a right angle at A, AB = 3 cm, AC = 4 cm and BC = 5 cm, the ratio AC/BC = 4/5, opposite side over hypotenuse, is the _____________ of angle B.",
+        "answers": [
+          "Sine (sin)"
+        ]
+      },
+      {
+        "text": "In the same triangle, AB/BC = 3/5, adjacent side over hypotenuse, is the _____________ of angle B.",
+        "answers": [
+          "Cosine (cos)"
+        ]
+      },
+      {
+        "text": "In the same triangle, AC/AB = 4/3, opposite side over adjacent side, is the _____________ of angle B.",
+        "answers": [
+          "Tangent (tan)"
+        ]
+      },
+      {
+        "text": "The ratio of the adjacent side to the opposite side is the _____________ of an acute angle; it equals 1/tan α, so for a 45° angle it is 1.",
+        "answers": [
+          "Cotangent (cot)"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 12,
+    "chapterId": "chapter-4",
+    "title": "Lesson 12: Relationships between sides and angles in a right triangle and their applications",
+    "wordBank": [
+      "Hypotenuse",
+      "Angle of elevation",
+      "Angle of depression",
+      "Opposite side",
+      "Adjacent side"
+    ],
+    "exercises": [
+      {
+        "text": "In triangle ABC with a right angle at A, side AC lies across from angle B, so AC is the _____________ of angle B.",
+        "answers": [
+          "Opposite side"
+        ]
+      },
+      {
+        "text": "In the same triangle, side AB forms angle B together with the hypotenuse, so AB is the _____________ of angle B.",
+        "answers": [
+          "Adjacent side"
+        ]
+      },
+      {
+        "text": "Theorem 1 states that each leg of a right triangle equals the _____________ multiplied by the sine of the opposite angle or by the cosine of the adjacent angle.",
+        "answers": [
+          "Hypotenuse"
+        ]
+      },
+      {
+        "text": "When we stand on the ground and look up at the top of a tower, the angle between the horizontal and our line of sight is the _____________.",
+        "answers": [
+          "Angle of elevation"
+        ]
+      },
+      {
+        "text": "From the top of a 50 m lighthouse, a man looks down at a boat; the angle between the horizontal and his downward line of sight is the _____________.",
+        "answers": [
+          "Angle of depression"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 13,
+    "chapterId": "chapter-5",
+    "title": "Lesson 13: Introduction to circles",
+    "wordBank": [
+      "Radius",
+      "Diameter",
+      "Circle",
+      "Center of a circle"
+    ],
+    "exercises": [
+      {
+        "text": "The _____________ (O; R) is the figure made up of all the points that are at distance R from point O.",
+        "answers": [
+          "Circle"
+        ]
+      },
+      {
+        "text": "Point O, which is the same distance from every point of (O; R) and is its centre of symmetry, is the _____________.",
+        "answers": [
+          "Center of a circle"
+        ]
+      },
+      {
+        "text": "A point M lies inside (O; R) if OM < R and outside it if OM > R, where R is the _____________.",
+        "answers": [
+          "Radius"
+        ]
+      },
+      {
+        "text": "If O is the midpoint of AB, the circle (O; OA) also passes through B, and AB is a _____________ of that circle.",
+        "answers": [
+          "Diameter"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 14,
+    "chapterId": "chapter-5",
+    "title": "Lesson 14: Arcs and chords of a circle",
+    "wordBank": [
+      "Arc",
+      "Intercepted arc",
+      "Chord"
+    ],
+    "exercises": [
+      {
+        "text": "A segment joining any two points of a circle is a _____________, and the longest one is a diameter.",
+        "answers": [
+          "Chord"
+        ]
+      },
+      {
+        "text": "Two points A and B on a circle divide it into two parts, and each part is called an _____________ with endpoints A and B.",
+        "answers": [
+          "Arc"
+        ]
+      },
+      {
+        "text": "When the central angle AOB is not a straight angle, the minor arc AB lying inside it is the _____________ of angle AOB.",
+        "answers": [
+          "Intercepted arc"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 15,
+    "chapterId": "chapter-5",
+    "title": "Lesson 15: Length of circular arcs. Area of circular sectors and annulus",
+    "wordBank": [
+      "Circular sector",
+      "Annulus (Circular ring)",
+      "Arc length"
+    ],
+    "exercises": [
+      {
+        "text": "The _____________ of an n° arc on a circle of radius R is l = πRn/180; for a 120° arc of a circle with radius 3 cm it is 2π cm.",
+        "answers": [
+          "Arc length"
+        ]
+      },
+      {
+        "text": "The part of a disc bounded by an arc and the two radii through the endpoints of that arc is a _____________.",
+        "answers": [
+          "Circular sector"
+        ]
+      },
+      {
+        "text": "The region lying between two circles with the same centre but different radii is an _____________.",
+        "answers": [
+          "Annulus (Circular ring)"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 16,
+    "chapterId": "chapter-5",
+    "title": "Lesson 16: Relative positions of a line and a circle",
+    "wordBank": [
+      "Tangent line",
+      "Point of tangency",
+      "Secant line"
+    ],
+    "exercises": [
+      {
+        "text": "A line that has exactly two common points with a circle, which happens when the distance d from the centre is less than R, is a _____________.",
+        "answers": [
+          "Secant line"
+        ]
+      },
+      {
+        "text": "A line that passes through a point H on a circle and is perpendicular to the radius OH is a _____________ of the circle at H.",
+        "answers": [
+          "Tangent line"
+        ]
+      },
+      {
+        "text": "When line a and circle (O) have exactly one common point H, the point H is called the _____________.",
+        "answers": [
+          "Point of tangency"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 17,
+    "chapterId": "chapter-5",
+    "title": "Lesson 17: Relative positions of two circles",
+    "wordBank": [
+      "Intersecting circles",
+      "Tangent circles",
+      "Concentric circles"
+    ],
+    "exercises": [
+      {
+        "text": "Two circles (O; R) and (O'; R') in which O coincides with O' but R ≠ R' are _____________; they have no common point.",
+        "answers": [
+          "Concentric circles"
+        ]
+      },
+      {
+        "text": "(O; 4 cm) and (O'; 3 cm) with OO' = 5 cm are _____________, because 1 cm < 5 cm < 7 cm and so they have exactly two common points.",
+        "answers": [
+          "Intersecting circles"
+        ]
+      },
+      {
+        "text": "Two circles with exactly one common point, such as (O; 3 cm) and (O'; 2 cm) with OO' = 5 cm, are called _____________; here they touch externally.",
+        "answers": [
+          "Tangent circles"
+        ]
+      }
+    ]
+  }
+]

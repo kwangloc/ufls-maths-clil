@@ -7,7 +7,7 @@
       "Rational number",
       "Number line",
       "Equal rational numbers",
-      "Negative rational number"
+      "Opposite number"
     ],
     "exercises": [
       {
@@ -29,15 +29,15 @@
         ]
       },
       {
-        "text": "Two rational numbers can be compared by writing them as fractions with a common positive denominator; if the two fractions are equal, the rational numbers are _____________.",
+        "text": "Two rational numbers a and b can always be compared by writing them as fractions; if they represent the exact same value, they are _____________.",
         "answers": [
           "Equal rational numbers"
         ]
       },
       {
-        "text": "A rational number greater than 0 is a positive rational number, while a rational number less than 0 is called a _____________.",
+        "text": "A positive rational number is greater than 0, while its _____________ (such as -a for a > 0) is a negative rational number less than 0.",
         "answers": [
-          "Negative rational number"
+          "Opposite number"
         ]
       }
     ]
@@ -55,7 +55,7 @@
     ],
     "exercises": [
       {
-        "text": "To perform the _____________ or _____________, we write them as fractions and apply the rules for adding or subtracting fractions.",
+        "text": "To perform the _____________ or _____________ of two rational numbers, we write them as fractions and apply the rules for adding or subtracting fractions.",
         "answers": [
           "Addition of rational numbers",
           "Subtraction of rational numbers"
@@ -72,6 +72,12 @@
         "answers": [
           "Division of rational numbers",
           "Reciprocal"
+        ]
+      },
+      {
+        "text": "If two rational numbers are given as decimals, we can carry out their _____________ with the rule for adding decimals; subtraction, multiplication and division of decimals work the same way.",
+        "answers": [
+          "Addition of rational numbers"
         ]
       }
     ]
@@ -90,32 +96,32 @@
     ],
     "exercises": [
       {
-        "text": "The nth _____________ of a rational number x, denoted as xⁿ, is the product of n factors of x (where n is a natural number greater than 1).",
+        "text": "The nth _____________ of a rational number x, denoted as x^n, is the product of n factors of x (where n is a natural number greater than 1).",
         "answers": [
           "Power"
         ]
       },
       {
-        "text": "In the expression xⁿ, x is called the _____________ and n is called the _____________.",
+        "text": "In the expression x^n, x is called the _____________ and n is called the _____________.",
         "answers": [
           "Base",
           "Exponent"
         ]
       },
       {
-        "text": "To find the _____________, we keep the common base and add the two exponents: xᵐ · xⁿ = xᵐ⁺ⁿ.",
+        "text": "To find the _____________, we keep the common base and add the two exponents: x^m · x^n = x^(m+n).",
         "answers": [
           "Product of powers with the same base"
         ]
       },
       {
-        "text": "To find the _____________ (with a non-zero base and m ≥ n), we keep the base and subtract the exponent of the divisor from the dividend: xᵐ : xⁿ = xᵐ⁻ⁿ.",
+        "text": "To find the _____________, we keep the base and subtract the exponent of the divisor from the exponent of the dividend: x^m : x^n = x^(m-n) (x ≠ 0, m ≥ n).",
         "answers": [
           "Quotient of powers with the same base"
         ]
       },
       {
-        "text": "When calculating the _____________, we keep the base and multiply the two exponents together: (xᵐ)ⁿ = xᵐⁿ.",
+        "text": "When calculating the _____________, we keep the base and multiply the two exponents together: (x^m)^n = x^(m·n).",
         "answers": [
           "Power of a power"
         ]
@@ -158,7 +164,9 @@
     "wordBank": [
       "Terminating decimal",
       "Repeating decimal",
-      "Period"
+      "Period",
+      "Rounding numbers",
+      "Precision"
     ],
     "exercises": [
       {
@@ -179,6 +187,13 @@
         "answers": [
           "Repeating decimal",
           "Period"
+        ]
+      },
+      {
+        "text": "When _____________, the result has a _____________ equal to half of the unit of the place value being rounded to (for example, 0.005 when rounding to the hundredths place).",
+        "answers": [
+          "Rounding numbers",
+          "Precision"
         ]
       }
     ]
@@ -226,9 +241,7 @@
     "title": "Lesson 7: Set of real numbers",
     "wordBank": [
       "Real number",
-      "Absolute value",
-      "Rounding numbers",
-      "Precision"
+      "Absolute value"
     ],
     "exercises": [
       {
@@ -242,13 +255,6 @@
         "answers": [
           "Real number",
           "Absolute value"
-        ]
-      },
-      {
-        "text": "When _____________, the result has a _____________ equal to half of the unit of the place value being rounded to (for example, 0.005 when rounding to the hundredths place).",
-        "answers": [
-          "Rounding numbers",
-          "Precision"
         ]
       }
     ]
@@ -309,10 +315,10 @@
         ]
       },
       {
-        "text": "When a transversal intersects two _____________, a pair of _____________ on the same side of the transversal adds up to 180°.",
+        "text": "If a line c intersects two distinct lines a and b and a pair of _____________ add up to 180°, then a and b are _____________.",
         "answers": [
-          "Parallel lines",
-          "Consecutive interior angles"
+          "Consecutive interior angles",
+          "Parallel lines"
         ]
       }
     ]

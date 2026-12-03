@@ -192,7 +192,7 @@
     ],
     "exercises": [
       {
-        "text": "A _____________ is an algebraic expression that is the product of a real number (coefficient) and a power of a variable (exponent).",
+        "text": "A _____________ is an algebraic expression that is the product of a real number (the coefficient) and a power of the variable; the exponent of that power is the degree of the monomial.",
         "answers": [
           "Monomial in one variable"
         ]

@@ -74,13 +74,15 @@ chapters page and the box on a lesson page) search every grade (`ALL_TERMS`), li
 page's own grade first and label other grades' results; opening one switches grade.
 
 Grade 7 flashcards are its Maths terms, chapter by chapter (`FlashcardsPage` with
-`grade`); Grade 6 keeps its own `flashcard` sheet. Grade 7 fill-the-gap comes from
-`Math7_Vol1_Fill_The_Gap_Database.xlsx` and `Math7_Vol2_Fill_The_Gap_Database.xlsx` (sheet
-`Question_Database`, columns read by header name) via `npm run fill-the-gap` (Volume 1) and
-`npm run fill-the-gap -- Math7_Vol2_Fill_The_Gap_Database.xlsx`, which write
-`src/data/fillTheGapGrade7Volume1.json` (chapters I-V) and `...Volume2.json` (chapters VI-X);
-the grade and volume come from the IDs (`G7V2_...`). `FillTheGap.jsx` loads every
-`fillTheGapGrade*Volume*.json` by itself, so a new file only needs importing.
+`grade`); Grade 6 keeps its own `flashcard` sheet. **Fill-the-gap** shows on the flashcards page for Grades 6–9
+(`FILL_THE_GAP_GRADES` in `FlashcardsPage.jsx`). Each grade's workbook is in
+`fill in the gaps 6-7-8-9/` (`final_G6_fill_the_gap.xlsx`, `final_7_gop_T1_T2.xlsx`,
+`final_G8_...`, `final_G9_...`; sheet `Question_Database`, columns read by header name) and is
+imported with `npm run fill-the-gap -- "fill in the gaps 6-7-8-9/<file>.xlsx"`, which writes
+`src/data/fillTheGapGrade<n>Volume1.json` and `...Volume2.json`; the grade and volume come from
+the IDs (`G7V2_...`), chapters from the Roman numeral (Grade 6: `chapter-<n>`; others: that
+grade's terms JSON). `FillTheGap.jsx` loads every `fillTheGapGrade*Volume*.json` by itself.
+The importer warns when an answer is not in the word bank or blanks and answers differ in number.
 A word may fill as many gaps as the answers use it. Both importers share `scripts/lib/xlsx.mjs`.
 
 Grade 7 worksheets are the PDFs from `worksheet grade 7/`, copied to

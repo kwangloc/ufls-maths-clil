@@ -1,9 +1,10 @@
-// Imports a fill-the-gap workbook for a grade other than 6:
+// Imports a fill-the-gap workbook:
 //
 //   node scripts/import-fill-the-gap.mjs [workbook]
-//   (default: Math7_Vol1_Fill_The_Gap_Database.xlsx)
+//   e.g. node scripts/import-fill-the-gap.mjs "fill in the gaps 6-7-8-9/final_G8_fill_the_gap.xlsx"
 //
-// writes src/data/fillTheGapGrade<grade>Volume<volume>.json, which
+// writes src/data/fillTheGapGrade<grade>Volume<volume>.json (one file per volume
+// found in the IDs, so a workbook may hold both volumes), which
 // src/components/FillTheGap.jsx picks up by itself (import.meta.glob).
 //
 // It reads the "Question_Database" sheet, one question per row, by header name:
@@ -11,7 +12,9 @@
 //   Lesson_Num | Lesson_EN | Question_Num | Word_Bank_JSON | Exercise_Prompt |
 //   Answer_JSON (one answer per blank, in order)
 // The chapter's Roman numeral is matched to that grade's chapters in
-// src/data/grade<grade>Terms.json (run scripts/import-grade-terms.mjs first).
+// src/data/grade<grade>Terms.json (run scripts/import-grade-terms.mjs first);
+// Grade 6 chapters are "chapter-<n>" (src/constants/chapterMeta.js).
+// Grade 6: node scripts/import-fill-the-gap.mjs "fill in the gaps 6-7-8-9/final_G6_fill_the_gap.xlsx"
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,7 +23,7 @@ import { readSheet } from "./lib/xlsx.mjs";
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const workbook = path.resolve(
   root,
-  process.argv[2] ?? "Math7_Vol1_Fill_The_Gap_Database.xlsx",
+  process.argv[2] ?? (console.error("Give the workbook: npm run fill-the-gap -- \"fill in the gaps 6-7-8-9/<file>.xlsx\""), process.exit(1)),
 );
 
 const [header, ...rows] = readSheet(workbook, "Question_Database");
@@ -43,10 +46,14 @@ const COLUMNS = {
 const tidy = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
 const BLANK = /_{3,}/g;
 
+const ROMAN = { I: 1, V: 5, X: 10, L: 50 };
+const romanToNumber = (text) =>
+  [...text].reduce((sum, char, i, all) => (ROMAN[char] < (ROMAN[all[i + 1]] ?? 0) ? sum - ROMAN[char] : sum + ROMAN[char]), 0);
+
 let grade = null;
-let volume = null;
 let chapters = null;
 const lessons = new Map();
+const volumeOfLesson = new Map();
 const problems = [];
 
 for (const row of rows) {
@@ -55,7 +62,10 @@ for (const row of rows) {
   const code = /^G(\d+)V(\d+)_/i.exec(id);
   if (!code) throw new Error(`Unreadable ID: ${id}`);
   if (grade === null) {
-    [grade, volume] = [Number(code[1]), Number(code[2])];
+    grade = Number(code[1]);
+  }
+  if (Number(code[1]) !== grade) throw new Error(`${id}: the workbook mixes grades`);
+  if (chapters === null && grade !== 6) {
     const termsFile = path.join(root, "src", "data", `grade${grade}Terms.json`);
     if (!fs.existsSync(termsFile)) {
       throw new Error(`Run "npm run grade-terms -- ${grade}" first: ${termsFile} is missing`);
@@ -66,10 +76,14 @@ for (const row of rows) {
   }
 
   const roman = /Chapter\s+([IVXL]+)/i.exec(row[COLUMNS.chapter])?.[1]?.toUpperCase();
-  const chapter = chapters.find((item) => item.label === `Chapter ${roman}:`);
+  const chapter =
+    grade === 6
+      ? roman && { id: `chapter-${romanToNumber(roman)}` }
+      : chapters.find((item) => item.label === `Chapter ${roman}:`);
   if (!chapter) throw new Error(`${id}: no grade ${grade} chapter "${row[COLUMNS.chapter]}"`);
 
   const lessonNumber = Number(row[COLUMNS.lessonNumber]);
+  volumeOfLesson.set(lessonNumber, Number(code[2]));
   if (!lessons.has(lessonNumber)) {
     lessons.set(lessonNumber, {
       lessonNumber,
@@ -104,11 +118,15 @@ const data = [...lessons.values()]
       .map(({ text, answers }) => ({ text, answers })),
   }));
 
-const output = path.join(root, "src", "data", `fillTheGapGrade${grade}Volume${volume}.json`);
-fs.writeFileSync(output, `${JSON.stringify(data, null, 2)}\n`);
 for (const problem of problems) console.warn(`fill-the-gap: ${problem}`);
-console.log(
-  `fill-the-gap: grade ${grade} volume ${volume}: ${data.length} lessons, ` +
-    `${data.reduce((sum, lesson) => sum + lesson.exercises.length, 0)} questions -> ` +
-    path.relative(root, output),
-);
+for (const volume of [...new Set(volumeOfLesson.values())].sort()) {
+  const part = data.filter((lesson) => volumeOfLesson.get(lesson.lessonNumber) === volume);
+  const output = path.join(root, "src", "data", `fillTheGapGrade${grade}Volume${volume}.json`);
+  fs.writeFileSync(output, `${JSON.stringify(part, null, 2)}
+`);
+  console.log(
+    `fill-the-gap: grade ${grade} volume ${volume}: ${part.length} lessons, ` +
+      `${part.reduce((sum, lesson) => sum + lesson.exercises.length, 0)} questions -> ` +
+      path.relative(root, output),
+  );
+}

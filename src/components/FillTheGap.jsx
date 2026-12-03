@@ -1,13 +1,10 @@
 import React, { useEffect, useMemo, useState } from "react";
-import fillTheGapVolume1 from "../data/fillTheGapVolume1.json";
-import fillTheGapVolume2 from "../data/fillTheGapVolume2.json";
 import { useT } from "../i18n";
 
-// Lessons by grade. Grade 6 is in fillTheGapVolume1/2.json; other grades come
-// from scripts/import-fill-the-gap.mjs as fillTheGapGrade<grade>Volume<n>.json
-// and are picked up here without code changes. Used on flashcards and Grade 7
-// worksheet pages.
-const LESSONS_BY_GRADE = { 6: [...fillTheGapVolume1, ...fillTheGapVolume2] };
+// Lessons by grade, from scripts/import-fill-the-gap.mjs as
+// fillTheGapGrade<grade>Volume<n>.json, picked up here without code changes.
+// Shown on the flashcards page for the grades in FILL_THE_GAP_GRADES there.
+const LESSONS_BY_GRADE = {};
 const imported = import.meta.glob("../data/fillTheGapGrade*Volume*.json", {
   eager: true,
   import: "default",
