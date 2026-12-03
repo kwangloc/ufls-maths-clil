@@ -342,9 +342,14 @@
   for (const [figureSetId, files] of Object.entries(window.WORKSHEET_FIGURES || {})) {
     const grade = figureSetId.startsWith("grade-7-") ? 7 : 6;
     const setId = grade === 7 ? figureSetId.slice("grade-7-".length) : figureSetId;
-    for (const [number, src] of Object.entries(files)) {
+    for (const [name, src] of Object.entries(files)) {
+      // "9.32-2" is a second picture for question 9.32, shown after "9.32".
+      const [, number, extra] = /^(.+?)(?:-(\d+))?$/.exec(name);
       const question = findQuestion(setId, number, `picture ${src}`, grade);
-      if (question) question.figure = { src, alt: `Figure for question ${number}` };
+      if (!question) continue;
+      const figure = { src, alt: `Figure for question ${number}` };
+      if (extra) question.moreFigures = [...(question.moreFigures || []), { ...figure, order: Number(extra) }].sort((a, b) => a.order - b.order);
+      else question.figure = figure;
     }
   }
 

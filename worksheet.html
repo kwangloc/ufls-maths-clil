@@ -76,6 +76,11 @@
       .answer-feedback { margin-top: 14px; padding: 14px 16px; border-left: 4px solid #34d399; border-radius: 8px; background: rgba(16, 185, 129, 0.14); }
       .answer-feedback h3 { margin: 0 0 5px; font-size: 14px; color: #a7f3d0; }
       .answer-feedback p { margin: 0; white-space: pre-line; }
+      /* Fractions in question text, stacked by worksheet-fractions.js. */
+      .frac { position: relative; display: inline-flex; flex-direction: column; align-items: center; margin: 0 0.12em; font-size: 0.9em; line-height: 1.2; text-align: center; vertical-align: middle; white-space: nowrap; }
+      .frac-num { align-self: stretch; padding: 0 0.15em; border-bottom: 1px solid currentColor; }
+      .frac-den { padding: 0 0.15em; }
+      .frac-slash { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
       .unanswered-feedback { border-left-color: #f3cfa4; background: rgba(243, 207, 164, 0.12); }
       .completion { display: flex; align-items: center; gap: 9px; margin-top: 12px; color: var(--muted); font-size: 14px; }
       .completion input { width: 18px; height: 18px; accent-color: #6e5ef5; }
@@ -132,6 +137,7 @@
       <div id="next-steps"></div>
     </main>
     <script src="/worksheet-i18n.js"></script>
+    <script src="/worksheet-fractions.js"></script>
     <script src="/worksheet-content.js"></script>
     <script src="/worksheet-content-chapter-2.js"></script>
     <script src="/worksheet-content-chapter-3.js"></script>
@@ -440,9 +446,11 @@
           if (hasAnswer(question)) {
             feedback.className = "answer-feedback";
             heading.textContent = question.answer ? T("Suggested answer") : T("Self-check");
-            answer.textContent =
+            WorksheetFractions.setMathText(
+              answer,
               question.answer ||
-              T("No suggested answer is provided for this exercise. Compare your work with the original worksheet or your teacher's answer key.");
+                T("No suggested answer is provided for this exercise. Compare your work with the original worksheet or your teacher's answer key.")
+            );
           } else {
             feedback.className = "answer-feedback unanswered-feedback";
             heading.textContent = T("Try this question first");
@@ -467,16 +475,18 @@
 
         // Picture for the question (from worksheet-drawings.js), shown under the prompt.
         function questionFigure(question) {
-          const figure = question.figure;
-          if (!figure || typeof figure.src !== "string" || !figure.src.startsWith("/worksheet-figures/")) return [];
-          const wrap = document.createElement("figure");
-          wrap.className = "question-figure";
-          const image = document.createElement("img");
-          image.src = figure.src;
-          image.alt = figure.alt || T("Figure for question {number}", { number: question.number });
-          image.loading = "lazy";
-          wrap.append(image);
-          return [wrap];
+          return [question.figure, ...(question.moreFigures || [])]
+            .filter((figure) => figure && typeof figure.src === "string" && figure.src.startsWith("/worksheet-figures/"))
+            .map((figure) => {
+              const wrap = document.createElement("figure");
+              wrap.className = "question-figure";
+              const image = document.createElement("img");
+              image.src = figure.src;
+              image.alt = figure.alt || T("Figure for question {number}", { number: question.number });
+              image.loading = "lazy";
+              wrap.append(image);
+              return wrap;
+            });
         }
 
         // Common maths symbols for the Write box, in named groups.
@@ -617,13 +627,13 @@
           number.textContent = question.number;
           const prompt = document.createElement("p");
           prompt.className = "prompt";
-          prompt.textContent = question.prompt;
+          WorksheetFractions.setMathText(prompt, question.prompt);
           // Optional text that the printed worksheet places below the figure.
           const promptAfter = [];
           if (typeof question.promptAfter === "string" && question.promptAfter) {
             const after = document.createElement("p");
             after.className = "prompt";
-            after.textContent = question.promptAfter;
+            WorksheetFractions.setMathText(after, question.promptAfter);
             promptAfter.push(after);
           }
           const answer = document.createElement("textarea");

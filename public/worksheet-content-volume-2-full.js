@@ -38,8 +38,8 @@
       "6.30": "The pattern is 1/n = 1/(n + 1) + 1/(n(n + 1)). Before: 1/3 = 1/4 + 1/12; 1/4 = 1/5 + 1/20; 1/5 = 1/6 + 1/30. After: 1/9 = 1/10 + 1/90; 1/10 = 1/11 + 1/110; 1/11 = 1/12 + 1/132.",
     },
     "lesson-26": {
-      "6.31": "−1/3; 10/3; −1/4; 0; 1.",
-      "6.32": "Column 1: b = −5/18. Column 2: a = −2/3. Column 3: a : b = 9/10. Column 4: many answers, e.g. a = 6, b = 5. Column 5: impossible, because a = 9/10 ≠ 0, so a : b cannot be 0. Column 6: many answers, e.g. a = 4/5 gives a : b = 1.",
+      "6.31": "a · b: −1/3; 10/3; −1/4; 0; 1.",
+      "6.32": "Column 1: b = 5/9 : (−2) = −5/18. Column 2: a = −4/7 · 7/6 = −2/3. Column 3: a : b = −15/8 : (−25/12) = 9/10. Column 4: b = 9/10 : 6/5 = 3/4. Column 5: a = 0 · 4/5 = 0.",
       "6.33": "(a) A = [(−8/15) · (15/8)] · (5/13) · (−26) = (−1) · (−10) = 10. (b) B = [(−4/9) · (−9/4)] · (5/11) · (−33) = 1 · (−15) = −15.",
       "6.34": "1,380 · 3/100 · 2/3 = 27.6 million km³ of ice.",
       "6.35": "(a) Planted forest is 3/10 of the forest, so 2/5 · 3/10 = 3/25 of the land area. (b) Planted : natural = 3/10 : 7/10 = 3/7.",
@@ -289,9 +289,10 @@
     const answers = ANSWERS[id] || {};
     window.WORKSHEET_SETS[id] = {
       title,
+      // A prompt given as [before, after] puts "after" below the question's picture.
       questions: items.map(([number, prompt, draw]) => ({
         number,
-        prompt,
+        ...(Array.isArray(prompt) ? { prompt: prompt[0], promptAfter: prompt[1] } : { prompt }),
         ...(answers[number] ? { answer: answers[number] } : {}),
         ...(draw ? { drawing: { background: "grid" } } : {}),
       })),
@@ -325,7 +326,7 @@
   ]);
 
   addWorksheet("lesson-25", "Lesson 25: Addition and Subtraction of Fractions", [
-    ["6.21", "Fill in the table. For each column, calculate a + b and a − b.\na: 2/7, 13/19, 5/6, −5/24, 3/4\nb: 5/7, −25/19, 3/8, 7/36, 7/6"],
+    ["6.21", "Fill in the table below:"],
     ["6.22", "Calculate: (a) 2/3 + 1/6 + (−5/18); (b) −4/9 − 5/6 + 1/18."],
     ["6.23", "Hà plans to make a small cake. She needs 5/6 of a cup of flour, but there is only about 1/4 of a cup of flour left in the bag. How much more flour does Hà need to make the cake?"],
     ["6.24", "Calculate in a smart way: (a) A = −4/9 + 5/13 + (−5/9) + 1/3 + 8/13; (b) B = 7/15 + (−9/23) + (−2/5) + 8/15 − 37/23."],
@@ -338,8 +339,8 @@
   ]);
 
   addWorksheet("lesson-26", "Lesson 26: Multiplication and Division of Fractions", [
-    ["6.31", "Fill in the table by calculating a · b in each column.\na: 5/9, −28/15, −11/18, 0, −2026/2025\nb: −3/5, −25/14, 9/22, −200/173, −2025/2026"],
-    ["6.32", "Fill in the table by calculating a : b in each column. Column 1: a = 5/9, b = ?, a : b = −2. Column 2: a = ?, b = 7/6, a : b = −4/7. Column 3: a = −15/8, b = −25/12, a : b = ?. Column 4: a = ?, b = ?, a : b = 6/5. Column 5: a = 9/10, b = ?, a : b = 0. Column 6: a = ?, b = 4/5, a : b = ?."],
+    ["6.31", "Fill in the table below:"],
+    ["6.32", "Fill in the table below:"],
     ["6.33", "Calculate the value of each expression: (a) A = (−8/15) · (5/13) · (15/8) · (−26); (b) B = (−4/9) · (5/11) · (−9/4) · (−33)."],
     ["6.34", "It is estimated that the total amount of water on Earth is about 1,380 million km³. About 97/100 of it is salt water (not drinkable) and 3/100 is fresh water. Of the fresh water, about 2/3 is ice in glaciers and at the poles, and 1/3 is groundwater and surface water. Estimate the amount of water on Earth that is ice in glaciers and at the poles."],
     ["6.35", "Today, about 2/5 of the land area of Việt Nam is covered by forest. About 7/10 of the forest area is natural forest; the rest is planted forest. (a) What fraction of the land area of Việt Nam is planted forest? (b) The planted forest area is what fraction of the natural forest area?"],
@@ -366,7 +367,7 @@
     ["7.3", "Compare the following numbers: (a) 7.35 and 0.976; (b) −312.045 and 18.9978; (c) −4.7068 and −4.7059."],
     ["7.4", "Find the integers x such that 312.15 < x < 316.8."],
     ["7.5", "Find the set of decimals x with one digit after the decimal point such that: (a) x is between 4.18 and 4.52; (b) −6.73 < x < −6.35."],
-    ["7.6", "The changes in the number of visitors to nine museums this year compared with last year (in %) are: Museum A: 12.5; B: −3.4; C: 8.25; D: −11.6; E: 15.08; F: 0.75; G: −0.9; H: 20.3; I: 9.75. Arrange the changes from the highest to the lowest."],
+    ["7.6", ["The table below shows the change in the number of visitors to nine museums this year compared with last year (in %).", "Arrange the changes from the highest to the lowest."]],
     ["7.7", "Find all pairs of digits (a; b) such that 4.6183 < 4.6ab2 < 4.63."],
   ]);
 
@@ -379,7 +380,7 @@
     ["7.13", "Calculate the value of each expression: (a) 0.125 · 472 + (−47.2) : 4; (b) (−30) · 4.2 − 8.4 : 4 + 4.2 · (3.5 · 6 − 4.1); (c) (x + 15.48) · (−10) + 154.8 when x = −2.37."],
     ["7.14", "Three water factories produce on average 12.456; 9.5 and 8.07 thousand bottles of water per day. How many bottles of water do the three factories produce per day in total?"],
     ["7.15", "A family puts 180 kg of salt into bags. Each bag holds 0.75 kg of salt. How many bags of salt can the family fill?"],
-    ["7.16", "A phone shows a city's weather forecast in degrees Fahrenheit (°F). Convert °F into °C using C = (F − 32) : 1.8. For example, 86°F is (86 − 32) : 1.8 = 30°C. Forecast (highest / lowest): Today 86° / 57°; Thursday 68° / 50°; Friday 66° / 47°; Saturday 70° / 52°. (a) What is today's lowest temperature in °C (round to the units digit)? (b) What are the forecast highest and lowest temperatures on Friday in °C? Use a calculator and round to the units digit."],
+    ["7.16", ["A phone shows a city's weather forecast in degrees Fahrenheit (°F). To change °F into °C, use C = (F − 32) : 1.8. For example, 86°F is (86 − 32) : 1.8 = 30°C.", "a) What is today's lowest temperature in °C (round to the units digit)?\nb) What are the forecast highest and lowest temperatures on Friday in °C? (Use a calculator and round to the units digit.)"]],
     ["7.17", "Fill in each empty box with a suitable digit to make the addition correct: □.6□ + 7.58 = 11.□3."],
   ]);
 
@@ -491,34 +492,34 @@
   ]);
 
   addWorksheet("lesson-39", "Lesson 39: Statistical Tables and Pictographs", [
-    ["9.11", "The times (in minutes) that 14 students took to solve a problem are: 6, 9, 5, 7, 7, 8, 7, 9, 7, 10, 6, 8, 5, 7. Make a statistical table showing the times of the 14 students. Time (minutes): 5, 6, 7, 8, 9, 10. Number of students: fill in the table."],
-    ["9.12", "Nam, Bình and An each take 15 turns throwing a ball into a basket. Successful throws: Nam 9; Bình 6; An 11. (a) Make a statistical table showing the number of successful throws of the three friends. (b) Who scored the most? Who scored the fewest?"],
-    ["9.13", "The statistical table shows the number of students at four schools: A: 1,245; B: 986; C: 1,532; D: 724. (a) What is the unit of the data in the table? (b) Which school has the most students? Which has the fewest?"],
+    ["9.11", "The times (in minutes) that 14 students took to solve a problem are:\n6, 9, 5, 7, 7, 8, 7, 9, 7, 10, 6, 8, 5, 7.\nMake a statistical table showing the times of the 14 students, using the table below:"],
+    ["9.12", ["Nam, Bình and An take turns throwing a ball into a basket. Each of them throws 15 times; each time the ball goes in, they get a tick (✓). The results are:", "a) Make a statistical table showing the number of successful throws of the three friends.\nb) Who scored the most? Who scored the fewest?"]],
+    ["9.13", ["The statistical table below shows the number of students at four schools.", "a) What is the unit of the data in the table?\nb) Which school has the most students? Which has the fewest?"]],
     ["9.14", "The pictograph below shows the number of Grade 6 textbooks sold at a bookshop last Sunday. (a) Which book sold the most? Which sold the fewest? (b) How many Grade 6 textbooks did the bookshop sell last Sunday in total?"],
     ["9.15", "A survey of how all the staff of a company travel to work shows: 28 people go by bus, 9 by bicycle, 34 by motorbike and 6 by car; nobody uses any other way. (a) Make a statistical table showing the number of staff using each way of travelling. (b) How many staff does the company have? (c) Which way of travelling is used the most?"],
     ["9.16", "A bakery counted the number of phone calls to order cakes on each day of the week and showed them in the pictograph below. How many calls did the bakery get on these days in total? On which days did the bakery get more than 22 calls?"],
-    ["9.17", "The table shows average height and weight by grade. Grades: 6, 7, 8, 9. Boys' height (cm) / weight (kg): 142.5 / 36.8; 148.2 / 40.5; 154.6 / 45.1; 160.3 / 49.7. Girls' height (cm) / weight (kg): 143.1 / 36.2; 148.9 / 40.0; 152.4 / 43.6; 155.8 / 46.9. (a) What units are used for height and weight? (b) What are the average height and weight of Grade 6 boys and Grade 6 girls?"],
-    ["9.18", "Grade 6 students who borrowed books from the school library: Monday 18; Tuesday 30; Wednesday 12; Thursday 24; Friday 36. (a) Draw a pictograph for the table. (b) On which day did the most students come to the library? On which day did the fewest come?", true],
+    ["9.17", ["The table below shows the average height and weight of the students in a secondary school by grade.", "a) What units are used for height and weight in the table?\nb) What are the average height and weight of Grade 6 boys and Grade 6 girls?"]],
+    ["9.18", ["The number of Grade 6 students who borrowed books from the school library on each day of the week is shown below:", "a) Draw a pictograph for the table above.\nb) On which day did the most students come to the library? On which day did the fewest come?"], true],
   ]);
 
   addWorksheet("lesson-40", "Lesson 40: Bar Charts", [
     ["9.19", "The bar chart below shows the average temperature in a year of four towns. (a) Which town has the highest average temperature? Which has the lowest? (b) Make a statistical table of the average temperatures."],
-    ["9.20", "Class 6A wants to play a folk game on a picnic. The class monitor asked each student to write down one game. Results: Tug of war 11; Sack race 8; Blind man's buff 6; Capture the flag 7; Boat race 4. (a) How many students are there in class 6A? (b) Draw a bar chart for the table.", true],
+    ["9.20", ["Class 6A wants to play a folk game on a picnic. The class monitor asked each student to write down one game. The results are shown in the table:", "a) How many students are there in class 6A?\nb) Draw a bar chart for the table."], true],
     ["9.21", "The bar chart below shows the total rainfall in city M in some years. (a) What information does the chart show, and for which years? (b) What is the unit of rainfall in the chart? (c) Make a statistical table showing the data."],
     ["9.22", "The bar chart below shows the number of views of four music groups on a video website. (a) Replace “?” in the chart with the correct number, given that group C has 1,520,000,000 views. (b) Make a statistical table showing the data."],
     ["9.23", "The pictograph below shows the number of pairs of sports shoes a shop sold in the last 4 years. (a) Make a statistical table of the number of pairs of sports shoes the shop sold in the 4 years. (b) Draw a bar chart for the table in part (a).", true],
     ["9.24", "The bar chart below shows the favourite colours of 24 students. (a) Which colours are liked by more students than yellow? (b) Make a statistical table of the number of students who like each colour."],
-    ["9.25", "The time An spends on activities in a day: Sleeping 9 hours; Playing sports 1.5 hours; Studying 7 hours; Watching TV 1.5 hours; Eating 2 hours. Draw a bar chart for the data.", true],
+    ["9.25", ["The table below shows the time An spends on some activities in a day:", "Draw a bar chart for the data above."], true],
     ["9.26", "Nam asked his classmates: “Which place in your home do you like best?” Results: 7 friends like the kitchen, 18 like the living room, 14 like the bedroom and 5 like other places. Make a statistical table and draw a bar chart for it.", true],
     ["9.27", "The bar chart below shows the number of tickets sold at different prices for a concert. (a) How many tickets were sold in total? (b) How much money was collected from selling the tickets? (c) If the theatre has 2,000 seats, what percentage of the seats were sold?"],
   ]);
 
   addWorksheet("lesson-41", "Lesson 41: Double Bar Charts", [
-    ["9.28", "A children's bookshop recorded comic books and storybooks sold on each day: Monday, Tuesday, Wednesday, Thursday, Friday. Comic books: 22, 16, 14, 25, 30. Storybooks: 12, 8, 9, 6, 18. (a) Draw a double bar chart showing the number of books sold on each day. (b) Which kind of book did the shop sell more of?", true],
+    ["9.28", ["A children's bookshop recorded the number of comic books and storybooks it sold on each day of the week:", "a) Draw a double bar chart showing the number of books the shop sold on each day of the week.\nb) Which kind of book did the shop sell more of?"], true],
     ["9.29", "The double bar chart below shows the number of cars of models X and Y sold from 2016 to 2019. (a) In which year did model X sell the most? (b) In which years did model X sell more than model Y? (c) In which years did model Y sell more than model X?"],
     ["9.30", "The double bar chart below shows the urban and rural population of six districts. (a) What is the population of district A? How many people live in urban areas and how many in rural areas? (b) How many districts have more rural people than urban people? Which districts are they? (c) Make a statistical table of the total population of each district."],
     ["9.31", "The double bar chart below shows the number of gold medals and the total number of medals of six classes at a school sports festival. (a) Name the three classes with the most gold medals. (b) Arrange the classes in decreasing order of total medals. (c) The final ranking is based on gold medals; if two classes have the same number of gold medals, the class with more silver medals is ranked higher. Class 6B won 8 silver medals and class 6D won 10 silver medals. In which place is class 6D in the final ranking? (d) If ranked by total medals, in which place would class 6D be?"],
-    ["9.32", "Average weight (kg) of boys and girls in four Grade 6 classes: Classes 6A, 6B, 6C, 6D. Boys: 38.5, 40.1, 39.6, 37.8. Girls: 36.2, 37.4, 38.0, 35.9. The double bar chart below shows this table, but some values are replaced by A, B, C, D. (a) What do the horizontal and vertical axes show? (b) Find A, B, C and D."],
+    ["9.32", ["The table below shows the average weight (in kg) of boys and girls in four Grade 6 classes. The double bar chart below shows this table, but some values are replaced by the letters A, B, C, D.", "a) What do the horizontal axis and the vertical axis of the chart show?\nb) Find the values of A, B, C and D."]],
   ]);
 
   addWorksheet("lesson-42", "Lesson 42: Possible Outcomes and Events in Games and Experiments", [
@@ -533,7 +534,7 @@
   ]);
 
   addWorksheet("lesson-43", "Lesson 43: Experimental Probability", [
-    ["9.41", "Two groups of students tossed a coin many times. Group A: 200 tosses, 96 heads. Group B: 300 tosses, 156 heads. (a) Find the experimental probability of “getting heads” in each group's experiment. (b) How many times did the two groups toss the coin altogether? How many of these were heads? Find the experimental probability of getting heads based on the results of both groups together."],
+    ["9.41", ["Two groups of students tossed a coin many times. The results are:", "a) Find the experimental probability of the event \"getting heads\" in each group's experiment.\nb) How many times did the two groups toss the coin altogether? How many of these were heads? Find the experimental probability of getting heads based on the results of both groups together."]],
     ["9.42", "An archer shoots 250 arrows at a target and 185 arrows hit it. Find the experimental probability of the event “The archer hits the target”."],
     ["9.43", "In a game, each player rolls a dice in each round; the player wins the round if the dice shows 6 dots. Four players A, B, C, D each play 30 rounds. The numbers of rounds won by A, B, C, D are 5, 6, 4 and 7. Find the experimental probabilities of the events “A wins”, “B wins”, “C wins” and “D wins”."],
     ["9.44", "Nam plays a puzzle game 40 times and wins 14 times. Find the experimental probability of the event “Nam wins the puzzle game”."],
@@ -563,11 +564,11 @@
     ["4", "Rounding a = 247.3851 to the second decimal place gives: (A) 247.38; (B) 247.39; (C) 247.4; (D) 247."],
     ["5", "The product 312.5 · 1.08 is: (A) 337.5; (B) 33.75; (C) 3,375; (D) −337.5."],
     ["6", "A worker got two pay rises in a row; each time the salary increased by 20% compared with the previous salary. Compared with the salary before the rises, the salary has increased by: (A) 40%; (B) 44%; (C) 42%; (D) 24%."],
-    ["7.35", "The long-jump results of ten students are: Minh 3.85 m; Lan 3.62 m; Hùng 4.07 m; Tuấn 3.91 m; Phong 3.78 m; Đức 4.12 m; Bảo 3.96 m; Khoa 3.70 m; Việt 4.03 m; Sơn 3.88 m. (a) Arrange the ten results from the highest to the lowest. (b) Which students won the gold, silver and bronze medals?"],
+    ["7.35", ["The table shows the long-jump results of the ten best students at a school sports day:", "a) Arrange the ten results from the highest to the lowest.\nb) Which students won the gold, silver and bronze medals?"]],
     ["7.36", "(a) Compare a = 0.47 and b = 0.5. (b) Find a decimal x such that a < x < b. (c) Are there 9 decimals x such that a < x < b?"],
     ["7.37", "Calculate mentally, following the example 6.97 + 3.45 = (6.97 + 0.03) + (3.45 − 0.03) = 7 + 3.42 = 10.42: (a) 42.98 + 17.36; (b) 25.47 − 2.98; (c) 18.63 − 13.99; (d) −16.96 − 22.58."],
     ["7.38", "Calculate: (a) 0.75 · 264 + (−26.4) : 4; (b) 4.75 · 3.2 + (−1.6) · 9.5 + 2.375 · 6.4."],
-    ["7.39", "A company's export values this year (million USD) and percentage change from last year: Asia 48.25 (+3.5%); Europe 21.6 (−1.2%); America 32.14 (+7.6%); Africa 1.85 (+5.0%); Oceania 2.36 (−2.4%). (a) Find the total export value this year. (b) What was the export value to America last year? Use a calculator and round to the hundredths."],
+    ["7.39", ["The table shows the export value of a company to different continents this year, and the percentage change compared with last year:", "a) Find the total export value of the company this year.\nb) What was the export value of the company to America last year (use a calculator and round to the hundredths)?"]],
     ["7.40", "A company's brand value was 48.5 billion USD in 2015 and 103.26 billion USD in 2021. (a) The brand value in 2021 is what percentage of the brand value in 2015? Use a calculator and round to the first decimal place. (b) The brand value in 2021 increased by 8% compared with 2020. What was its value in 2020? Round to the hundredths."],
     ["7.41", "A province exported about 1.25 million tonnes of rice in 2017, 1.36 million tonnes in 2018 and 1.48 million tonnes in 2019. By what percentage did rice exports in 2019 increase compared with 2018, and compared with 2017? Round to the tenths."],
     ["7.42", "Replace each letter with a suitable digit to get a correct subtraction (different letters stand for different digits): d1.5c − 6a.ba = c8.3d."],
@@ -599,9 +600,9 @@
     ["9.47", "Hoàng saw these plants in his grandmother's garden: mango tree, jackfruit tree, areca palm, guava tree, passion fruit vine, chayote, bottle gourd, sweet potato, watermelon, pennywort. (a) Which plants have an upright stem, which have a climbing stem and which have a creeping stem? (b) Complete a statistical table showing the number of plants with each type of stem. (c) Draw a bar chart for the table.", true],
     ["9.48", "In the school football team, player A has taken 40 penalty kicks, scoring 31 times and missing 9 times. Player B has taken 50 kicks, scoring 42 times and missing 8 times. (a) Draw a double bar chart showing the numbers of successful and missed penalty kicks of the two players. (b) The team's success rate is 78%. Compare the success rates of players A and B with the team rate.", true],
     ["9.49", "The double bar chart below shows the number of students who registered for a swimming course and the number who completed it at five schools. (a) How many students registered and how many completed the course at school C? (b) At which school did the most students register? How many? (c) Compare the completion rates (completed ÷ registered) of the schools."],
-    ["9.50", "Minh asked Grade 6 students where they usually do homework at home. Results: Living room 11; Study room 19; Bedroom 16; Other places 4. (a) Choose a suitable chart and draw it to show these data. (b) Based on Minh's survey, where do Grade 6 students most often do homework at home? Which bar of the chart shows this?", true],
-    ["9.51", "Bình surveyed classmates' favourite fruits. Fruit: Apple, Orange, Pomelo, Grape, Other. Boys: 4, 5, 2, 6, 1. Girls: 7, 3, 2, 4, 2. (a) Help Bình write a survey form to collect the data. (b) Draw a chart for this table. Explain why you chose this chart. (c) Which fruit is the favourite of the whole class? Of the boys? Of the girls?", true],
+    ["9.50", ["Minh used a questionnaire to ask some Grade 6 students where they usually do their homework at home. The results are:", "a) Choose a suitable chart and draw it to show these data.\nb) Based on Minh's survey, where do Grade 6 students most often do their homework at home? Which bar of the chart shows this?"], true],
+    ["9.51", ["Bình surveyed his classmates' favourite fruits and got the results in the table below:", "a) Help Bình write a survey form to collect the data in the table.\nb) Draw a chart for this table. Explain why you chose this chart.\nc) Which fruit is the favourite of the whole class? Of the boys? Of the girls?"], true],
     ["9.52", "You are interested in the questions below. Say how you could find the answer to each question. (a) Which are the five longest rivers in the world? (b) What is the favourite sport of your classmates? (c) How many students in your class ride a bicycle to school?"],
-    ["9.53", "A black bag has 3 blue balls, 2 yellow balls and 2 red balls (all the same size). Nam takes a ball without looking. (a) What colour can the ball Nam takes be? (b) Take a ball from the bag 20 times; each time, record its colour and put it back before the next draw. Complete a table of the number of times each colour appears. (c) Draw a bar chart for the table.", true],
+    ["9.53", ["A black bag has 3 blue balls, 2 yellow balls and 2 red balls (all the same size). Nam takes a ball without looking into the bag.\na) What colour can the ball Nam takes be?\nb) Take a ball from the bag 20 times; each time, write down its colour and put it back before the next draw. Complete the table:", "c) Draw a bar chart for the table above."], true],
   ]);
 })();

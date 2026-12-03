@@ -13,7 +13,7 @@
         { number: "2.8", prompt: "From {24, 30, 44, 63}, find every x for which x + 36 is not divisible by 4.", answer: "x = 30 or 63." },
         { number: "2.9", prompt: "Explain why (a) 3² + 3³ + 3⁴ + 3⁵ is divisible by 4; (b) 6³⁰ + 6³¹ + 6³² + 6³³ is divisible by 7.", answer: "(a) Modulo 4 the powers are 1, 3, 1, 3, whose sum is 8. (b) Modulo 7 the powers alternate 1 and 6, and the four residues sum to 14." },
         { number: "2.10", prompt: "A natural number a leaves remainder 10 when divided by 15. Must a be divisible by 5? Must it be divisible by 3?", answer: "Yes, a is divisible by 5 because a = 15k + 10 = 5(3k + 2). No, it is not divisible by 3 because its remainder modulo 3 is 1." },
-        { number: "2.11", prompt: "Mai's 8-digit safe code is made by joining, in increasing order, the numbers from this table divisible by 4 or 5: 17, 36, 41, 58, 29, 45, 53, 62, 71, 86, 94, 39, 23, 66, 51, 70, 98, 92. Find the code.", answer: "The four numbers are 36, 45, 70, and 92, so the code is 36457092." },
+        { number: "2.11", prompt: "To open a safe, Mai needs an 8-digit code made by joining 4 two-digit numbers from the table below. These are the numbers that are divisible by 4 or divisible by 5, written in order from smallest to largest. Help Mai open the safe!", answer: "The four numbers are 36, 45, 70, and 92, so the code is 36457092." },
       ],
     },
     "lesson-9": {

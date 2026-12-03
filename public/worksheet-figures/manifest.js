@@ -17,13 +17,23 @@ window.WORKSHEET_FIGURES = {
     "5.27": "/worksheet-figures/chapter-5-review/5.27.png",
     "5.28": "/worksheet-figures/chapter-5-review/5.28.png"
   },
+  "chapter-7-review": {
+    "7.35": "/worksheet-figures/chapter-7-review/7.35.png",
+    "7.39": "/worksheet-figures/chapter-7-review/7.39.png"
+  },
   "chapter-8-review": {
     "8.54": "/worksheet-figures/chapter-8-review/8.54.png",
     "8.55": "/worksheet-figures/chapter-8-review/8.55.png"
   },
   "chapter-9-review": {
     "9.46": "/worksheet-figures/chapter-9-review/9.46.png",
-    "9.49": "/worksheet-figures/chapter-9-review/9.49.png"
+    "9.49": "/worksheet-figures/chapter-9-review/9.49.png",
+    "9.50": "/worksheet-figures/chapter-9-review/9.50.png",
+    "9.51": "/worksheet-figures/chapter-9-review/9.51.png",
+    "9.53": "/worksheet-figures/chapter-9-review/9.53.png"
+  },
+  "grade-7-chapter-1-review": {
+    "1.35": "/worksheet-figures/grade-7-chapter-1-review/1.35.png"
   },
   "grade-7-chapter-10-review": {
     "10.16": "/worksheet-figures/grade-7-chapter-10-review/10.16.png",
@@ -51,15 +61,24 @@ window.WORKSHEET_FIGURES = {
     "4.60": "/worksheet-figures/grade-7-chapter-4-review/4.60.png"
   },
   "grade-7-chapter-5-review": {
+    "5.25-2": "/worksheet-figures/grade-7-chapter-5-review/5.25-2.png",
     "5.25": "/worksheet-figures/grade-7-chapter-5-review/5.25.png",
+    "5.26": "/worksheet-figures/grade-7-chapter-5-review/5.26.png",
     "5.27": "/worksheet-figures/grade-7-chapter-5-review/5.27.png",
+    "5.28": "/worksheet-figures/grade-7-chapter-5-review/5.28.png",
     "5.29": "/worksheet-figures/grade-7-chapter-5-review/5.29.png",
     "5.30": "/worksheet-figures/grade-7-chapter-5-review/5.30.png",
     "5.31": "/worksheet-figures/grade-7-chapter-5-review/5.31.png",
     "5.32": "/worksheet-figures/grade-7-chapter-5-review/5.32.png"
   },
+  "grade-7-chapter-6-mixed-2": {
+    "6.27": "/worksheet-figures/grade-7-chapter-6-mixed-2/6.27.png"
+  },
   "grade-7-lesson-1": {
-    "1.6": "/worksheet-figures/grade-7-lesson-1/1.6.png"
+    "1.3": "/worksheet-figures/grade-7-lesson-1/1.3.png",
+    "1.4": "/worksheet-figures/grade-7-lesson-1/1.4.png",
+    "1.6": "/worksheet-figures/grade-7-lesson-1/1.6.png",
+    "1.9": "/worksheet-figures/grade-7-lesson-1/1.9.png"
   },
   "grade-7-lesson-10": {
     "3.18": "/worksheet-figures/grade-7-lesson-10/3.18.png",
@@ -137,6 +156,7 @@ window.WORKSHEET_FIGURES = {
     "5.19": "/worksheet-figures/grade-7-lesson-19/5.19.png",
     "5.20": "/worksheet-figures/grade-7-lesson-19/5.20.png",
     "5.21": "/worksheet-figures/grade-7-lesson-19/5.21.png",
+    "5.22": "/worksheet-figures/grade-7-lesson-19/5.22.png",
     "5.23": "/worksheet-figures/grade-7-lesson-19/5.23.png",
     "5.24": "/worksheet-figures/grade-7-lesson-19/5.24.png"
   },
@@ -144,6 +164,17 @@ window.WORKSHEET_FIGURES = {
     "1.10": "/worksheet-figures/grade-7-lesson-2/1.10.png",
     "1.11": "/worksheet-figures/grade-7-lesson-2/1.11.png",
     "1.12": "/worksheet-figures/grade-7-lesson-2/1.12.png"
+  },
+  "grade-7-lesson-22": {
+    "6.17": "/worksheet-figures/grade-7-lesson-22/6.17.png",
+    "6.18": "/worksheet-figures/grade-7-lesson-22/6.18.png"
+  },
+  "grade-7-lesson-23": {
+    "6.22": "/worksheet-figures/grade-7-lesson-23/6.22.png",
+    "6.23": "/worksheet-figures/grade-7-lesson-23/6.23.png"
+  },
+  "grade-7-lesson-3": {
+    "1.24": "/worksheet-figures/grade-7-lesson-3/1.24.png"
   },
   "grade-7-lesson-36": {
     "10.1": "/worksheet-figures/grade-7-lesson-36/10.1.png",
@@ -173,6 +204,12 @@ window.WORKSHEET_FIGURES = {
     "3.17": "/worksheet-figures/grade-7-lesson-9/3.17.png",
     "3.9": "/worksheet-figures/grade-7-lesson-9/3.9.png"
   },
+  "lesson-14": {
+    "3.15": "/worksheet-figures/lesson-14/3.15.png"
+  },
+  "lesson-16": {
+    "3.30": "/worksheet-figures/lesson-16/3.30.png"
+  },
   "lesson-18": {
     "4.1": "/worksheet-figures/lesson-18/4.1.png",
     "4.4": "/worksheet-figures/lesson-18/4.4.png",
@@ -187,6 +224,9 @@ window.WORKSHEET_FIGURES = {
     "4.19": "/worksheet-figures/lesson-19/4.19.png",
     "4.8": "/worksheet-figures/lesson-19/4.8.png",
     "4.9": "/worksheet-figures/lesson-19/4.9.png"
+  },
+  "lesson-2": {
+    "1.17": "/worksheet-figures/lesson-2/1.17.png"
   },
   "lesson-20": {
     "4.23": "/worksheet-figures/lesson-20/4.23.png",
@@ -221,11 +261,20 @@ window.WORKSHEET_FIGURES = {
     "6.9": "/worksheet-figures/lesson-23/6.9.png"
   },
   "lesson-25": {
+    "6.21": "/worksheet-figures/lesson-25/6.21.png",
     "6.29": "/worksheet-figures/lesson-25/6.29.png",
     "6.30": "/worksheet-figures/lesson-25/6.30.png"
   },
   "lesson-26": {
+    "6.31": "/worksheet-figures/lesson-26/6.31.png",
+    "6.32": "/worksheet-figures/lesson-26/6.32.png",
     "6.41": "/worksheet-figures/lesson-26/6.41.png"
+  },
+  "lesson-28": {
+    "7.6": "/worksheet-figures/lesson-28/7.6.png"
+  },
+  "lesson-29": {
+    "7.16": "/worksheet-figures/lesson-29/7.16.png"
   },
   "lesson-32": {
     "8.11": "/worksheet-figures/lesson-32/8.11.png",
@@ -242,24 +291,49 @@ window.WORKSHEET_FIGURES = {
     "8.52": "/worksheet-figures/lesson-37/8.52.png"
   },
   "lesson-39": {
+    "9.11": "/worksheet-figures/lesson-39/9.11.png",
+    "9.12": "/worksheet-figures/lesson-39/9.12.png",
+    "9.13": "/worksheet-figures/lesson-39/9.13.png",
     "9.14": "/worksheet-figures/lesson-39/9.14.png",
-    "9.16": "/worksheet-figures/lesson-39/9.16.png"
+    "9.16": "/worksheet-figures/lesson-39/9.16.png",
+    "9.17": "/worksheet-figures/lesson-39/9.17.png",
+    "9.18": "/worksheet-figures/lesson-39/9.18.png"
+  },
+  "lesson-4": {
+    "1.38": "/worksheet-figures/lesson-4/1.38.png"
   },
   "lesson-40": {
     "9.19": "/worksheet-figures/lesson-40/9.19.png",
+    "9.20": "/worksheet-figures/lesson-40/9.20.png",
     "9.21": "/worksheet-figures/lesson-40/9.21.png",
     "9.22": "/worksheet-figures/lesson-40/9.22.png",
     "9.23": "/worksheet-figures/lesson-40/9.23.png",
     "9.24": "/worksheet-figures/lesson-40/9.24.png",
+    "9.25": "/worksheet-figures/lesson-40/9.25.png",
     "9.27": "/worksheet-figures/lesson-40/9.27.png"
   },
   "lesson-41": {
+    "9.28": "/worksheet-figures/lesson-41/9.28.png",
     "9.29": "/worksheet-figures/lesson-41/9.29.png",
     "9.30": "/worksheet-figures/lesson-41/9.30.png",
     "9.31": "/worksheet-figures/lesson-41/9.31.png",
+    "9.32-2": "/worksheet-figures/lesson-41/9.32-2.png",
     "9.32": "/worksheet-figures/lesson-41/9.32.png"
   },
   "lesson-42": {
     "9.40": "/worksheet-figures/lesson-42/9.40.png"
+  },
+  "lesson-43": {
+    "9.41": "/worksheet-figures/lesson-43/9.41.png"
+  },
+  "lesson-5": {
+    "1.43": "/worksheet-figures/lesson-5/1.43.png",
+    "1.49": "/worksheet-figures/lesson-5/1.49.png"
+  },
+  "lesson-6": {
+    "1.52": "/worksheet-figures/lesson-6/1.52.png"
+  },
+  "lesson-8": {
+    "2.11": "/worksheet-figures/lesson-8/2.11.png"
   }
 };

@@ -198,6 +198,13 @@ via `@import` in `styles.css`, worksheets open from Google Drive, and teaching t
 from Google Docs. Those Drive and Docs links only work for visitors if their sharing
 settings allow it.
 
+**Worksheet text shows fractions stacked.** `public/worksheet-fractions.js` turns `a/b` in
+prompts, `promptAfter` and answers into numerator-over-denominator markup (units such as
+km/h and word pairs such as SAS/AAS are left alone); a hidden "/" keeps selected text as `a/b`.
+A question's picture is `worksheet-figures/<set>/<number>.png`; a second one is
+`<number>-2.png`, shown after it. Text below the pictures goes in `promptAfter` (in the
+row-style files, give the prompt as `[before, after]`).
+
 **Worksheet translation sends text to Google.** `src/worksheet-translate.js` shows a
 "Dịch sang tiếng Việt" button when a pupil selects text in a question or the heading.
 Maths terms in the selection are always given their glossary Vietnamese
