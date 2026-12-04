@@ -37,7 +37,7 @@ export const GRADES = [6, 7, 8, 9];
 const READY_GRADES = {
   [PAGES.TERMS]: [6, 7, 8, 9],
   [PAGES.FLASHCARDS]: [6, 7, 8, 9],
-  [PAGES.WORKSHEETS]: [6, 7],
+  [PAGES.WORKSHEETS]: [6, 7, 8],
 };
 
 export function isGradeReady(page, grade) {

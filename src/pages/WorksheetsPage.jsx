@@ -17,7 +17,7 @@ import {
 import { getTermSet } from "../termSets";
 import { buildUrl, isPlainLeftClick, PAGES } from "../routing";
 
-// Grade 6 and Grade 7 worksheets open in worksheet.html; other grades use the
+// Grade 6, 7 and 8 worksheets open in worksheet.html; other grades use the
 // worksheet-view page.
 
 // "Lesson 18: Equilateral Triangles..." -> "Equilateral Triangles...", since
@@ -41,7 +41,7 @@ function getGradeChapter(grade, chapterId) {
   );
 }
 
-// Grade 6 links to worksheet.html; supported Grade 7 worksheets open there too.
+// Grade 6 links to worksheet.html; worksheets with an interactive version open there too.
 // Other grades use the worksheet-view page (in place when onOpenWorksheet is given).
 function getCards(grade, chapterId) {
   if (grade === 6) {
@@ -78,7 +78,7 @@ export function WorksheetsChapterPage({ chapterId, grade = 6, onOpenWorksheet })
   const chapter = grade === 6 ? getChapterById(chapterId) : getGradeChapter(grade, chapterId);
   const cards = chapter ? getCards(grade, chapterId) : [];
   const isPdf = grade !== 6;
-  const hasOnlineChapterWorksheets = grade === 7 && cards.length > 0;
+  const hasOnlineChapterWorksheets = isPdf && cards.some((card) => card.isOnline);
 
   return (
     <section className="page-section">
@@ -91,10 +91,11 @@ export function WorksheetsChapterPage({ chapterId, grade = 6, onOpenWorksheet })
           <p>
             {t(
               hasOnlineChapterWorksheets
-                ? "sheets.grade7OnlineChapterDescription"
+                ? "sheets.onlineChapterDescription"
                 : isPdf
                   ? "sheets.pdfChapterDescription"
                   : "sheets.chapterDescription",
+              { grade },
             )}
           </p>
         </div>
@@ -120,7 +121,7 @@ export function WorksheetsChapterPage({ chapterId, grade = 6, onOpenWorksheet })
               <p>
                 {t(
                   hasOnlineChapterWorksheets
-                    ? "sheets.grade7OnlineIntro"
+                    ? "sheets.onlineIntro"
                     : isPdf
                       ? "sheets.pdfIntroText"
                       : "sheets.introText",
@@ -212,7 +213,7 @@ export function WorksheetViewPage({ grade, worksheetId }) {
           <p>
             {t(
               hasOnlineWorksheet
-                ? "sheets.grade7OnlineDescription"
+                ? "sheets.onlineDescription"
                 : "sheets.pdfDescription",
             )}
           </p>

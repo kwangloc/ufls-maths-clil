@@ -15,8 +15,9 @@ import "./learning-path.css";
 
 const params = new URLSearchParams(window.location.search);
 const worksheetId = params.get("lesson");
-const grade = Number(params.get("grade")) === 7 ? 7 : 6;
-const termSet = grade === 7 ? getTermSet(grade) : null;
+const requestedGrade = Number(params.get("grade"));
+const grade = [7, 8].includes(requestedGrade) ? requestedGrade : 6;
+const termSet = grade === 6 ? null : getTermSet(grade);
 const steps = termSet
   ? getGradePathStepsForWorksheet(termSet, worksheetId)
   : getPathStepsForWorksheet(worksheetId);

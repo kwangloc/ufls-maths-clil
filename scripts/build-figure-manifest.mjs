@@ -5,7 +5,7 @@
 // (or .jpg, .jpeg, .webp, .svg) belongs to that question, for example
 // public/worksheet-figures/lesson-19/4.8.png. This script writes
 // public/worksheet-figures/manifest.js, which worksheet.html loads.
-// Grade 7 folders use "grade-7-<worksheet id>" to avoid collisions with Grade 6.
+// Other grades' folders are "grade-<n>-<worksheet id>" to avoid collisions with Grade 6.
 //
 // It runs automatically before `npm run dev` and `npm run build`; run
 // `npm run figures` after adding pictures while the dev server is running.

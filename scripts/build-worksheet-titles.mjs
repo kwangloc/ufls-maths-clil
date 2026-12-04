@@ -1,8 +1,8 @@
 // Reads the worksheet titles from public/worksheet-content*.js (the Volume 1
 // chapter files and the Volume 2 file) and writes src/data/worksheetTitles.json
 // ({ "lesson-18": "Lesson 18: ...", ... }), so the app can show the same titles
-// as worksheet.html without loading every question. Grade 7 titles
-// (window.WORKSHEET_SETS_GRADE_7) go to src/data/worksheetTitlesGrade7.json.
+// as worksheet.html without loading every question. Grade 7 and 8
+// titles (window.WORKSHEET_SETS_GRADE_<n>) go to src/data/worksheetTitlesGrade<n>.json.
 //
 // It runs automatically before `npm run dev` and `npm run build`; run
 // `npm run worksheet-titles` after editing a title while the dev server is running.
@@ -14,7 +14,7 @@ import vm from "node:vm";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = join(root, "public");
 const output = join(root, "src", "data", "worksheetTitles.json");
-const outputGrade7 = join(root, "src", "data", "worksheetTitlesGrade7.json");
+const GRADES = [7, 8];
 
 // worksheet-content.js creates window.WORKSHEET_SETS; the other files
 // (worksheet-content-chapter-N.js, worksheet-content-volume-2-full.js) add to it.
@@ -46,11 +46,13 @@ const titlesOf = (sets = {}) =>
       .map(([id, set]) => [id, set.title]),
   );
 const titles = titlesOf(sandbox.window.WORKSHEET_SETS);
-const titlesGrade7 = titlesOf(sandbox.window.WORKSHEET_SETS_GRADE_7);
 
 writeFileSync(output, `${JSON.stringify(titles, null, 2)}\n`);
-writeFileSync(outputGrade7, `${JSON.stringify(titlesGrade7, null, 2)}\n`);
-console.log(
-  `Wrote ${Object.keys(titles).length} worksheet titles to src/data/worksheetTitles.json ` +
-    `and ${Object.keys(titlesGrade7).length} to src/data/worksheetTitlesGrade7.json`,
-);
+console.log(`Wrote ${Object.keys(titles).length} worksheet titles to src/data/worksheetTitles.json`);
+
+for (const grade of GRADES) {
+  const gradeTitles = titlesOf(sandbox.window[`WORKSHEET_SETS_GRADE_${grade}`]);
+  const name = `worksheetTitlesGrade${grade}.json`;
+  writeFileSync(join(root, "src", "data", name), `${JSON.stringify(gradeTitles, null, 2)}\n`);
+  console.log(`Wrote ${Object.keys(gradeTitles).length} worksheet titles to src/data/${name}`);
+}

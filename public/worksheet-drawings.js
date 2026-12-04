@@ -324,10 +324,14 @@
   // A mistake in one entry (a wrong worksheet id or question number) is
   // reported and skipped; it must not stop the other entries from loading.
   const sets = window.WORKSHEET_SETS || {};
-  const grade7Sets = window.WORKSHEET_SETS_GRADE_7 || {};
+  const gradeSets = {
+    6: sets,
+    7: window.WORKSHEET_SETS_GRADE_7 || {},
+    8: window.WORKSHEET_SETS_GRADE_8 || {},
+  };
   const problems = [];
   const findQuestion = (setId, number, source, grade = 6) => {
-    const worksheet = (grade === 7 ? grade7Sets : sets)[setId];
+    const worksheet = (gradeSets[grade] || {})[setId];
     if (!worksheet) {
       problems.push(`${source}: there is no Grade ${grade} worksheet "${setId}"`);
       return null;
@@ -338,10 +342,11 @@
   };
 
   // 1. Pictures dropped into public/worksheet-figures/<worksheet id>/<number>.png
-  //    Grade 7 folders use "grade-7-<worksheet id>" to avoid Grade 6 collisions.
+  //    Other grades' folders are "grade-<n>-<worksheet id>" to avoid Grade 6 collisions.
   for (const [figureSetId, files] of Object.entries(window.WORKSHEET_FIGURES || {})) {
-    const grade = figureSetId.startsWith("grade-7-") ? 7 : 6;
-    const setId = grade === 7 ? figureSetId.slice("grade-7-".length) : figureSetId;
+    const gradeMatch = /^grade-(\d+)-(.+)$/.exec(figureSetId);
+    const grade = gradeMatch ? Number(gradeMatch[1]) : 6;
+    const setId = gradeMatch ? gradeMatch[2] : figureSetId;
     for (const [name, src] of Object.entries(files)) {
       // "9.32-2" is a second picture for question 9.32, shown after "9.32".
       const [, number, extra] = /^(.+?)(?:-(\d+))?$/.exec(name);

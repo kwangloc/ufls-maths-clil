@@ -220,11 +220,11 @@ const MESSAGES = {
     "sheets.open": "Open worksheet",
     "sheets.pdfDescription":
       "Read the worksheet below, then print it or download the PDF to write your answers.",
-    "sheets.grade7OnlineChapterDescription":
-      "Grade 7 worksheets can be completed online, checked, and then printed.",
-    "sheets.grade7OnlineIntro":
+    "sheets.onlineChapterDescription":
+      "Grade {grade} worksheets can be completed online, checked, and then printed.",
+    "sheets.onlineIntro":
       "Complete each worksheet online or try its topic-based practice set. Your work is saved in this browser; check suggested answers before opening the full original PDF to print.",
-    "sheets.grade7OnlineDescription":
+    "sheets.onlineDescription":
       "Complete the questions online and check the suggested answers before opening or downloading the original PDF.",
     "sheets.doOnlineWorksheet": "Do worksheet online",
     "sheets.openPdf": "Open in a new tab",
@@ -475,11 +475,11 @@ const MESSAGES = {
     "sheets.open": "Mở bài tập",
     "sheets.pdfDescription":
       "Đọc bài tập bên dưới, sau đó in ra hoặc tải bản PDF để ghi câu trả lời.",
-    "sheets.grade7OnlineChapterDescription":
-      "Có thể làm bài tập Toán lớp 7 trực tuyến, kiểm tra đáp án rồi in ra.",
-    "sheets.grade7OnlineIntro":
+    "sheets.onlineChapterDescription":
+      "Có thể làm bài tập Toán lớp {grade} trực tuyến, kiểm tra đáp án rồi in ra.",
+    "sheets.onlineIntro":
       "Làm bài tập trực tuyến hoặc thử phần luyện tập theo chủ đề. Bài làm được lưu trong trình duyệt này; hãy kiểm tra đáp án gợi ý trước khi mở bản PDF gốc đầy đủ để in.",
-    "sheets.grade7OnlineDescription":
+    "sheets.onlineDescription":
       "Làm bài trực tuyến và kiểm tra đáp án gợi ý trước khi mở hoặc tải bản PDF gốc.",
     "sheets.doOnlineWorksheet": "Làm bài trực tuyến",
     "sheets.openPdf": "Mở trong thẻ mới",

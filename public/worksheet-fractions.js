@@ -13,8 +13,9 @@
   const OPERAND = `${BASE}[${SUP}]*`;
   // A minus sign belongs to the fraction unless it is a subtraction (follows a value).
   const SIGN = `(?:(?<![\\w)\\]${SUP}])[−-])?`;
+  // A ratio such as 60/25/15 is not a fraction.
   const FRACTION = new RegExp(
-    `(${SIGN}${OPERAND})\\/([−-]?${OPERAND})(?![a-zA-Z\\d(√])`,
+    `(?<!\\/\\d*)(${SIGN}${OPERAND})\\/([−-]?${OPERAND})(?![a-zA-Z\\d(√/])`,
     "g"
   );
 
@@ -66,11 +67,22 @@
     return frac;
   }
 
+  // "^?" is a missing exponent: the question mark is raised.
+  function textNodes(text) {
+    return text.split("^?").flatMap((piece, i) => {
+      const node = document.createTextNode(piece);
+      if (i === 0) return [node];
+      const sup = document.createElement("sup");
+      sup.textContent = "?";
+      return [sup, node];
+    });
+  }
+
   // Replaces the element's content with the text, fractions stacked.
   function setMathText(element, text) {
     element.replaceChildren(
-      ...splitFractions(text || "").map((part) =>
-        typeof part === "string" ? document.createTextNode(part) : fractionNode(part)
+      ...splitFractions(text || "").flatMap((part) =>
+        typeof part === "string" ? textNodes(part) : fractionNode(part)
       )
     );
   }

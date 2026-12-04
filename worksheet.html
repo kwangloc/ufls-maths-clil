@@ -77,7 +77,7 @@
       .answer-feedback h3 { margin: 0 0 5px; font-size: 14px; color: #a7f3d0; }
       .answer-feedback p { margin: 0; white-space: pre-line; }
       /* Fractions in question text, stacked by worksheet-fractions.js. */
-      .frac { position: relative; display: inline-flex; flex-direction: column; align-items: center; margin: 0 0.12em; font-size: 0.9em; line-height: 1.2; text-align: center; vertical-align: middle; white-space: nowrap; }
+      .frac { position: relative; display: inline-flex; flex-direction: column; align-items: center; margin: 0.18em 0.12em; font-size: 0.9em; line-height: 1.2; text-align: center; vertical-align: middle; white-space: nowrap; }
       .frac-num { align-self: stretch; padding: 0 0.15em; border-bottom: 1px solid currentColor; }
       .frac-den { padding: 0 0.15em; }
       .frac-slash { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -138,6 +138,7 @@
     </main>
     <script src="/worksheet-i18n.js"></script>
     <script src="/worksheet-fractions.js"></script>
+    <script src="/worksheet-parts.js"></script>
     <script src="/worksheet-content.js"></script>
     <script src="/worksheet-content-chapter-2.js"></script>
     <script src="/worksheet-content-chapter-3.js"></script>
@@ -146,6 +147,8 @@
     <script src="/worksheet-content-volume-2-full.js"></script>
     <script src="/worksheet-content-grade-7.js"></script>
     <script src="/worksheet-content-grade-7-chapters-2-10.js"></script>
+    <script src="/worksheet-content-grade-8.js"></script>
+    <script src="/worksheet-content-grade-8-chapters-6-10.js"></script>
     <script src="/worksheet-figures/manifest.js"></script>
     <script src="/worksheet-drawings.js"></script>
     <script src="/drawing-check.js"></script>
@@ -155,17 +158,19 @@
       const T = window.MathsI18n?.t ?? ((text, vars) =>
         vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? vars[name] : match)) : text);
       const params = new URLSearchParams(window.location.search);
-      const grade = Number(params.get("grade")) === 7 ? 7 : 6;
+      const requestedGrade = Number(params.get("grade"));
+      const grade = [7, 8].includes(requestedGrade) ? requestedGrade : 6;
       document.title = `${T("Interactive worksheet")} · Maths CLIL`;
       document.getElementById("breadcrumb").setAttribute("aria-label", T("Breadcrumb"));
       document.getElementById("breadcrumb-home").textContent = T("Home");
       document.getElementById("breadcrumb-worksheets").textContent = T("Worksheets");
       document.getElementById("breadcrumb-home").href =
-        grade === 7 ? "/?grade=7" : "/";
+        grade === 6 ? "/" : `/?grade=${grade}`;
       document.getElementById("breadcrumb-worksheets").href =
-        grade === 7 ? "/?page=worksheets&grade=7" : "/?page=worksheets";
+        `/?page=worksheets${grade === 6 ? "" : `&grade=${grade}`}`;
       const sets =
-        grade === 7 ? window.WORKSHEET_SETS_GRADE_7 : window.WORKSHEET_SETS;
+        { 7: window.WORKSHEET_SETS_GRADE_7, 8: window.WORKSHEET_SETS_GRADE_8 }[grade] ||
+        window.WORKSHEET_SETS;
       const printablePdfs = {
         "lesson-1": "https://drive.google.com/file/d/1dBl0c7a2gNWKzc1lm0acqJUf00z7tnJU/view?usp=sharing",
         "lesson-2": "https://drive.google.com/file/d/1gchpB7h5cUrDAB_VKtjGMYzkLe6p5nUC/view?usp=sharing",
@@ -182,17 +187,24 @@
       const reviewMatch = /^chapter-(\d+)-review$/.exec(worksheetId);
       const chapterWorksheetMatch = /^chapter-(\d+)-(?:review|mixed-\d+)$/.exec(worksheetId);
       const lessonNumber = Number(lessonMatch?.[1] || 0);
-      const grade7LessonRanges = [
-        [1, 4], [5, 7], [8, 11], [12, 16], [17, 19],
-        [20, 23], [24, 28], [29, 30], [31, 35], [36, 37],
-      ];
-      const grade7ChapterNumber = chapterWorksheetMatch
+      // First and last lesson of Chapters I-X (Grade 6 is worked out below).
+      const gradeLessonRanges = {
+        7: [
+          [1, 4], [5, 7], [8, 11], [12, 16], [17, 19],
+          [20, 23], [24, 28], [29, 30], [31, 35], [36, 37],
+        ],
+        8: [
+          [1, 5], [6, 9], [10, 14], [15, 17], [18, 20],
+          [21, 24], [25, 29], [30, 32], [33, 37], [38, 39],
+        ],
+      };
+      const gradeChapterNumber = chapterWorksheetMatch
         ? Number(chapterWorksheetMatch[1])
-        : grade7LessonRanges.findIndex(
+        : (gradeLessonRanges[grade] || []).findIndex(
             ([first, last]) => lessonNumber >= first && lessonNumber <= last,
           ) + 1;
-      const chapterNumber = grade === 7
-        ? grade7ChapterNumber
+      const chapterNumber = grade !== 6
+        ? gradeChapterNumber
         : worksheetId === "review"
           ? 1
           : reviewMatch
@@ -218,12 +230,20 @@
                               : 0;
       if (chapterNumber >= 1 && chapterNumber <= 10) {
         const chapterLink = document.getElementById("worksheet-back-link");
-        chapterLink.href = `/?page=worksheets-chapter&chapter=chapter-${chapterNumber}${grade === 7 ? "&grade=7" : ""}`;
+        chapterLink.href = `/?page=worksheets-chapter&chapter=chapter-${chapterNumber}${grade === 6 ? "" : `&grade=${grade}`}`;
         chapterLink.textContent = T("Chapter {roman}", { roman: ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][chapterNumber - 1] });
         document.getElementById("breadcrumb-chapter").hidden = false;
       }
       const pdfParameter = params.get("pdf");
       const worksheet = sets[id];
+      // Parts (a), (b), (c)... each start on their own line.
+      for (const question of worksheet?.questions ?? []) {
+        for (const field of ["prompt", "promptAfter", "answer"]) {
+          if (typeof question[field] === "string") {
+            question[field] = WorksheetParts.splitParts(question[field], field !== "answer");
+          }
+        }
+      }
       const root = document.getElementById("worksheet-content");
       const breadcrumbCurrent = document.getElementById("breadcrumb-current");
       breadcrumbCurrent.textContent = worksheet ? worksheet.title : T("Worksheet not found");
@@ -253,9 +273,9 @@
         root.append(empty);
       } else {
         document.title = `${worksheet.title} · Maths CLIL`;
-        const key = grade === 7
-          ? `maths-clil-worksheet:grade-7:${id}`
-          : `maths-clil-worksheet:${id}`;
+        const key = grade === 6
+          ? `maths-clil-worksheet:${id}`
+          : `maths-clil-worksheet:grade-${grade}:${id}`;
         const heading = document.createElement("header");
         heading.className = "heading";
         const eyebrow = document.createElement("div");

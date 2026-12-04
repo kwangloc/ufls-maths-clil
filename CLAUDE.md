@@ -58,7 +58,7 @@ Pictures come from `src/data/termImages.json`, generated from `public/term-image
 (file name = `termImageName(term)` in `src/termImages.js`, e.g.
 `lesson-1-do-not-belong-to.png`).
 
-**Maths terms and flashcards exist for Grades 6–9; worksheets for Grades 6 and 7.**
+**Maths terms and flashcards exist for Grades 6–9; worksheets for Grades 6, 7 and 8.**
 `READY_GRADES` in `routing.js` says which grades each section has (the header's grade
 menu shows "Coming soon" for the rest). Grade 7 comes from `grade 7/Maths terms grade
 7.xlsx` via `npm run grade-terms -- 7`, which writes `src/data/grade7Terms.json` (volumes,
@@ -90,17 +90,22 @@ Grade 7 worksheets are the PDFs from `worksheet grade 7/`, copied to
 `Chapter_<roman>_Review.pdf`; `gradeWorksheets.js` reads the place from the file name).
 Their interactive versions are `window.WORKSHEET_SETS_GRADE_7` in
 `public/worksheet-content-grade-7*.js`, opened as `worksheet.html?lesson=...&grade=7`.
+Their questions are word for word from the PDFs, so change both together.
+Grade 8 works the same way (`worksheet grade 8/`, `WORKSHEET_SETS_GRADE_8`,
+`public/worksheet-content-grade-8*.js`): all 49 PDFs have a word-for-word interactive version.
+The PDFs have no answers, so the suggested answers were worked out for the site. Tables are
+pictures cropped from the PDFs. Pictures go in `public/worksheet-figures/grade-<n>-<worksheet id>/`.
 Their titles are the headings printed on the PDFs ("LESSON 13. TWO EQUAL TRIANGLES..." ->
 "Lesson 13: Two Equal Triangles. ..."); keep them in step with the PDFs, not with the
 Maths terms lesson names, which differ. `npm run worksheet-titles` copies them to
-`src/data/worksheetTitlesGrade7.json` for the cards, breadcrumbs and learning path
+`src/data/worksheetTitlesGrade7.json` (and `...Grade8.json`) for the cards, breadcrumbs and learning path
 (`gradeWorksheetTitle`). Other grades' PDFs show on `?page=worksheet-view`
 (`WorksheetViewPage`).
 
 Grades 8 and 9 have Maths terms and flashcards made from them (`npm run grade-terms -- 8` /
 `-- 9`, from `grade 8/` and `grade 9/`, whose chapter rows put the English title on a second
-line instead of in brackets; the importer reads both). They have no fill-the-gap or
-worksheets yet, so the learning path shows step 3 as "Coming soon". To add another grade: run the
+line instead of in brackets; the importer reads both). Grade 9 has no
+worksheets yet, so its learning path shows step 3 as "Coming soon". To add another grade: run the
 importer, add the JSON to `IMPORTED` in `termSets.js` and the grade to `READY_GRADES`.
 
 **Lessons follow a learning path: 1 learn the terms -> 2 practise flashcards -> 3
@@ -206,6 +211,10 @@ km/h and word pairs such as SAS/AAS are left alone); a hidden "/" keeps selected
 A question's picture is `worksheet-figures/<set>/<number>.png`; a second one is
 `<number>-2.png`, shown after it. Text below the pictures goes in `promptAfter` (in the
 row-style files, give the prompt as `[before, after]`).
+
+**Parts of a question show on separate lines.** `public/worksheet-parts.js` starts a new line
+before each (a), (b), a), (A), (1)... when a worksheet loads, so prompts and answers may keep
+them on one line in the data.
 
 **Worksheet translation sends text to Google.** `src/worksheet-translate.js` shows a
 "Dịch sang tiếng Việt" button when a pupil selects text in a question or the heading.
